@@ -41,7 +41,7 @@ local BOTTOM = {
 local ALL = {}
 for _, list in ipairs({ LEFT, RIGHT, BOTTOM }) do for _, info in ipairs(list) do ALL[#ALL + 1] = info end end
 
-local frame, model, menu, specTabs, statLines, noteText, scoreText
+local frame, model, menu, specTabs, statLines, noteText, scoreText, referenceButton
 local slotButtons = {}
 local state = { si = nil, sel = {}, custom = false }
 
@@ -52,6 +52,21 @@ end
 local function ranked(si, key)
     local lists = ns.rankedLists and ns.rankedLists[si]
     return lists and lists[key] or {}
+end
+
+local function referenceSpecs()
+    return ns.ReferenceBiS and ns.ReferenceBiS[ns:GetActiveClassToken()] or {}
+end
+
+local function referenceName(spec)
+    return (ns.GetActiveLocale() == "koKR" and spec[1] or spec[2])
+end
+
+local function currentReference()
+    local ref = state.reference
+    for _, spec in ipairs(referenceSpecs()) do
+        if spec == ref then return ref end
+    end
 end
 
 -- the item worn in an inventory slot, as a list entry
@@ -295,22 +310,33 @@ function BisPreview.refreshStats()
     end)
     scoreText:SetText(format(L["점수 %+.1f"], score) .. "  |cff9baabd(" .. (spec and spec.name or "") .. ")|r")
     if score >= 0 then scoreText:SetTextColor(0.41, 0.85, 0.64) else scoreText:SetTextColor(0.95, 0.45, 0.45) end
+    -- item sets of the chosen gear, below the stats: "Name (3/5)" and how many bonuses come on or go off
+    -- against the gear worn now; the bonuses themselves are on the row's tooltip (Modules/SetBonus.lua)
+    local setRows = (not ns.viewClass and ns.SetBonus) and ns.SetBonus.Rows(state.sel, BisPreview.currentSet()) or {}
+    local room = #statLines - #setRows
+    for i = #rows, math.max(room, 0) + 1, -1 do rows[i] = nil end
+    for _, row in ipairs(setRows) do rows[#rows + 1] = row end
     for i, fs in ipairs(statLines) do
         local row = rows[i]
         if row then
             fs.left:SetText(row.label)
             fs.right:SetText(row.text)
             if row.up then fs.right:SetTextColor(0.41, 0.85, 0.64) else fs.right:SetTextColor(0.95, 0.45, 0.45) end
+            if row.set then fs.left:SetTextColor(1, 0.82, 0) elseif i > 1 then fs.left:SetTextColor(0.93, 0.95, 0.97) end
             fs.left:Show(); fs.right:Show()
         else
             fs.left:Hide(); fs.right:Hide()
+        end
+        if fs.hit then
+            fs.hit.row = row and row.set and row or nil
+            fs.hit:EnableMouse(fs.hit.row ~= nil)
         end
     end
     if #rows == 0 then
         statLines[1].left:SetText(L["바뀌는 능력치가 없습니다."])
         statLines[1].left:SetTextColor(0.62, 0.68, 0.75)
         statLines[1].left:Show()
-    else
+    elseif not rows[1].set then
         statLines[1].left:SetTextColor(0.93, 0.95, 0.97)
     end
     local note
@@ -325,6 +351,9 @@ function BisPreview.refresh()
     local specs = ns:GetSpecList()
     if not state.si or not specs[state.si] then state.si = (ns.db and ns.db.previewSpec) or 1 end
     if not specs[state.si] then state.si = 1 end
+    local ref = currentReference()
+    referenceButton:SetShown(#referenceSpecs() > 0)
+    referenceButton:SetText(ref and referenceName(ref) or L["전문화별 참고 장비"])
     for i, tab in ipairs(specTabs) do
         local spec = specs[i]
         if spec then
@@ -373,6 +402,8 @@ local function choose(info, entry)
 end
 
 local menuRows = {}
+local menuItems, menuOffset = {}, 0
+local MENU_VISIBLE_ROWS = 14
 local function menuRow(i)
     local row = menuRows[i]
     if row then return row end
@@ -399,22 +430,11 @@ local function menuRow(i)
     return row
 end
 
-function BisPreview.openMenu(info, button)
-    local items = {}
-    local function addHeader(text) items[#items + 1] = { header = text } end
-    local function addList(list) for _, entry in ipairs(list) do items[#items + 1] = { entry = entry } end end
-    if info.group == "MAIN" then
-        local twoHand, oneHand = ranked(state.si, "MAIN2H"), ranked(state.si, "MAIN1H")
-        if #twoHand > 0 then addHeader(groupByKey("MAIN2H").label); addList(twoHand) end
-        if #oneHand > 0 then addHeader(groupByKey("MAIN1H").label); addList(oneHand) end
-    else
-        addList(ranked(state.si, info.group))
-    end
-    local worn = wornEntry(info.inv)
-    if worn then addHeader(L["지금 장비"]); items[#items + 1] = { entry = worn } end
+local function renderMenu()
     local y = -8
-    local shown = 0
-    for i, item in ipairs(items) do
+    local shown = math.min(MENU_VISIBLE_ROWS, #menuItems - menuOffset)
+    for i = 1, shown do
+        local item = menuItems[menuOffset + i]
         local row = menuRow(i)
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", 6, y)
@@ -424,30 +444,121 @@ function BisPreview.openMenu(info, button)
             row.text:SetText("|cfff1bd57" .. item.header .. "|r")
             row:SetScript("OnClick", nil)
             row:EnableMouse(false)
+        elseif item.action then
+            row.entry = nil
+            row.icon:Hide()
+            row.text:SetText(item.label)
+            row:SetScript("OnClick", item.action)
+            row:EnableMouse(true)
         else
             local entry = item.entry
             row.entry = entry
             row.icon:Show()
             row.icon:SetTexture(entry.rec and entry.rec.icon or (C_Item.GetItemIconByID and C_Item.GetItemIconByID(entry.id)) or 134400)
             local r, g, b = qualityColor(entry.quality)
-            local name = entry.name or (entry.link and entry.link:match("%[(.-)%]")) or "?"
+            local name = entry.name or (entry.link and entry.link:match("%[(.-)%]")) or ("#" .. entry.id)
+            if entry.reference and entry.req and entry.req > 0 then
+                name = name .. "  " .. format(L["요구 %d"], entry.req)
+            end
             local place = tagFor(entry)
             local scoreText = entry.score and ("  |cff9baabd" .. format(L["점수 %.1f"], entry.score) .. "|r") or ""
             row.text:SetText(format("|cff%02x%02x%02x%s|r  %s%s", r * 255, g * 255, b * 255, name, place, scoreText))
             row:EnableMouse(true)
-            row:SetScript("OnClick", function() choose(info, entry) end)
+            row:SetScript("OnClick", item.pick)
         end
         row:Show()
         y = y - 24
-        shown = i
     end
     for i = shown + 1, #menuRows do menuRows[i]:Hide() end
-    if shown == 0 then return end
-    menu:SetSize(342, -y + 8)
+    local scrollable = #menuItems > MENU_VISIBLE_ROWS
+    menu.range:SetShown(scrollable)
+    if scrollable then menu.range:SetText(format("%d–%d / %d", menuOffset + 1, menuOffset + shown, #menuItems)) end
+    menu:SetSize(342, -y + (scrollable and 24 or 8))
+end
+
+local function openMenu(items, button, below)
+    if #items == 0 then menu:Hide(); return end
+    menuItems, menuOffset = items, 0
+    renderMenu()
     menu:ClearAllPoints()
-    menu:SetPoint("TOPLEFT", button, "TOPRIGHT", 4, 0)
+    if below then
+        menu:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", 0, -4)
+    else
+        menu:SetPoint("TOPLEFT", button, "TOPRIGHT", 4, 0)
+    end
     menu:Show()
     menu:Raise()
+end
+
+local function refreshReferenceEntry(entry, id)
+    if not entry or entry == NONE or not entry.reference or entry.id ~= id or entry.name then return false end
+    local name, link, quality, ilvl, req = ns:GetCachedItemInfo(id)
+    if not name then return false end
+    entry.name, entry.link, entry.quality, entry.ilvl, entry.req = name, link or entry.link, quality, ilvl or 0, req
+    return true
+end
+
+local function referenceEntry(id)
+    local entry = { id = id, link = "item:" .. id, ilvl = 0, reference = true }
+    if refreshReferenceEntry(entry, id) or ns:RequestItem(id) then return entry end
+end
+
+function BisPreview.openMenu(info, button)
+    local items, listed = {}, {}
+    local function addHeader(text) items[#items + 1] = { header = text } end
+    local function addEntry(entry)
+        items[#items + 1] = { entry = entry, pick = function() choose(info, entry) end }
+        listed[entry.id] = true
+    end
+    local groups = info.group == "MAIN" and { "MAIN2H", "MAIN1H" } or { info.group }
+    local ref = currentReference()
+    if ref then
+        local known = {}
+        for _, key in ipairs(groups) do
+            for _, entry in ipairs(ranked(state.si, key)) do known[entry.id] = entry end
+        end
+        local showHeader = true
+        for _, key in ipairs(groups) do
+            for _, id in ipairs(ref[3][key] or {}) do
+                if not listed[id] then
+                    local entry = known[id] or referenceEntry(id)
+                    if entry then
+                        if showHeader then addHeader(L["참고 장비"]); showHeader = false end
+                        addEntry(entry)
+                    end
+                end
+            end
+        end
+    end
+    for _, key in ipairs(groups) do
+        local showHeader = ref or info.group == "MAIN"
+        for _, entry in ipairs(ranked(state.si, key)) do
+            if not listed[entry.id] then
+                if showHeader then
+                    addHeader(info.group == "MAIN" and groupByKey(key).label or L["추천 장비"])
+                    showHeader = false
+                end
+                addEntry(entry)
+            end
+        end
+    end
+    local worn = wornEntry(info.inv)
+    if worn then addHeader(L["지금 장비"]); addEntry(worn) end
+    openMenu(items, button)
+end
+
+local function openReferenceMenu()
+    local items = {}
+    local function add(label, spec)
+        items[#items + 1] = { label = label, action = function()
+            state.reference = spec
+            menu:Hide()
+            BisPreview.refresh()
+        end }
+    end
+    add(L["기본 추천만 보기"])
+    for _, spec in ipairs(referenceSpecs()) do add(referenceName(spec), spec) end
+    openMenu(items, referenceButton, true)
 end
 
 -----------------------------------------------------------------------------
@@ -569,6 +680,8 @@ function BisPreview.build()
         tab.sel:SetColorTexture(0.945, 0.741, 0.341, 1)
         specTabs[i] = tab
     end
+    referenceButton = ns.CreateStyledButton(frame, 154, 22, "", false, openReferenceMenu)
+    referenceButton:SetPoint("TOPRIGHT", -16, -40)
 
     -- model in the middle, slots around it like the character window
     model = CreateFrame("DressUpModel", nil, frame)
@@ -625,7 +738,18 @@ function BisPreview.build()
         local right = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         right:SetPoint("TOPRIGHT", scoreText, "BOTTOMLEFT", statsW, -10 - (i - 1) * 18)
         right:SetJustifyH("RIGHT")
-        statLines[i] = { left = left, right = right }
+        -- a set's row shows its bonuses on a tooltip
+        local hit = CreateFrame("Frame", nil, frame)
+        hit:SetPoint("TOPLEFT", left, "TOPLEFT", 0, 2)
+        hit:SetSize(statsW, 18)
+        hit:EnableMouse(false)
+        hit:SetScript("OnEnter", function(self)
+            if not self.row or not ns.SetBonus then return end
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            if ns.SetBonus.FillTooltip(GameTooltip, self.row) then GameTooltip:Show() else GameTooltip:Hide() end
+        end)
+        hit:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        statLines[i] = { left = left, right = right, hit = hit }
     end
 
     -- bottom: note and buttons
@@ -649,6 +773,15 @@ function BisPreview.build()
     -- place list for a slot
     menu = CreateFrame("Frame", nil, frame, BackdropTemplateMixin and "BackdropTemplate" or nil)
     menu:SetFrameStrata("FULLSCREEN_DIALOG")
+    menu:SetClampedToScreen(true)
+    menu.range = menu:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    menu.range:SetPoint("BOTTOMRIGHT", -9, 9)
+    menu:EnableMouseWheel(true)
+    menu:SetScript("OnMouseWheel", function(_, delta)
+        menuOffset = math.max(0, math.min(#menuItems - MENU_VISIBLE_ROWS, menuOffset - delta * 3))
+        renderMenu()
+    end)
+    menu:SetScript("OnHide", function() menuItems, menuOffset = {}, 0 end)
     ns.ApplyWindowTheme(menu)
     local menuBg = menu:CreateTexture(nil, "BACKGROUND", nil, -8)
     menuBg:SetColorTexture(0.071, 0.094, 0.122, 1)
@@ -659,8 +792,25 @@ function BisPreview.build()
 
     frame:SetScript("OnShow", function() BisPreview.refresh() end)
     frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
-    frame:SetScript("OnEvent", function()
-        if frame:IsShown() then
+    pcall(frame.RegisterEvent, frame, "GET_ITEM_INFO_RECEIVED")
+    pcall(frame.RegisterEvent, frame, "ITEM_DATA_LOAD_RESULT")
+    frame:SetScript("OnEvent", function(_, event, id, ok)
+        if not frame:IsShown() then return end
+        if event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
+            if not ok then return end
+            local changed = false
+            for _, row in ipairs(menuItems) do
+                if refreshReferenceEntry(row.entry, id) then changed = true end
+            end
+            if changed and menu:IsShown() then renderMenu() end
+            changed = false
+            for _, entry in pairs(state.sel) do
+                if refreshReferenceEntry(entry, id) or (entry ~= NONE and entry.reference and entry.id == id) then
+                    changed = true
+                end
+            end
+            if changed then BisPreview.refreshSlots(); BisPreview.dressModel(); BisPreview.refreshStats() end
+        else
             if state.custom then BisPreview.refreshSlots(); BisPreview.refreshStats() else BisPreview.refresh() end
         end
     end)

@@ -295,6 +295,7 @@ function GearScoringEngine.inspectNewItems()
     end
 
     for _, id in ipairs((ns.ItemSources and ns.ItemSources.items) or {}) do shouldIncludeGearCandidate(id) end
+    for _, id in ipairs(ns.ReferenceGearItems or {}) do shouldIncludeGearCandidate(id) end
     for _, id in ipairs(ids) do shouldIncludeGearCandidate(id) end
 end
 

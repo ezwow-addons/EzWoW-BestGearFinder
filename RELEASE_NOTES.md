@@ -1,11 +1,9 @@
-# v2.0.38
+# v2.0.39
 
 ### 한국어
-- 다른 사용자가 공유한 상점 물건·트레이너 기술·퀘스트를 주고받는 NPC·퀘스트 보상·오브젝트 이름을 한 사람만 보내도 바로 씁니다.
-- 두 사람의 확인이 필요한 드롭 기록은 더 오래 기다립니다.
-- 게임에서 새로 확인한 데이터(제작 정보)를 반영했습니다.
+- BiS 착용 보기에 전문화별 참고 장비와 세트 착용 수, 발동한 세트 효과를 추가했습니다.
+- 장비 후보와 퀘스트 보상 출처를 보강했습니다.
 
 ### English
-- Shared shop goods, trainer spells, quest givers and turn-ins, quest rewards and object names are now used as soon as one player sends them.
-- Shared drops, which still need a second player, now wait longer for one.
-- Added newly confirmed data from the game (crafting data).
+- Added specialization-specific gear references, equipped set counts, and active set bonuses to the BiS preview.
+- Expanded gear options and quest reward sources.
