@@ -16,10 +16,8 @@ local SIDE_PAD = 56
 local ROW_H, HEADER_H = 62, 32
 
 local rowWidgets, headerPool, colHeaders, dividers, hbtns = {}, {}, {}, {}, {}
-local qualChk, menuChecks, chanceEdit = {}, {}, nil
-local aucChk
-local progress
-local containerFrame, scrollFrame, child, statusRegion, perBtn, minEdit, maxEdit, upChk, craftChk, questChk, titleText
+local progress, filterMenu
+local containerFrame, scrollFrame, child, statusRegion, titleText
 local nCols, colW, frameW = 1, 400, MIN_FRAME_W
 
 local EN_CLASS = { WARRIOR="Warrior", PALADIN="Paladin", HUNTER="Hunter", ROGUE="Rogue", PRIEST="Priest", SHAMAN="Shaman", MAGE="Mage", WARLOCK="Warlock", DRUID="Druid" }
@@ -147,8 +145,9 @@ end
 function MainGearAdvisorWindow.addRowLines(tip, row)
     -- no word wrap here: on this client a wrapped tooltip line is cut with "..."
     tip:AddLine(" ")
-    if row.worn then
-        tip:AddLine(L["지금 착용 중인 장비입니다."], 0.294, 0.784, 0.910)
+    if row.worn or row.relic then
+        local note = row.worn and L["지금 착용 중인 장비입니다."] or L["성물은 주문 효과가 역할에 맞는 순서로 표시합니다."]
+        tip:AddLine(note, 0.294, 0.784, 0.910)
         if _G.SlashCmdList and _G.SlashCmdList.EZWOWMAPFINDER then
             tip:AddLine(L["우클릭: 지도에서 획득처 찾기"], 0.294, 0.784, 0.910)
         end
@@ -318,6 +317,241 @@ function MainGearAdvisorWindow.buildSlotHeader(i)
     return buttonWidget
 end
 
+local function attachHoverTooltip(btn, title, text)
+    btn:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:AddLine(title, 1, 1, 1)
+        if text then ns:AddTooltipText(GameTooltip, text, 0.8, 0.8, 0.8) end
+        GameTooltip:Show()
+    end)
+    btn:HookScript("OnLeave", function() GameTooltip:Hide() end)
+end
+
+function MainGearAdvisorWindow.buildFilterMenu(parent, button, template)
+    local menu = CreateFrame("Frame", nil, parent, template)
+    menu:SetFrameStrata("FULLSCREEN_DIALOG")
+    menu:SetFrameLevel(parent:GetFrameLevel() + 30)
+    menu:SetClampedToScreen(true)
+    menu:SetSize(682, 364)
+    menu:SetPoint("TOPLEFT", button, "BOTTOMLEFT", 0, -2)
+    menu:EnableMouse(true)
+    ns.ApplyWindowTheme(menu)
+    MainGearAdvisorWindow.resolveSolidBG(menu)
+    menu:Hide()
+
+    local left, middle, right = 14, 238, 462
+    local refreshers = {}
+    local function label(x, y, text, font, width)
+        local fs = menu:CreateFontString(nil, "OVERLAY", font)
+        fs:SetPoint("TOPLEFT", x, y)
+        fs:SetText(text)
+        ns.UIKit:FitFontString(fs, width, 1)
+        return fs
+    end
+    local function heading(x, y, text)
+        label(x, y, text, "GameFontNormalSmall", 200)
+        local line = menu:CreateTexture(nil, "ARTWORK")
+        line:SetPoint("TOPLEFT", x, y - 15)
+        line:SetSize(206, 1)
+        line:SetColorTexture(0.204, 0.298, 0.357, 0.9)
+    end
+    local function checkbox(x, y, width, text, read, write, tip, enabled)
+        local check = CreateFrame("CheckButton", nil, menu, "UICheckButtonTemplate")
+        check:SetSize(22, 22)
+        check:SetPoint("TOPLEFT", x, y)
+        check:SetHitRectInsets(0, -width - 3, 0, 0)
+        local fs = check:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        fs:SetPoint("LEFT", check, "RIGHT", 3, 0)
+        fs:SetText(text)
+        ns.UIKit:FitFontString(fs, width, 1)
+        if tip then attachHoverTooltip(check, text, tip) end
+        refreshers[#refreshers + 1] = function()
+            local available = not enabled or enabled()
+            check:SetChecked(available and read())
+            if available then
+                check:Enable()
+                fs:SetTextColor(0.929, 0.957, 0.969)
+            else
+                check:Disable()
+                fs:SetTextColor(0.655, 0.725, 0.773)
+            end
+        end
+        check:SetScript("OnClick", function(self)
+            write(self:GetChecked() and true or false)
+            menu:RefreshValues()
+        end)
+    end
+    local function option(x, y, text, key, tip, shared)
+        checkbox(x, y, 180, text, function() return ns.db[key] end, function(checked)
+            ns.db[key] = checked
+            if shared then ns:RefreshGearFilters() else ns:Refresh(true) end
+        end, tip)
+    end
+    local function stepper(x, y, text, key, minimum, maximum, step, valueText, tip)
+        label(x, y - 5, text, "GameFontHighlightSmall", 100)
+        local value = menu:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        local function stepButton(offset, symbol, direction)
+            local btn = ns.CreateStyledButton(menu, 22, 20, symbol, false, function()
+                local current = ns.db[key] or minimum
+                local nextValue = math.floor(current / step + direction + 0.5) * step
+                ns.db[key] = math.max(minimum, math.min(maximum, nextValue))
+                menu:RefreshValues()
+                ns:Refresh(true)
+            end)
+            btn:SetPoint("TOPLEFT", x + offset, y)
+            if tip then attachHoverTooltip(btn, text, tip) end
+            return btn
+        end
+        local minus = stepButton(104, "-", -1)
+        stepButton(174, "+", 1)
+        value:SetPoint("LEFT", minus, "RIGHT", 2, 0)
+        value:SetWidth(44)
+        value:SetJustifyH("CENTER")
+        refreshers[#refreshers + 1] = function()
+            value:SetText(valueText(ns.db[key] or minimum))
+        end
+    end
+
+    heading(left, -12, L["요구 레벨"])
+    local rangeDirty = false
+    local function levelInput()
+        local input = ns.CreateStyledEditBox(menu, 36, 22)
+        input:SetTextInsets(2, 2, 0, 0)
+        input:SetNumeric(true)
+        input:SetMaxLetters(2)
+        input:SetJustifyH("CENTER")
+        input:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+        input:SetScript("OnTextChanged", function(_, userInput)
+            if userInput then rangeDirty = true end
+        end)
+        attachHoverTooltip(input, L["요구 레벨"], L["최소~최대 요구 레벨을 입력하고 Enter를 누르면 다시 계산합니다. Tab으로 칸을 옮깁니다."])
+        return input
+    end
+    local minEdit, maxEdit = levelInput(), levelInput()
+    minEdit:SetPoint("TOPLEFT", left, -34)
+    local tilde = menu:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    tilde:SetPoint("LEFT", minEdit, "RIGHT", 6, 0)
+    tilde:SetText("~")
+    maxEdit:SetPoint("LEFT", tilde, "RIGHT", 6, 0)
+    minEdit:SetScript("OnTabPressed", function() maxEdit:SetFocus() end)
+    maxEdit:SetScript("OnTabPressed", function() minEdit:SetFocus() end)
+
+    refreshers[#refreshers + 1] = function()
+        if rangeDirty then return end
+        local minimum, maximum = ns:GetLevelFilterRange()
+        if minEdit:GetText() ~= tostring(minimum) then minEdit:SetText(tostring(minimum)) end
+        if maxEdit:GetText() ~= tostring(maximum) then maxEdit:SetText(tostring(maximum)) end
+    end
+    local function refreshRange()
+        rangeDirty = false
+        minEdit:ClearFocus()
+        maxEdit:ClearFocus()
+        menu:RefreshValues()
+        ns:ForceRefresh()
+    end
+    local function applyRange()
+        ns:SetLevelFilterRange(minEdit:GetText(), maxEdit:GetText())
+        refreshRange()
+    end
+    minEdit:SetScript("OnEnterPressed", applyRange)
+    maxEdit:SetScript("OnEnterPressed", applyRange)
+
+    local apply = ns.CreateStyledButton(menu, 70, 22, L["검색"], true, applyRange)
+    apply:SetPoint("LEFT", maxEdit, "RIGHT", 6, 0)
+    attachHoverTooltip(apply, L["검색 / 새로고침"], L["입력한 요구 레벨 범위로, 현재 착용 중인 장비 기준으로 다시 계산합니다."])
+    local auto = ns.CreateStyledButton(menu, 106, 22, L["자동(현재-10)"], false, function()
+        ns:ResetLevelFilterRange()
+        refreshRange()
+    end)
+    auto:SetPoint("LEFT", apply, "RIGHT", 6, 0)
+    attachHoverTooltip(auto, L["자동 범위"], L["현재 레벨 -10 ~ 현재 레벨로 되돌립니다. 레벨업하면 같이 올라갑니다."])
+
+    heading(left, -70, L["조건"])
+    option(left, -88, L["업그레이드만"], "upgradeOnly", L["현재 착용 장비보다 점수가 높은 것만 보여줍니다."])
+    option(left, -110, L["출처가 확인된 것만"], "sourcedOnly", L["던전·제작·퀘스트 등 획득처가 확인된 아이템만 보여줍니다. 출처를 알 수 없는 신규 아이템과 저확률 월드 드랍은 제외됩니다."])
+    option(left, -132, L["다른 직업 전용 숨김"], "classFilter", L["툴팁에 직업 제한이 있고 내 직업이 아니면 제외합니다."])
+    option(left, -154, L["몹 레벨 제한 (범위+8)"], "mobCut", L["출처 몬스터의 레벨이 요구 레벨 상한+8을 넘으면 제외합니다."])
+
+    heading(left, -188, L["방어구 재질"])
+    for material, text in ipairs({ L["천"], L["가죽"], L["사슬"], L["판금"] }) do
+        local col, row = (material - 1) % 2, math.floor((material - 1) / 2)
+        checkbox(left + col * 102, -206 - row * 22, 74, text,
+            function() return ns:GetArmorMaterialEnabled(material) end,
+            function(checked) ns:SetArmorMaterialEnabled(material, checked) end,
+            nil, function() return material <= ns:GetWearableArmorMaterial() end)
+    end
+
+    heading(left, -266, L["등급"])
+    local qualities = {
+        { L["하급"], "|cff9d9d9d" }, { L["일반"], "|cffffffff" }, { L["고급"], "|cff1eff00" },
+        { L["희귀"], "|cff0070dd" }, { L["영웅"], "|cffa335ee" }, { L["전설"], "|cffff8000" },
+    }
+    for i, style in ipairs(qualities) do
+        local quality = i - 1
+        local col, row = quality % 3, math.floor(quality / 3)
+        checkbox(left + col * 70, -284 - row * 22, 45, style[2] .. style[1] .. "|r",
+            function() return ns.db.qual[quality] end,
+            function(checked)
+                ns.db.qual[quality] = checked and true or nil
+                ns:Refresh(true)
+            end)
+    end
+
+    heading(middle, -70, L["출처"])
+    option(middle, -88, L["제작템 포함"], "crafting", L["전문기술로 만드는 장비를 포함합니다."])
+    option(middle, -110, L["퀘스트 보상"], "quests", L["퀘스트 보상을 포함합니다. (완료 여부와 상관없이 표시)"])
+    option(middle, -132, L["던전"], "dungeonSources", nil, true)
+    option(middle, -154, L["공격대"], "raidSources", nil, true)
+    option(middle, -176, L["월드 드랍 (저확률)"], "auction", L["던전이 아닌 월드의 여러 잡몹이 아주 낮은 확률로 떨어뜨리는 아이템을 포함합니다."])
+    option(middle, -198, L["출처 불명 (신규)"], "unknownItems",
+        L["획득처를 알 수 없는 신규 아이템을 포함합니다. 아직 나오지 않은 아이템이 섞여 있을 수 있습니다."], true)
+    stepper(middle, -223, L["기준 드랍률"], "minChance", 0, 20, 0.5, function(value) return format("<%.1f%%", value) end,
+        L["드랍률이 이 값보다 낮은 출처는 '월드 드랍'으로 분류합니다. (0~20%)"])
+
+    heading(middle, -252, L["구매 조건"])
+    option(middle, -270, L["화폐 구매"], "currencyOffers", nil, true)
+    option(middle, -292, L["평판 필요"], "reputationOffers", nil, true)
+    stepper(middle, -328, L["슬롯당 표시 개수"], "perSlot", 2, 10, 1, function(value) return value .. L["개"] end,
+        L["부위마다 역할별로 보여 줄 후보 수입니다. (2~10)"])
+
+    heading(right, -70, L["정렬"])
+    local resetSort = ns.CreateStyledButton(menu, 206, 22, L["추천순 (기본)"], false, function()
+        ns.db.sortStats = {}
+        menu:RefreshValues()
+        ns:Refresh(true)
+    end)
+    resetSort:SetPoint("TOPLEFT", right, -88)
+    local sortStats = ns.SORT_STATS or {}
+    local sortColumns = 2
+    for i, stat in ipairs(sortStats) do
+        local col, row = (i - 1) % sortColumns, math.floor((i - 1) / sortColumns)
+        local key = stat.key
+        checkbox(right + col * 103, -114 - row * 22, 77, L[stat.label],
+            function() return ns.db.sortStats and ns.db.sortStats[key] and true or false end,
+            function(checked)
+                ns.db.sortStats = ns.db.sortStats or {}
+                ns.db.sortStats[key] = checked or nil
+                ns:Refresh(true)
+            end)
+    end
+    label(right, -120 - math.ceil(#sortStats / sortColumns) * 22,
+        L["여러 개를 고르면 합계가 큰 순서"], "GameFontDisableSmall", 206)
+
+    function menu:RefreshValues()
+        for _, refresh in ipairs(refreshers) do refresh() end
+    end
+    menu:HookScript("OnShow", function(self)
+        rangeDirty = false
+        self:RefreshValues()
+    end)
+    menu:HookScript("OnHide", function()
+        minEdit:ClearFocus()
+        maxEdit:ClearFocus()
+    end)
+    if ns.UIKit.RegisterPopupMenu then ns.UIKit:RegisterPopupMenu(menu, button) end
+    return menu
+end
+
 function MainGearAdvisorWindow.assembleFrame()
     local specs = ns:GetSpecList()
     nCols = #specs
@@ -325,15 +559,6 @@ function MainGearAdvisorWindow.assembleFrame()
     colW = (frameW - SIDE_PAD) / nCols
 
     local template = BackdropTemplateMixin and "BackdropTemplate" or nil
-    local function attachHoverTooltip(btn, title, text)
-        btn:HookScript("OnEnter", function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-            GameTooltip:AddLine(title, 1, 1, 1)
-            if text then ns:AddTooltipText(GameTooltip, text, 0.8, 0.8, 0.8) end
-            GameTooltip:Show()
-        end)
-        btn:HookScript("OnLeave", function() GameTooltip:Hide() end)
-    end
     containerFrame = CreateFrame("Frame", "EzWoWBestGearFinderFrame", UIParent, template)
     containerFrame:SetSize(frameW, math.max(320, math.min(1000, (ns.db and ns.db.height) or FRAME_H)))
     containerFrame:SetFrameStrata("HIGH")
@@ -359,87 +584,35 @@ function MainGearAdvisorWindow.assembleFrame()
     local anchorPoint = ns.db.point
     if anchorPoint then containerFrame:SetPoint(anchorPoint[1], UIParent, anchorPoint[2], anchorPoint[3], anchorPoint[4]) else containerFrame:SetPoint("CENTER") end
 
-    local close = ns.CreateStyledButton(containerFrame, 22, 22, "X", false, function() containerFrame:Hide() end)
-    close:SetPoint("TOPRIGHT", -10, -8)
+    local controlHeight, controlGap, controlInset = 22, 6, 18
+    local titleTop, viewTop = -8, -36
+    local bodyTop = viewTop - controlHeight - 6
+    local toolbar = containerFrame:CreateTexture(nil, "BACKGROUND", nil, -6)
+    toolbar:SetPoint("TOPLEFT", 12, viewTop + 4)
+    toolbar:SetPoint("BOTTOMRIGHT", containerFrame, "TOPRIGHT", -12, viewTop - controlHeight - 4)
+    toolbar:SetColorTexture(0.086, 0.114, 0.145, 0.72)
+
+    local close = ns.CreateStyledButton(containerFrame, controlHeight, controlHeight, "X", false, function() containerFrame:Hide() end)
+    close:SetPoint("TOPRIGHT", -controlInset, titleTop)
 
     titleText = containerFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    titleText:SetPoint("TOPLEFT", 18, -14)
-
-    local sortBtn = ns.CreateStyledButton(containerFrame, 168, 22, "", false)
-    sortBtn:SetPoint("TOPLEFT", 16, -34)
-    local sortMenu = CreateFrame("Frame", nil, containerFrame, template)
-    sortMenu:SetFrameStrata("FULLSCREEN_DIALOG")
-    sortMenu:SetFrameLevel(containerFrame:GetFrameLevel() + 30)
-    ns.ApplyWindowTheme(sortMenu)
-    MainGearAdvisorWindow.resolveSolidBG(sortMenu)
-    sortMenu:SetPoint("TOPLEFT", sortBtn, "BOTTOMLEFT", 0, -2)
-    sortMenu:Hide()
-    local sortChecks = {}
-    local function sortLabel()
-        local sel = {}
-        for _, stateEntry in ipairs(ns.SORT_STATS or {}) do
-            if ns.db.sortStats and ns.db.sortStats[stateEntry.key] then sel[#sel + 1] = L[stateEntry.label] end
-        end
-        if #sel == 0 then return L["추천순"] end
-        if #sel == 1 then return sel[1] end
-        return sel[1] .. " +" .. (#sel - 1)
-    end
-    local function sortChanged()
-        sortBtn:SetText(L["정렬: "] .. sortLabel() .. " ▼")
-        ns:Refresh(true)
-    end
-    local syVal = -8
-    local defBtn = ns.CreateStyledButton(sortMenu, 180, 20, L["추천순 (기본)"], false, function()
-        ns.db.sortStats = {}
-        for _, checkWidget in ipairs(sortChecks) do checkWidget:SetChecked(false) end
-        sortChanged()
-    end)
-    defBtn:SetPoint("TOPLEFT", 10, syVal)
-    syVal = syVal - 24
-    for _, stateEntry in ipairs(ns.SORT_STATS or {}) do
-        local checkWidget = CreateFrame("CheckButton", nil, sortMenu, "UICheckButtonTemplate")
-        checkWidget:SetSize(22, 22)
-        checkWidget:SetPoint("TOPLEFT", 8, syVal)
-        local resolvedValue = checkWidget:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        resolvedValue:SetPoint("LEFT", checkWidget, "RIGHT", 2, 0)
-        resolvedValue:SetText(L[stateEntry.label])
-        ns.UIKit:FitFontString(resolvedValue, 160, 1)
-        checkWidget:SetChecked(ns.db.sortStats and ns.db.sortStats[stateEntry.key] and true or false)
-        checkWidget:SetScript("OnClick", function(self)
-            ns.db.sortStats = ns.db.sortStats or {}
-            ns.db.sortStats[stateEntry.key] = self:GetChecked() and true or nil
-            sortChanged()
-        end)
-        sortChecks[#sortChecks + 1] = checkWidget
-        syVal = syVal - 22
-    end
-    local shVal = sortMenu:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    shVal:SetPoint("TOPLEFT", 12, syVal - 4)
-    shVal:SetWidth(176)
-    shVal:SetJustifyH("LEFT")
-    shVal:SetText(L["여러 개를 고르면 합계가 큰 순서"])
-    sortMenu:SetSize(200, -syVal + 44)
-    sortBtn:SetText(L["정렬: "] .. sortLabel() .. " ▼")
-    sortBtn:SetScript("OnClick", function()
-        if sortMenu:IsShown() then sortMenu:Hide() else sortMenu:Show() end
-    end)
-    attachHoverTooltip(sortBtn, L["정렬"], L["슬롯마다 아이템을 어떤 순서로 보여줄지 고릅니다. 방어도, 초당 공격력, 힘·민첩성·체력·지능 등을 체크하면 그 값이 큰 순서로 나옵니다."])
-    containerFrame:HookScript("OnHide", function() sortMenu:Hide() end)
-    if ns.UIKit.RegisterPopupMenu then ns.UIKit:RegisterPopupMenu(sortMenu, sortBtn) end
+    titleText:SetPoint("LEFT", containerFrame, "TOPLEFT", controlInset, titleTop - controlHeight / 2)
+    titleText:SetJustifyH("LEFT")
+    titleText:SetWordWrap(false)
 
     -- how the score and BiS are worked out (UI/BisCriteria.lua); shown once per session on opening
-    local criteriaBtn = ns.CreateStyledButton(containerFrame, 76, 22, L["BiS 기준"], false, function()
-        sortMenu:Hide()
+    local criteriaBtn = ns.CreateStyledButton(containerFrame, 96, controlHeight, L["BiS 기준"], false, function()
+        if filterMenu then filterMenu:Hide() end
         if ns.ToggleBisCriteria then ns:ToggleBisCriteria() end
     end)
-    criteriaBtn:SetPoint("LEFT", sortBtn, "RIGHT", 6, 0)
     attachHoverTooltip(criteriaBtn, L["BiS 기준"], L["점수와 BiS를 어떻게 정하는지 봅니다."])
     -- character-window view: the BiS on the player's model and the stats that change (UI/BisPreview.lua)
-    local tryOnBtn = ns.CreateStyledButton(containerFrame, 76, 22, L["BiS 착용"], true, function()
-        sortMenu:Hide()
+    local tryOnBtn = ns.CreateStyledButton(containerFrame, 96, controlHeight, L["BiS 착용"], false, function()
+        if filterMenu then filterMenu:Hide() end
         if ns.ToggleBisPreview then ns:ToggleBisPreview() end
     end)
-    tryOnBtn:SetPoint("LEFT", criteriaBtn, "RIGHT", 6, 0)
+    tryOnBtn:SetPoint("TOPRIGHT", -controlInset, viewTop)
+    criteriaBtn:SetPoint("RIGHT", tryOnBtn, "LEFT", -controlGap, 0)
     attachHoverTooltip(tryOnBtn, L["BiS 착용"], L["캐릭터에 BiS를 입혀 보고 바뀌는 능력치를 봅니다."])
     containerFrame:HookScript("OnShow", function()
         if ns.ShowBisCriteriaOnOpen then ns:ShowBisCriteriaOnOpen() end
@@ -448,16 +621,17 @@ function MainGearAdvisorWindow.assembleFrame()
         if ns.HideBisCriteria then ns:HideBisCriteria() end
     end)
 
-    local cfgBtn = ns.CreateStyledButton(containerFrame, 76, 20, L["설정"], false, function() ns:ToggleSettingsWindow() end)
-    cfgBtn:SetPoint("TOPRIGHT", -18, -36)
-    attachHoverTooltip(cfgBtn, "EzWoW - Best Gear Finder", L["출처, 조건, 아이템 등급을 선택합니다."] .. " (/ezbg config)")
+    local cfgBtn = ns.CreateStyledButton(containerFrame, 88, controlHeight, L["설정"], false, function() ns:ToggleSettingsWindow() end)
+    cfgBtn:SetPoint("RIGHT", close, "LEFT", -controlGap, 0)
+    attachHoverTooltip(cfgBtn, L["설정"], "/ezbg config")
 
     local CLASS_ORDER = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
-    local classBtn = ns.CreateStyledButton(containerFrame, 110, 20, (ns.viewClass and ns:ClassLabel(ns.viewClass) or L["내 캐릭터"]) .. " ▼", false)
-    classBtn:SetPoint("RIGHT", cfgBtn, "LEFT", -6, 0)
+    local classBtn = ns.CreateStyledButton(containerFrame, 120, controlHeight, (ns.viewClass and ns:ClassLabel(ns.viewClass) or L["내 캐릭터"]) .. " ▼", false)
 
-    local itemBtn = ns.CreateStyledButton(containerFrame, 96, 20, L["아이템 검색"], false, function() if ns.ToggleCatalogSearchWindow then ns:ToggleCatalogSearchWindow() end end)
-    itemBtn:SetPoint("RIGHT", classBtn, "LEFT", -6, 0)
+
+    local itemBtn = ns.CreateStyledButton(containerFrame, 124, controlHeight, L["아이템 검색"], false, function() if ns.ToggleCatalogSearchWindow then ns:ToggleCatalogSearchWindow() end end)
+    itemBtn:SetPoint("RIGHT", cfgBtn, "LEFT", -controlGap, 0)
+    titleText:SetPoint("RIGHT", itemBtn, "LEFT", -12, 0)
     attachHoverTooltip(itemBtn, L["아이템 검색"], L["이름, 등급, 요구 레벨, 부위, 방어구/무기 종류, 획득처로 전체 아이템을 검색하는 창을 엽니다."])
 
     local classMenu = CreateFrame("Frame", nil, containerFrame, template)
@@ -504,10 +678,8 @@ function MainGearAdvisorWindow.assembleFrame()
     classMenu:HookScript("OnShow", markSelectedClass)
     attachHoverTooltip(classBtn, L["직업 보기"], L["다른 직업의 추천 장비를 봅니다. 이때는 내 장비와 비교하지 않는 보기 전용입니다. '내 캐릭터'를 고르면 돌아갑니다."])
     classBtn:SetScript("OnClick", function()
-        if classMenu:IsShown() then classMenu:Hide() else sortMenu:Hide(); classMenu:Show() end
+        classMenu:SetShown(not classMenu:IsShown())
     end)
-    -- only one drop-down open at a time
-    sortMenu:HookScript("OnShow", function() classMenu:Hide() end)
     containerFrame:HookScript("OnHide", function() classMenu:Hide() end)
     if ns.UIKit.RegisterPopupMenu then ns.UIKit:RegisterPopupMenu(classMenu, classBtn) end
 
@@ -521,53 +693,22 @@ function MainGearAdvisorWindow.assembleFrame()
     ns.ApplyMainAlpha = ApplyAlpha
     ApplyAlpha(ns.db.mainAlpha or 0.92)
 
-    local lbl = containerFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    lbl:SetPoint("TOPLEFT", 20, -66)
-    lbl:SetText(L["요구 레벨"])
-
-    local function constructEdit(anchor, dx)
-        local recordEntry = ns.CreateStyledEditBox(containerFrame, 36, 20)
-        recordEntry:SetPoint("LEFT", anchor, "RIGHT", dx, 0)
-        recordEntry:SetTextInsets(2, 2, 0, 0)
-        recordEntry:SetNumeric(true)
-        recordEntry:SetMaxLetters(2)
-        recordEntry:SetJustifyH("CENTER")
-        recordEntry:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-        return recordEntry
-    end
-    minEdit = constructEdit(lbl, 16)
-    local tilde = containerFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    tilde:SetPoint("LEFT", minEdit, "RIGHT", 4, 0)
-    tilde:SetText("~")
-    maxEdit = constructEdit(tilde, 4)
-
-    local function applyConfiguration()
-        ns:SetLevelFilterRange(minEdit:GetText(), maxEdit:GetText())
-        minEdit:ClearFocus()
-        maxEdit:ClearFocus()
-        ns:ForceRefresh()
-    end
-    minEdit:SetScript("OnEnterPressed", applyConfiguration)
-    maxEdit:SetScript("OnEnterPressed", applyConfiguration)
-    minEdit:SetScript("OnTabPressed", function() maxEdit:SetFocus() end)
-    maxEdit:SetScript("OnTabPressed", function() minEdit:SetFocus() end)
-    attachHoverTooltip(minEdit, L["요구 레벨"], L["최소~최대 요구 레벨을 입력하고 Enter를 누르면 다시 계산합니다. Tab으로 칸을 옮깁니다."])
-    attachHoverTooltip(maxEdit, L["요구 레벨"], L["최소~최대 요구 레벨을 입력하고 Enter를 누르면 다시 계산합니다. Tab으로 칸을 옮깁니다."])
-
-    local searchBtn = ns.CreateStyledButton(containerFrame, 64, 22, L["검색"], true, applyConfiguration)
-    searchBtn:SetPoint("LEFT", maxEdit, "RIGHT", 8, 0)
-    attachHoverTooltip(searchBtn, L["검색 / 새로고침"], L["입력한 요구 레벨 범위로, 현재 착용 중인 장비 기준으로 다시 계산합니다."])
-
-    local autoBtn = ns.CreateStyledButton(containerFrame, 86, 22, L["자동(현재-10)"], false, function()
-        ns:ResetLevelFilterRange()
-        ns:ForceRefresh()
+    local filterBtn = ns.CreateStyledButton(containerFrame, 100, controlHeight, L["필터 ▼"], false)
+    filterBtn:SetPoint("TOPLEFT", controlInset, viewTop)
+    classBtn:SetPoint("LEFT", filterBtn, "RIGHT", controlGap, 0)
+    local gearFilters = MainGearAdvisorWindow.buildFilterMenu(containerFrame, filterBtn, template)
+    filterMenu = gearFilters
+    filterBtn:SetScript("OnClick", function()
+        gearFilters:SetShown(not gearFilters:IsShown())
     end)
-    autoBtn:SetPoint("LEFT", searchBtn, "RIGHT", 4, 0)
-    attachHoverTooltip(autoBtn, L["자동 범위"], L["현재 레벨 -10 ~ 현재 레벨로 되돌립니다. 레벨업하면 같이 올라갑니다."])
+    gearFilters:HookScript("OnShow", function() classMenu:Hide() end)
+    classMenu:HookScript("OnShow", function() gearFilters:Hide() end)
+    containerFrame:HookScript("OnHide", function() gearFilters:Hide() end)
+    attachHoverTooltip(filterBtn, L["필터"], L["요구 레벨, 정렬, 획득처 등 추천 조건을 설정합니다."])
 
     for i, spec in ipairs(specs) do
         local labelRegion = containerFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        labelRegion:SetPoint("TOPLEFT", containerFrame, "TOPLEFT", 18 + (i - 1) * colW + 4, -92)
+        labelRegion:SetPoint("TOPLEFT", containerFrame, "TOPLEFT", 18 + (i - 1) * colW + 4, bodyTop)
         labelRegion:SetWidth(colW - 8)
         labelRegion:SetJustifyH("LEFT")
         labelRegion:SetWordWrap(false)
@@ -576,16 +717,16 @@ function MainGearAdvisorWindow.assembleFrame()
         colHeaders[i] = labelRegion
         local accent = containerFrame:CreateTexture(nil, "ARTWORK")
         accent:SetColorTexture(MainGearAdvisorWindow.resolveRoleColor(spec.nameKo or spec.name))
-        accent:SetPoint("TOPLEFT", containerFrame, "TOPLEFT", 22 + (i - 1) * colW, -109)
+        accent:SetPoint("TOPLEFT", containerFrame, "TOPLEFT", 22 + (i - 1) * colW, bodyTop - 17)
         accent:SetSize(colW - 10, 2)
     end
     local line = containerFrame:CreateTexture(nil, "ARTWORK")
     line:SetColorTexture(0.204, 0.298, 0.357, 0.85)
-    line:SetPoint("TOPLEFT", containerFrame, "TOPLEFT", 18, -110)
+    line:SetPoint("TOPLEFT", containerFrame, "TOPLEFT", 18, bodyTop - 18)
     line:SetSize(colW * nCols, 1)
 
     scrollFrame = CreateFrame("ScrollFrame", "EzWoWBestGearFinderScroll", containerFrame, "UIPanelScrollFrameTemplate")
-    scrollFrame:SetPoint("TOPLEFT", 18, -114)
+    scrollFrame:SetPoint("TOPLEFT", 18, bodyTop - 22)
     scrollFrame:SetPoint("BOTTOMRIGHT", -36, 38)
     child = CreateFrame("Frame", nil, scrollFrame)
     child:SetSize(colW * nCols, 10)
@@ -705,8 +846,7 @@ function ns:UpdateUI()
     local class = ns:GetActiveClassToken()
     titleText:SetText(format("EzWoW - Best Gear Finder  %s%s|r  Lv.%d", MainGearAdvisorWindow.formatColorAsHexCode(RAID_CLASS_COLORS[class]), (ns.ClassLabel and ns:ClassLabel(class)) or ns:GetActiveClassDisplayName() or "", UnitLevel("player")))
     local loVal, hiVal, hasAuto = self:GetLevelFilterRange()
-    if not minEdit:HasFocus() then minEdit:SetText(tostring(loVal)) end
-    if not maxEdit:HasFocus() then maxEdit:SetText(tostring(hiVal)) end
+    if filterMenu and filterMenu:IsShown() then filterMenu:RefreshValues() end
     -- `local configFrame` is declared further down this file, so go through the accessor
     local cfgFrame = ns.GetConfigFrame and ns.GetConfigFrame()
     if cfgFrame and cfgFrame:IsShown() and cfgFrame.RefreshCfg then
@@ -777,7 +917,7 @@ function ns:UpdateUI()
                     rowEntry.id = recordEntry.id
                     rowEntry.baseLink, rowEntry.weights = recordEntry.baseLink, recordEntry.weights
                     rowEntry.comparable, rowEntry.compareNote = recordEntry.comparable, recordEntry.compareNote
-                    rowEntry.worn, rowEntry.rank = recordEntry.worn, recordEntry.rank
+                    rowEntry.worn, rowEntry.rank, rowEntry.relic = recordEntry.worn, recordEntry.rank, recordEntry.relic
                     rowEntry.icon:SetTexture(recordEntry.rec.icon)
                     local quality = (ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[recordEntry.quality]) or { r = 0.5, g = 0.6, b = 0.7 }
                     rowEntry.accent:SetColorTexture(quality.r, quality.g, quality.b, 0.85)
@@ -790,6 +930,7 @@ function ns:UpdateUI()
                     rowEntry.name:SetText(recordEntry.link)
                     local comparison
                     if recordEntry.worn then comparison = "|cff4bc8e8" .. L["착용 중"] .. "|r"
+                    elseif recordEntry.relic then comparison = "|cff8ba9c4" .. L["역할 효과"] .. "|r"
                     elseif not recordEntry.comparable then comparison = "|cff8ba9c4" .. (recordEntry.compareNote or L["참고 장비"]) .. "|r"
                     elseif (recordEntry.baseScore or 0) <= 0 then comparison = "|cff68d9a4" .. L["빈 슬롯"] .. "|r"
                     else
@@ -802,7 +943,11 @@ function ns:UpdateUI()
                     local badge = ""
                     if recordEntry.bis == 2 then badge = " |cffffcf68BiS|r"
                     elseif recordEntry.rank then badge = " |cff9baabd" .. format(L["%d위"], recordEntry.rank) .. "|r" end
-                    rowEntry.sub:SetText(comparison .. " · " .. (recordEntry.sortVal and format(L["정렬 %.1f"], recordEntry.sortVal) or format(L["점수 %.1f"], recordEntry.score)) .. badge)
+                    local scoreText = ""
+                    if not recordEntry.relic then
+                        scoreText = " · " .. (recordEntry.sortVal and format(L["정렬 %.1f"], recordEntry.sortVal) or format(L["점수 %.1f"], recordEntry.score))
+                    end
+                    rowEntry.sub:SetText(comparison .. scoreText .. badge)
                     local req = (recordEntry.req or 0) > 0 and format(L["요구 %d"], recordEntry.req) or L["요구 없음"]
                     rowEntry.source:SetText(req .. " · " .. self:FormatCompactDropSource(recordEntry.rec, recordEntry.id))
                     rowEntry:Show()
@@ -861,8 +1006,8 @@ function ns:RebuildMainGearWindow(classOnly)
         for i = #UISpecialFrames, 1, -1 do
             if UISpecialFrames[i] == "EzWoWBestGearFinderFrame" then table.remove(UISpecialFrames, i) end
         end
-        wipe(rowWidgets) wipe(headerPool) wipe(colHeaders) wipe(dividers) wipe(qualChk) wipe(menuChecks) wipe(hbtns)
-        chanceEdit, aucChk, containerFrame, ns.frame = nil, nil, nil, nil
+        wipe(rowWidgets) wipe(headerPool) wipe(colHeaders) wipe(dividers) wipe(hbtns)
+        filterMenu, containerFrame, ns.frame = nil, nil, nil
         MainGearAdvisorWindow.assembleFrame()
         if wasShown then containerFrame:Show() end
     end

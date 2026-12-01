@@ -402,7 +402,7 @@ ns.ForeverExtra = {
         [18807] = { {qid=7668, title="다크리버의 위협", side="both", lvl=60, minLevel=58} },
         [19150] = { {qid=7863, title="Sentinel Basic Care Package", lvl=0} },
         [19151] = { {qid=7864, title="Sentinel Standard Care Package", lvl=0} },
-        [19152] = { {qid=7865, title="Sentinel Advanced Care Package", lvl=45} },
+        [19152] = { {qid=7865, title="고급 파수대 구급품", titleEn="Sentinel Advanced Care Package", lvl=45} },
         [19153] = { {qid=7868, title="고급 정찰대 구급품", titleEn="Outrider Advanced Care Package", lvl=45} },
         [19154] = { {qid=7866, title="Outrider Basic Care Package", lvl=0} },
         [19155] = { {qid=7867, title="Outrider Standard Care Package", lvl=0} },

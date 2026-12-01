@@ -249,7 +249,7 @@ end
 -- At least one real source (drop, quest, vendor, craft) is known for the item.
 function TooltipUpgradeAdvisor.hasRealSource(recordItem)
     for _, stateFlag in ipairs(recordItem and recordItem.src or {}) do
-        if stateFlag.kind ~= "unknown" then return true end
+        if stateFlag.kind ~= "unknown" and ns.IsContentSourceAvailable(stateFlag) then return true end
     end
     return false
 end
@@ -387,29 +387,31 @@ function TooltipUpgradeAdvisor.writeEntry(tt, entityID)
         tt:AddLine(blVal[1], blVal[2], blVal[3], blVal[4])
     end
     local shown, grandTotal = 0, 0
+    local onlyUnknown = true
     local craftShown = false
     for _, stateFlag in ipairs(recordItem.src) do
-        grandTotal = grandTotal + 1
-        if shown < MAX_LINES then
-            shown = shown + 1
-            local displayText = ns:FormatDetailedDropSource(stateFlag)
-            if stateFlag.kind == "craft" then
-                tt:AddLine(displayText, 0.4, 0.8, 1)
-                if not craftShown then
-                    craftShown = true
-                    for _, lnVal in ipairs(ns:CraftDetailLines(entityID) or {}) do addShort(tt, lnVal, 0.7, 0.85, 1) end
-                end
-            elseif stateFlag.kind == "quest" then addShort(tt, displayText, 1, 0.8, 0.3, { " · " })
-            elseif stateFlag.kind == "vendor" then addShort(tt, displayText, 0.6, 1, 0.6)
-            else tt:AddLine(displayText, 0.85, 0.85, 0.85) end
+        if ns.IsContentSourceAvailable(stateFlag) then
+            grandTotal = grandTotal + 1
+            if stateFlag.kind ~= "unknown" then onlyUnknown = false end
+            if shown < MAX_LINES then
+                shown = shown + 1
+                local displayText = ns:FormatDetailedDropSource(stateFlag)
+                if stateFlag.kind == "craft" then
+                    tt:AddLine(displayText, 0.4, 0.8, 1)
+                    if not craftShown then
+                        craftShown = true
+                        for _, lnVal in ipairs(ns:CraftDetailLines(entityID) or {}) do addShort(tt, lnVal, 0.7, 0.85, 1) end
+                    end
+                elseif stateFlag.kind == "quest" then addShort(tt, displayText, 1, 0.8, 0.3, { " · " })
+                elseif stateFlag.kind == "vendor" then addShort(tt, displayText, 0.6, 1, 0.6)
+                else tt:AddLine(displayText, 0.85, 0.85, 0.85) end
+            end
         end
     end
     if grandTotal > shown then tt:AddLine(string.format(L["... 외 %d곳"], grandTotal - shown), 0.6, 0.6, 0.6) end
     if grandTotal == 0 then tt:AddLine(L["획득처 정보 없음"], 0.6, 0.6, 0.6) end
     
-    local onlyUnknown = grandTotal > 0
-    for _, stateFlag in ipairs(recordItem.src) do if stateFlag.kind ~= "unknown" then onlyUnknown = false end end
-    if onlyUnknown or grandTotal == 0 then
+    if onlyUnknown and (#recordItem.src == 0 or grandTotal > 0) then
         ns:AddEstimateLines(tt, entityID)
     end
 end

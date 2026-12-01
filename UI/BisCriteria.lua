@@ -120,7 +120,7 @@ function BisCriteria.refresh()
     end
     local level = UnitLevel("player") or 60
     add(format(L["레벨 %d 기준"], level), "GameFontNormalSmall", 0.6, 0.8, 1)
-    add(L["BiS: 지금 보이는 범위(요구 레벨·획득처 설정)에서 점수 1위"], "GameFontHighlightSmall", 0.93, 0.95, 0.97, 4)
+    add(L["BiS: 현재 요구 레벨·획득처 조건에서 부위별 1위"], "GameFontHighlightSmall", 0.93, 0.95, 0.97, 4)
     add(L["반지·장신구는 1·2위가 BiS입니다. 그 아래 순위는 대체품입니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     if ns.db and ns.db.upgradeOnly then
         add(L["BiS는 늘 보이고, 대체품은 지금 장비보다 좋은 것만 보입니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
@@ -132,7 +132,7 @@ function BisCriteria.refresh()
     add(L["적중·숙련·방어 숙련은 상한까지만 높게 칩니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     local rules = ns.CLASS_RULES and ns.CLASS_RULES[ns:GetActiveClassToken()]
     if rules and rules.relic then
-        add(L["성물은 효과를 점수로 셀 수 없어 아이템 레벨 순입니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
+        add(L["성물은 주문 효과가 역할에 맞는 순서로 표시합니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     end
     add(L["60레벨 기준값은 추정값이라 실제와 다를 수 있습니다."], "GameFontDisableSmall", 0.62, 0.68, 0.75)
     if ns.viewClass then

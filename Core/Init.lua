@@ -10,7 +10,7 @@ local L = ns.L
 _G.EzWoW_BestGearFinder = ns
 _G.EzWoW_BestGearFinder = ns
 
-local DEFAULTS = { perSlot = 3, upgradeOnly = true, range = {}, qual = { [2] = true, [3] = true, [4] = true }, allModules = false, crafting = true, quests = true, minChance = 1, auction = true, newItems = true, iconShown = true, scan = {}, mobCut = true, classFilter = true, sourcedOnly = false, collapsed = {}, spec = {}, itemTooltip = true, showEquipCompare = true, learn = true, learnNotify = true }
+local DEFAULTS = { currencyOffers = true, reputationOffers = true, dungeonSources = true, raidSources = true, armorMaterials = {}, perSlot = 3, upgradeOnly = true, range = {}, qual = { [2] = true, [3] = true, [4] = true }, allModules = false, crafting = true, quests = true, minChance = 1, auction = true, iconShown = true, mobCut = true, classFilter = true, sourcedOnly = false, unknownItems = false, scan = {}, collapsed = {}, spec = {}, itemTooltip = true, showEquipCompare = true, learn = true, learnNotify = true }
 
 ns.index = {}          
 ns.indexState = "idle" 
@@ -147,6 +147,133 @@ function GearScoringEngine.maybeYield()
     end
 end
 
+function ns:GetWearableArmorMaterial()
+    local rules = ns.CLASS_RULES[self:GetActiveClassToken()]
+    return rules and GearScoringEngine.resolveArmorType(rules, UnitLevel("player") or 1) or 4
+end
+
+function ns:GetArmorMaterialEnabled(material)
+    local selected = savedDB and savedDB.armorMaterials and savedDB.armorMaterials[self:GetActiveClassToken()]
+    return not selected or selected[material] ~= false
+end
+
+function ns:SetArmorMaterialEnabled(material, enabled)
+    local class = self:GetActiveClassToken()
+    local selected = savedDB.armorMaterials[class] or {}
+    if enabled then selected[material] = nil else selected[material] = false end
+    savedDB.armorMaterials[class] = next(selected) and selected or nil
+    self:RefreshGearFilters()
+end
+
+function ns:IsArmorMaterialAllowed(rec)
+    if rec.classID ~= ns.CLASS_ARMOR or not ns.ARMOR_LOCS[rec.loc] then return true end
+    local selected = savedDB and savedDB.armorMaterials and savedDB.armorMaterials[self:GetActiveClassToken()]
+    if not selected then return true end
+    local material, maxMaterial = rec.subID, self:GetWearableArmorMaterial()
+    -- Choices saved at a higher level only apply once that armor can be equipped.
+    for wearable = 1, maxMaterial do
+        if selected[wearable] == false then
+            return type(material) == "number" and material >= 1 and material <= maxMaterial and selected[material] ~= false
+        end
+    end
+    return true
+end
+
+-- The imported Classic tables include raids that have no announced Forever release.
+local legacyRaidMaps = { [309] = true, [409] = true, [469] = true, [509] = true, [531] = true, [533] = true }
+local dungeonMaps = {
+    [33] = true, [34] = true, [36] = true, [43] = true, [47] = true, [48] = true, [70] = true,
+    [90] = true, [109] = true, [129] = true, [189] = true, [209] = true, [229] = true, [230] = true,
+    [289] = true, [329] = true, [349] = true, [389] = true, [429] = true,
+    [2959] = true, [2970] = true, [2974] = true, [2994] = true, [2998] = true, [2999] = true,
+    [3001] = true, [3039] = true, [3065] = true,
+}
+local dungeonNames
+local legacyRaidNames = {
+    ["줄구룹"] = true, ["zul'gurub"] = true, ["화산 심장부"] = true, ["molten core"] = true,
+    ["검은날개 둥지"] = true, ["blackwing lair"] = true, ["안퀴라즈 폐허"] = true, ["ruins of ahn'qiraj"] = true,
+    ["안퀴라즈 사원"] = true, ["ahn'qiraj temple"] = true, ["temple of ahn'qiraj"] = true,
+    ["낙스라마스"] = true, ["naxxramas"] = true,
+}
+local firstRaidNames = {
+    ["오닉시아의 둥지"] = true, ["onyxia's lair"] = true,
+    ["지하 심굴"] = true, ["barrow deeps"] = true, ["the barrow deeps"] = true,
+    ["하이잘 정상"] = true, ["hyjal summit"] = true,
+}
+-- The first raids open on December 10 (Korea); their gear is left out until then.
+local firstRaidEarliest = 1796828400
+local foreverLaunch = 1793833200
+local firstRaidQuests = { [7491] = true, [7496] = true, [7509] = true }
+local legacyRaidQuests = {
+    [7782] = true, [7784] = true, [7787] = true, [8181] = true, [8183] = true, [8201] = true,
+    [8544] = true, [8559] = true, [8560] = true, [8561] = true, [8562] = true,
+    [8620] = true, [8729] = true, [8730] = true, [8736] = true, [8745] = true,
+    [8789] = true, [8790] = true, [8791] = true, [8802] = true, [9023] = true,
+    [9120] = true, [9230] = true, [9232] = true, [9257] = true, [9269] = true, [9270] = true, [9271] = true,
+}
+local legacyRaidQuestRanges = {
+    {8041, 8113}, {8116, 8119}, {8141, 8148},   -- Zul'Gurub rewards
+    {8592, 8596}, {8602, 8603}, {8621, 8669}, {8689, 8712}, {8747, 8766},   -- Ahn'Qiraj rewards
+    {9034, 9050}, {9054, 9093}, {9095, 9118}, {9234, 9246},   -- Naxxramas rewards
+}
+for _, range in ipairs(legacyRaidQuestRanges) do
+    for qid = range[1], range[2] do legacyRaidQuests[qid] = true end
+end
+
+function GearScoringEngine.classifySource(source)
+    local name = (source.inst or ""):lower()
+    if legacyRaidMaps[source.map] or legacyRaidNames[name] or legacyRaidQuests[source.qid] then return "legacyRaid" end
+    if source.map == 249 or source.creature == 10184 or source.creature == 12129
+        or firstRaidNames[name] or firstRaidQuests[source.qid] then return "firstRaid" end
+    -- The Darkmoon prize vendor (shown also while the Faire is away; a currency offer).
+    if source.kind == "vendor" and (source.creature == 14828
+        or (type(source.cost) == "string" and ("," .. source.cost):find(",19182:", 1, true))) then return "darkmoon" end
+end
+
+-- Only content that has not opened in Forever is left out; everything else is up to the filter options.
+function GearScoringEngine.isSourceAvailable(source)
+    local gate = source.contentGate
+    if gate == "legacyRaid" then return false end
+    if gate == "firstRaid" then return GetServerTime and GetServerTime() >= firstRaidEarliest or false end
+    return true
+end
+ns.IsContentSourceAvailable = GearScoringEngine.isSourceAvailable
+
+function GearScoringEngine.sourceInstanceType(source)
+    if source.contentGate == "legacyRaid" or source.contentGate == "firstRaid" then return "raid" end
+    if source.instanceType then return source.instanceType end
+    if dungeonMaps[source.map] then return "party" end
+    if source.map or source.kind == "quest" or not source.inst then return end
+    -- Older observations kept the instance name without a map ID.
+    if not dungeonNames then
+        dungeonNames = {}
+        for map, place in pairs(ns.GearDB and ns.GearDB.maps or {}) do
+            if dungeonMaps[map] and place.name then
+                dungeonNames[place.name:lower()] = true
+                local translated = L[place.name]
+                if translated then dungeonNames[translated:lower()] = true end
+            end
+        end
+    end
+    if dungeonNames[source.inst:lower()] then return "party" end
+end
+
+local sourceFilterRevision = 0
+function ns.IsItemSourceVisible(source)
+    if not GearScoringEngine.isSourceAvailable(source) then return false end
+    if not savedDB then return true end
+    if source.kind == "vendor" then
+        if savedDB.currencyOffers == false and (source.extendedCost or source.cost or source.contentGate == "darkmoon") then return false end
+        if savedDB.reputationOffers == false and ns.ReputationItems and ns.ReputationItems[source.item] then return false end
+    end
+    if savedDB.dungeonSources == false or savedDB.raidSources == false then
+        local instanceType = GearScoringEngine.sourceInstanceType(source)
+        if instanceType == "party" and savedDB.dungeonSources == false then return false end
+        if instanceType == "raid" and savedDB.raidSources == false then return false end
+    end
+    return true
+end
+
 function GearScoringEngine.addSource(rec, inst, boss, minLvl, kind, skill, extra)
     rec.kinds[kind] = true
     rec.searchText = nil   -- the names a search looks at change (ns:SourceSearchText)
@@ -158,19 +285,34 @@ function GearScoringEngine.addSource(rec, inst, boss, minLvl, kind, skill, extra
             if kind == "vendor" and extra.creature and stateFlag.creature == extra.creature then
                 if (stateFlag.inst == nil or stateFlag.inst == "") and inst and inst ~= "" then stateFlag.inst = inst end
                 if extra.learned and stateFlag.shared then stateFlag.shared = nil; stateFlag.learned = true end
+                stateFlag.map = stateFlag.map or extra.map
+                stateFlag.instanceType = extra.instanceType or stateFlag.instanceType
+                if extra.extendedCost ~= nil then
+                    stateFlag.extendedCost, stateFlag.cost = extra.extendedCost, extra.cost
+                elseif extra.cost then
+                    stateFlag.cost = extra.cost
+                end
+                stateFlag.contentGate = GearScoringEngine.classifySource(stateFlag)
                 return
             end
             if (kind == "quest" and stateFlag.qid == extra.qid)
                 or (kind ~= "quest" and stateFlag.inst == inst and stateFlag.boss == boss and stateFlag.creature == extra.creature and stateFlag.map == extra.map) then
                 -- the player now saw a row that came from shared records
                 if extra.learned and stateFlag.shared then stateFlag.shared = nil; stateFlag.learned = true end
+                stateFlag.instanceType = extra.instanceType or stateFlag.instanceType
+                if stateFlag.contentGate == "firstRaid" then
+                    stateFlag.learned = stateFlag.learned or extra.learned
+                    stateFlag.shared = not stateFlag.learned and (stateFlag.shared or extra.shared) or nil
+                end
                 return
             end
         end
     end
     local sourceData = { inst = inst, boss = boss, kind = kind, skill = skill }
     for entryKey, entryValue in pairs(extra) do sourceData[entryKey] = entryValue end
+    sourceData.contentGate = GearScoringEngine.classifySource(sourceData)
     rec.src[#rec.src + 1] = sourceData
+    if not GearScoringEngine.isSourceAvailable(sourceData) then return end
     if kind == "drop" and minLvl and minLvl > 0 then
         if not rec.minLvl or minLvl < rec.minLvl then rec.minLvl = minLvl end
         if not rec.estLvl or minLvl < rec.estLvl then rec.estLvl = minLvl end
@@ -299,9 +441,11 @@ function GearScoringEngine.inspectNewItems()
     for _, id in ipairs(ids) do shouldIncludeGearCandidate(id) end
 end
 
+-- a source from the bundled tables (not only seen by players) that is open in Forever
 function GearScoringEngine.containsKnown(rec)
     for _, stateFlag in ipairs(rec.src) do
-        if stateFlag.kind ~= "unknown" and not stateFlag.learned and not stateFlag.shared then return true end
+        if stateFlag.kind ~= "unknown" and not stateFlag.learned and not stateFlag.shared
+            and GearScoringEngine.isSourceAvailable(stateFlag) then return true end
     end
     return false
 end
@@ -311,31 +455,57 @@ function ns:HasKnownSource(id)
     return rec and GearScoringEngine.containsKnown(rec) or false
 end
 
-function ns:LearnSource(id, kind, e)
+-- any source that is known and open in Forever
+function ns:IsItemConfirmed(rec)
+    for _, source in ipairs(rec and rec.src or {}) do
+        if source.kind ~= "unknown" and GearScoringEngine.isSourceAvailable(source) then return true end
+    end
+    return false
+end
+
+-- nothing but "source unknown" (or no row at all)
+function ns:HasOnlyUnknownSource(rec)
+    for _, source in ipairs(rec and rec.src or {}) do
+        if source.kind ~= "unknown" then return false end
+    end
+    return true
+end
+
+function ns:LearnSource(id, kind, entry)
     if type(id) ~= "number" or not savedDB then return false end
     savedDB.learned = savedDB.learned or {}
-    local L2 = savedDB.learned
-    L2[kind] = L2[kind] or {}
-    local itemList = L2[kind][id]
-    if not itemList then itemList = {}; L2[kind][id] = itemList end
-    for _, optionRef in ipairs(itemList) do
-        if (kind == "quests" and optionRef.qid == e.qid) or (kind ~= "quests" and optionRef.boss == e.boss and (optionRef.inst or optionRef.zone) == (e.inst or e.zone)) then
-            return false
+    local rows = savedDB.learned
+    rows[kind] = rows[kind] or {}
+    local list = rows[kind][id] or {}
+    local recorded
+    for _, other in ipairs(list) do
+        if (other.t or 0) >= foreverLaunch and ((kind == "quests" and other.qid == entry.qid)
+            or (kind ~= "quests" and other.npc == entry.npc and other.boss == entry.boss
+                and (other.inst or other.zone) == (entry.inst or entry.zone) and other.map == entry.map)) then
+            local changed = false
+            for _, key in ipairs({ "instanceType", "extendedCost" }) do
+                if entry[key] ~= nil and entry[key] ~= other[key] then other[key], changed = entry[key], true end
+            end
+            if not changed then return false end
+            recorded = other
+            break
         end
     end
-    e.t = time and time() or nil
-    itemList[#itemList + 1] = e
-    if ns.indexState == "done" then
-        local rec = ns.index[id]
-        if rec == nil then rec = GearScoringEngine.constructRecord(id); ns.index[id] = rec end
-        if rec then
-            if kind == "drops" then GearScoringEngine.addSource(rec, e.inst, e.boss, nil, "drop", nil, { creature = e.npc, learned = true })
-            elseif kind == "quests" then GearScoringEngine.addSource(rec, e.title, "", nil, "quest", nil, { qid = e.qid, ql = e.lvl, ml = 0, choice = false, learned = true })
-            else GearScoringEngine.addSource(rec, e.zone, e.boss, nil, "vendor", nil, { creature = e.npc, learned = true }) end
-            
-            for index = #rec.src, 1, -1 do if rec.src[index].kind == "unknown" then table.remove(rec.src, index) end end
-            rec.kinds.unknown = nil
-            ns.knownIDs = nil
+    if recorded then
+        entry = recorded
+    else
+        entry.t = time()
+        list[#list + 1] = entry
+        rows[kind][id] = list
+    end
+    if self.indexState == "done" then
+        if self.IsCatalogSearchRunning and self:IsCatalogSearchRunning() then
+            GearScoringEngine.onSharedRecords({ drops = true })
+        else
+            GearScoringEngine.addRecordedSource(id, kind, entry, true)
+            self.knownIDs = nil
+            if self.frame and self.frame:IsShown() then self:ScheduleRefresh(0.25) end
+            if self.RefreshCatalogSearchForClass then self:RefreshCatalogSearchForClass() end
         end
     end
     return true
@@ -425,6 +595,18 @@ function GearScoringEngine.sharedSources(yieldFn)
         zoneCache[npcID] = name or false
         return name
     end
+    local function mapOf(npcID)
+        local map
+        if type(share.InstanceOf) == "function" then
+            local okInst, instanceMap = pcall(share.InstanceOf, npcID)
+            map = okInst and instanceMap or nil
+        end
+        if not map then
+            local shipped = seed("instances")
+            map = shipped and shipped[npcID]
+        end
+        return type(map) == "number" and map or nil
+    end
     local function nameOf(npcID)
         if type(share.SourceName) ~= "function" then return nil end
         local ok, n = pcall(share.SourceName, "n" .. npcID, ns.GetActiveLocale and ns.GetActiveLocale() or nil)
@@ -455,7 +637,7 @@ function GearScoringEngine.sharedSources(yieldFn)
             out[kind][itemID] = list
         end
         if kind == "drops" then
-            list[#list + 1] = { inst = zone, boss = name, npc = npcID }
+            list[#list + 1] = { inst = zone, boss = name, npc = npcID, map = mapOf(npcID) }
         else
             list[#list + 1] = { zone = zone, boss = name, npc = npcID }
         end
@@ -555,14 +737,13 @@ function GearScoringEngine.dropUnknownSource(rec)
     end
 end
 
--- sharedOnly: only the given shared sources (records received after the index
--- was built), added to the built index (see GearScoringEngine.mergeSharedBody)
-function GearScoringEngine.indexForeverExtra(sharedOnly, sharedGiven)
+-- the other bundled tables (learned and shared records: GearScoringEngine.indexRecordedSources)
+function GearScoringEngine.indexForeverExtra()
     local qcbit = CLASS_BIT[ns:GetActiveClassToken()]
     local raceID = select(3, UnitRace("player"))
     local qrbit = raceID and 2 ^ (raceID - 1) or nil
     local stateEntry = ns.indexStats
-    if not sharedOnly then stateEntry.extra = 0 end
+    stateEntry.extra = 0
     local entryIndex = ns.index
     local function ensureItemIndexRecord(id)
         local rec = entryIndex[id]
@@ -573,15 +754,13 @@ function GearScoringEngine.indexForeverExtra(sharedOnly, sharedGiven)
         end
         return rec or nil
     end
-    local skipKnown = false
     local function iterateEquipmentLocations(tbl, fn)
         if type(tbl) ~= "table" then return end
         for id, itemList in pairs(tbl) do
             local rec = ensureItemIndexRecord(id)
-            if rec and not (skipKnown and GearScoringEngine.containsKnown(rec)) then
-                if not sharedOnly then stateEntry.extra = stateEntry.extra + 1 end
-                for _, e in ipairs(itemList) do fn(rec, e) end
-                if sharedOnly and rec.new then GearScoringEngine.dropUnknownSource(rec) end
+            if rec then
+                stateEntry.extra = stateEntry.extra + 1
+                for _, e in ipairs(itemList) do fn(rec, e, id) end
             end
             GearScoringEngine.maybeYield()
         end
@@ -603,25 +782,11 @@ function GearScoringEngine.indexForeverExtra(sharedOnly, sharedGiven)
     end
     local myFaction = (UnitFactionGroup and UnitFactionGroup("player") or ""):lower()   
     local function resolveSideOK(e) return not e.side or e.side == "both" or e.side == myFaction end
-    local shared
-    if sharedOnly then
-        shared = type(sharedGiven) == "table" and sharedGiven or nil
-    else
-        local okShared, result = pcall(GearScoringEngine.sharedSources)
-        shared = okShared and result or nil
-    end
-    -- "or false" keeps ipairs going to the shared slot when nothing has been learned yet
-    local sourceTables = sharedOnly and { shared or false }
-        or { ns.CraftData, ns.ForeverExtra, ns.DungeonData, ns.WorldData, ns.ItemSources, (savedDB and savedDB.learned) or false, shared or false }
-    for _, coordinateHelper in ipairs(sourceTables) do
-        local learned = (savedDB and savedDB.learned and coordinateHelper == savedDB.learned) and true or nil
-        -- other players' records: not "seen by you", and not authoritative (see containsKnown)
-        local fromShare = (shared and coordinateHelper == shared) and true or nil
-        skipKnown = (learned or fromShare) and true or false
-        
+    for _, coordinateHelper in ipairs({ ns.CraftData or false, ns.ForeverExtra or false, ns.DungeonData or false,
+        ns.WorldData or false, ns.ItemSources or false }) do
         local onlyNew = (coordinateHelper == ns.WorldData or coordinateHelper == ns.ItemSources)
         if type(coordinateHelper) == "table" then
-            iterateEquipmentLocations(coordinateHelper.drops, function(rec, e) if not containsBoss(rec, e.boss) then GearScoringEngine.addSource(rec, e.inst, e.boss, nil, "drop", nil, { creature = e.npc, learned = learned, shared = fromShare }) end end)
+            iterateEquipmentLocations(coordinateHelper.drops, function(rec, e) if not containsBoss(rec, e.boss) then GearScoringEngine.addSource(rec, e.inst, e.boss, nil, "drop", nil, { creature = e.npc }) end end)
             iterateEquipmentLocations(coordinateHelper.quests, function(rec, e)
                 
                 local priorityQueue = e.qid and e.qid > 0 and ns.QUESTS and ns.QUESTS[e.qid]
@@ -632,14 +797,14 @@ function GearScoringEngine.indexForeverExtra(sharedOnly, sharedGiven)
                     GearScoringEngine.addSource(rec, (apiInfo and apiInfo.title) or e.title, "", nil, "quest", nil, {
                         qid = e.qid, ql = (apiInfo and apiInfo.level) or (priorityQueue and priorityQueue[2]) or e.lvl,
                         ml = GearScoringEngine.resolveQuestMinLevel(e.qid, e.minLevel), choice = e.choice == true,
-                        learned = learned, shared = fromShare, titleEn =(apiInfo and apiInfo.titleEn) or e.titleEn,
+                        titleEn = (apiInfo and apiInfo.titleEn) or e.titleEn,
                     })
                 end
             end)
-            iterateEquipmentLocations(coordinateHelper.vendors, function(rec, e)
+            iterateEquipmentLocations(coordinateHelper.vendors, function(rec, e, id)
                 if not resolveSideOK(e) then return end
                 if not (onlyNew and rec.kinds.vendor) then
-                    GearScoringEngine.addSource(rec, e.zone, e.boss, nil, "vendor", nil, { creature = e.npc, learned = learned, shared = fromShare })
+                    GearScoringEngine.addSource(rec, e.zone, e.boss, nil, "vendor", nil, { creature = e.npc, item = id })
                 end
             end)
             iterateEquipmentLocations(coordinateHelper.craft, function(rec, e)
@@ -647,6 +812,80 @@ function GearScoringEngine.indexForeverExtra(sharedOnly, sharedGiven)
                     GearScoringEngine.addSource(rec, e.skill, e.recipe and "도안 필요" or "", nil, "craft", e.lvl, e.spell and { spell = e.spell } or {})
                 end
             end)
+        end
+    end
+end
+
+local sourceCountKey = { drop = "bosses", quest = "quest", craft = "craft" }
+
+function GearScoringEngine.mergeVendorOffer(rec, kind, source)
+    if kind ~= "vendor" or not source.creature then return end
+    for _, stateFlag in ipairs(rec.src) do
+        if stateFlag.kind == "vendor" and stateFlag.creature == source.creature then
+            stateFlag.item = stateFlag.item or source.item
+            if source.extendedCost ~= nil then stateFlag.extendedCost = source.extendedCost end
+            stateFlag.cost = source.cost or stateFlag.cost
+            stateFlag.contentGate = GearScoringEngine.classifySource(stateFlag)
+        end
+    end
+end
+
+function GearScoringEngine.addRecordedSource(id, kind, entry, learned)
+    local info, name, boss, skill
+    local source = { learned = learned or nil, shared = not learned or nil, creature = entry.npc, map = entry.map,
+        item = id, instanceType = entry.instanceType }
+    if kind == "drops" then
+        kind, name, boss = "drop", entry.inst, entry.boss
+    elseif kind == "vendors" then
+        kind, name, boss = "vendor", entry.zone, entry.boss
+        source.cost, source.extendedCost = entry.cost, entry.extendedCost
+    elseif kind == "quests" then
+        local qid = entry.qid
+        local quest = ns.QUESTS and ns.QUESTS[qid]
+        local raceID = select(3, UnitRace("player"))
+        if quest and not (GearScoringEngine.containsBit(quest[4], CLASS_BIT[ns:GetActiveClassToken()])
+            and GearScoringEngine.containsBit(quest[5], raceID and 2 ^ (raceID - 1))) then return end
+        info = GearScoringEngine.resolveQuestInfo(qid)
+        kind, name = "quest", (info and info.title) or entry.title or (quest and quest[1])
+        source.qid, source.choice = qid, entry.choice == true
+        source.ql = (info and info.level) or entry.lvl or (quest and quest[2])
+        source.ml = GearScoringEngine.resolveQuestMinLevel(qid, entry.minLevel)
+        source.titleEn = (info and info.titleEn) or (quest and quest[1])
+    elseif kind == "craft" then
+        local recipes = ns.CraftData and ns.CraftData.craft and ns.CraftData.craft[id]
+        local recipe = recipes and recipes[1]
+        name, skill = (recipe and recipe.skill) or L["제작"], recipe and recipe.lvl
+        source.spell = recipe and recipe.spell
+    else
+        return
+    end
+    local rec = ns.index[id]
+    if rec == nil then
+        rec = GearScoringEngine.constructRecord(id)
+        ns.index[id] = rec
+        if rec then ns.indexStats.items = ns.indexStats.items + 1 end
+    end
+    if rec and GearScoringEngine.containsKnown(rec) then
+        -- the bundled tables name the source: only what a shop asks for is added to its row
+        GearScoringEngine.mergeVendorOffer(rec, kind, source)
+    elseif rec then
+        local before = #rec.src
+        GearScoringEngine.addSource(rec, name, boss, entry.minLvl, kind, skill, source)
+        local key = sourceCountKey[kind]
+        if key and #rec.src > before then ns.indexStats[key] = (ns.indexStats[key] or 0) + 1 end
+        if rec.new then GearScoringEngine.dropUnknownSource(rec) end
+    end
+end
+
+function GearScoringEngine.indexRecordedSources(records, learned)
+    for _, kind in ipairs({ "drops", "vendors", "quests", "craft" }) do
+        for id, entries in pairs(records and records[kind] or {}) do
+            for _, entry in ipairs(entries) do
+                if not learned or (entry.t or 0) >= foreverLaunch then
+                    GearScoringEngine.addRecordedSource(id, kind, entry, learned)
+                end
+            end
+            GearScoringEngine.maybeYield()
         end
     end
 end
@@ -700,6 +939,9 @@ function GearScoringEngine.indexBody()
 
     GearScoringEngine.indexQuests()
     GearScoringEngine.indexForeverExtra()
+    GearScoringEngine.indexRecordedSources(savedDB and savedDB.learned, true)
+    -- (never through pcall: it yields between the rows)
+    GearScoringEngine.indexRecordedSources(GearScoringEngine.sharedSources(GearScoringEngine.maybeYield))
     ns.indexBaseReady = true   
     GearScoringEngine.inspectNewItems()
 end
@@ -792,7 +1034,8 @@ local sharedStale, lastSharedMerge, mergeTimer = false, -SHARED_MERGE_GAP, false
 function GearScoringEngine.mergeSharedBody()
     local shared = GearScoringEngine.sharedSources(GearScoringEngine.maybeYield)
     if type(shared) ~= "table" then return end
-    GearScoringEngine.indexForeverExtra(true, shared)
+    GearScoringEngine.indexRecordedSources(savedDB and savedDB.learned, true)
+    GearScoringEngine.indexRecordedSources(shared)
 end
 
 function ns:MergeStaleSharedSources()
@@ -805,13 +1048,17 @@ function ns:MergeStaleSharedSources()
     mergeCo = coroutine.create(GearScoringEngine.mergeSharedBody)
 end
 
--- the open window takes new records without waiting for its next refresh
+function GearScoringEngine.hasOpenSourceWindow()
+    return (ns.frame and ns.frame:IsShown()) or (ns.IsCatalogSearchOpen and ns:IsCatalogSearchOpen())
+end
+
+-- The open windows take new records without waiting for their next refresh.
 function GearScoringEngine.scheduleSharedMerge()
-    if mergeTimer or not (ns.frame and ns.frame:IsShown()) or not (C_Timer and C_Timer.After) then return end
+    if mergeTimer or not GearScoringEngine.hasOpenSourceWindow() or not (C_Timer and C_Timer.After) then return end
     mergeTimer = true
     C_Timer.After(math.max(1, SHARED_MERGE_GAP - (GetTime() - lastSharedMerge)), function()
         mergeTimer = false
-        if ns.frame and ns.frame:IsShown() then ns:MergeStaleSharedSources() end
+        if GearScoringEngine.hasOpenSourceWindow() then ns:MergeStaleSharedSources() end
     end)
 end
 
@@ -820,6 +1067,7 @@ function GearScoringEngine.finishSharedMerge(ok, err)
     if not ok then ns.sharedMergeError = tostring(err) end
     ns.knownIDs = nil
     if ns.frame and ns.frame:IsShown() then ns:ScheduleRefresh(0.25) end
+    if ok and ns.RefreshCatalogSearchForClass then ns:RefreshCatalogSearchForClass() end
     -- records that came in while it ran
     if sharedStale then GearScoringEngine.scheduleSharedMerge() end
 end
@@ -846,7 +1094,10 @@ do
 end
 
 function ns:EnsureIndex()
-    if self.indexState == "done" then self:MergeStaleSharedSources() end
+    if self.indexState == "done" then
+        self:MergeStaleSharedSources()
+        if sharedStale then GearScoringEngine.scheduleSharedMerge() end
+    end
     if self.indexState == "running" or self.indexState == "done" or self.indexState == "empty" then return end
     wipe(self.index)
     self.indexBaseReady = false
@@ -925,6 +1176,14 @@ local tooltipStatsByID = {}
 function GearScoringEngine.tooltipStats(id)
     if not id then return nil end
     if tooltipStatsByID[id] ~= nil then return tooltipStatsByID[id] end
+    local rec = ns.index[id]
+    local equipLoc = rec and rec.loc
+    if not equipLoc and resolveItemInfoInstantC then equipLoc = select(4, resolveItemInfoInstantC(id)) end
+    if equipLoc == "INVTYPE_RELIC" then
+        -- Spell-specific increases can look like flat crit or other rating in an equip line.
+        tooltipStatsByID[id] = {}
+        return tooltipStatsByID[id]
+    end
     if not (C_TooltipInfo and C_TooltipInfo.GetItemByID) then return nil end
     local isCallOk, payloadData = pcall(C_TooltipInfo.GetItemByID, id)
     if not isCallOk or type(payloadData) ~= "table" or type(payloadData.lines) ~= "table" or #payloadData.lines == 0 then return nil end
@@ -1000,17 +1259,21 @@ function GearScoringEngine.resolveStats(link)
 end
 ns.GetStats = GearScoringEngine.resolveStats
 
--- relics (idol, libram, totem) work through effects the score can't read: they count by item level
-local RELIC_ILVL_WEIGHT = 0.15
-
 -- weights come from ns.StatWeights.For (Core/StatWeights.lua): plain stats by weight, hit / expertise / defense up to their caps
 function GearScoringEngine.evaluateItemRoleScore(link, ilvl, weights)
-    local scVal = (ilvl or 0) * ns.ILVL_WEIGHT
     local stats, complete = GearScoringEngine.resolveStats(link)
-    if stats then scVal = scVal + ns.StatWeights.Score(stats, weights) end
+    local score = stats and ns.StatWeights.Score(stats, weights) or 0
     local okLoc, _, _, _, equipLoc = pcall(resolveItemInfoInstantC, link)
-    if okLoc and equipLoc == "INVTYPE_RELIC" then scVal = scVal + (ilvl or 0) * RELIC_ILVL_WEIGHT end
-    return scVal, complete
+    if not okLoc or equipLoc ~= "INVTYPE_RELIC" then score = score + (ilvl or 0) * ns.ILVL_WEIGHT end
+    return score, complete
+end
+
+local function candidateComesFirst(a, b)
+    if a.relicPriority ~= b.relicPriority then
+        return (a.relicPriority or math.huge) < (b.relicPriority or math.huge)
+    end
+    if a.score ~= b.score then return a.score > b.score end
+    return a.e.id < b.e.id
 end
 
 local inspectTip, classPrefix
@@ -1102,7 +1365,7 @@ function GearScoringEngine.containsUseLine(id)
     return false
 end
 function GearScoringEngine.hasAbilityRelic(id, rec)
-    if not (rec.new and rec.loc == "INVTYPE_RELIC") then return false end
+    if rec.loc ~= "INVTYPE_RELIC" then return false end
     local unitRef = GearScoringEngine.containsUseLine(id)
     if unitRef ~= nil then return unitRef end
     if not resolveItemSpellC then return false end
@@ -1280,6 +1543,19 @@ local rankedLists = {} -- [spec index][slot group] = the first places { id, link
 local RANK_KEEP = 6
 ns.rankedLists = rankedLists
 
+function ns:RefreshGearFilters()
+    sourceFilterRevision = sourceFilterRevision + 1
+    wipe(bisRanks)
+    wipe(rankedLists)
+    if self.BisPreview and self.BisPreview.OnFiltersChanged then self.BisPreview.OnFiltersChanged() end
+    if self.frame and self.frame:IsShown() then
+        self:Refresh(true)
+    elseif self.BisPreview and self.BisPreview.RefreshFilteredRanks then
+        self.BisPreview.RefreshFilteredRanks()
+    end
+    if self.RefreshCatalogSearchForClass then self:RefreshCatalogSearchForClass() end
+end
+
 function ns:IsItemUsableByActiveClass(rec, id)
     local rules = ns.CLASS_RULES[ns:GetActiveClassToken()]
     if not rules then return true end
@@ -1347,7 +1623,8 @@ function ns:EvaluateAllSlotCandidates()
     local cand, ready, pending, skipped = 0, 0, 0, 0
     local errCount, firstErr = 0, nil
     local function handle(id, rec)
-        if rec and GearScoringEngine.isItemUsableByClass(rec, rules, armorType, dwOK) and ns:IsItemSourceAllowed(rec, id, sourceLevel)
+        if rec and GearScoringEngine.isItemUsableByClass(rec, rules, armorType, dwOK) and ns:IsArmorMaterialAllowed(rec)
+           and ns:IsItemSourceAllowed(rec, id, sourceLevel)
            and not (savedDB.mobCut and rec.minLvl and not ((rec.kinds.craft and savedDB.crafting) or (rec.kinds.quest and savedDB.quests)) and rec.minLvl > maxReq + 8) then
             cand = cand + 1
             local name, link, quality, ilvl, reqLevel = rec.name, rec.link, rec.quality, rec.ilvl, rec.req
@@ -1358,15 +1635,8 @@ function ns:EvaluateAllSlotCandidates()
                 end
             end
             if not name then
-                local tier = 4
-                if not rec.new then
-                    local elVal = rec.estLvl or rec.minLvl
-                    if (elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) or ns:IsBestInSlotCandidate(id) then
-                        tier = 2
-                    else
-                        tier = 3
-                    end
-                end
+                local elVal = rec.estLvl or rec.minLvl
+                local tier = rec.new and 4 or ((elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) and 2 or 3)
                 requestUncachedItemData(id, tier)
                 if dead[id] then skipped = skipped + 1 else pending = pending + 1 end
             else
@@ -1374,7 +1644,7 @@ function ns:EvaluateAllSlotCandidates()
                 if rec.junk == nil then
                     if rec.new and GearScoringEngine.hasJunkName(name) then
                         rec.junk = true
-                    elseif rec.new and rec.loc == "INVTYPE_RELIC" then
+                    elseif rec.loc == "INVTYPE_RELIC" then
                         local unitRef = GearScoringEngine.containsUseLine(id)
                         if unitRef ~= nil then rec.junk = unitRef end
                     else
@@ -1446,31 +1716,34 @@ function ns:EvaluateAllSlotCandidates()
                     end
                 end
                 for _, e in ipairs(buckets[greenVal.key]) do
-                    local score = scVal[e.id]
-                    if not score then
-                        local complete
-                        score, complete = GearScoringEngine.evaluateItemRoleScore(e.link, e.ilvl, weights)
-                        if complete then scVal[e.id] = score end
-                    end
-                    local svVal
-                    if sortTokens then
-                        svVal = 0
-                        local stt = GearScoringEngine.resolveStats(e.link)
-                        if stt then
-                            for _, grp in ipairs(sortTokens) do
-                                local matchRef = 0
-                                for _, tkVal in ipairs(grp) do if (stt[tkVal] or 0) > matchRef then matchRef = stt[tkVal] end end
-                                svVal = svVal + matchRef
+                    local relic = e.rec.loc == "INVTYPE_RELIC"
+                    local relicPriority = relic and spec.relics and spec.relics[e.id] or nil
+                    if not relic or relicPriority then
+                        local score = scVal[e.id]
+                        if not score then
+                            local complete
+                            score, complete = GearScoringEngine.evaluateItemRoleScore(e.link, e.ilvl, weights)
+                            if complete then scVal[e.id] = score end
+                        end
+                        local svVal
+                        if sortTokens then
+                            svVal = 0
+                            local stt = GearScoringEngine.resolveStats(e.link)
+                            if stt then
+                                for _, grp in ipairs(sortTokens) do
+                                    local matchRef = 0
+                                    for _, tkVal in ipairs(grp) do if (stt[tkVal] or 0) > matchRef then matchRef = stt[tkVal] end end
+                                    svVal = svVal + matchRef
+                                end
                             end
                         end
+                        itemList[#itemList + 1] = { e = e, score = score, bis = 0, sv = svVal, relicPriority = relicPriority }
                     end
-                    itemList[#itemList + 1] = { e = e, score = score, bis = 0, sv = svVal }
                 end
-                table.sort(itemList, function(alphaVal, buttonWidget)
-                    if alphaVal.score ~= buttonWidget.score then return alphaVal.score > buttonWidget.score end
-                    return alphaVal.e.id < buttonWidget.e.id
-                end)
+                table.sort(itemList, candidateComesFirst)
                 local base, baseLink, baseReady = GearScoringEngine.computeEquippedSlotScore(greenVal, weights)
+                local equippedRelicID = greenVal.key == "RANGED" and spec.relics and baseLink and tonumber(baseLink:match("item:(%d+)"))
+                local baseRelicPriority = equippedRelicID and spec.relics[equippedRelicID]
                 local weaponSwitch = (greenVal.key == "MAIN1H" or greenVal.key == "OFF") and twoHanded
                 if greenVal.key == "MAIN2H" and not other and not twoHanded then
                     local offLink = GetInventoryItemLink("player", 17)
@@ -1512,6 +1785,9 @@ function ns:EvaluateAllSlotCandidates()
                 local function isUpgrade(boxWidth)
                     -- an item already worn in this group (e.g. the better ring/trinket) is never an upgrade over the other slot
                     if not comparable or worn[boxWidth.e.id] then return false end
+                    if boxWidth.relicPriority then
+                        return emptySlot or (baseRelicPriority and boxWidth.relicPriority < baseRelicPriority) or false
+                    end
                     if emptySlot then return boxWidth.score > 0 end
                     return boxWidth.score > base * (1 + ns.UPGRADE_MARGIN_PCT) + ns.UPGRADE_MARGIN_ABS
                 end
@@ -1521,7 +1797,8 @@ function ns:EvaluateAllSlotCandidates()
                 local function pick(boxWidth, hasUpgrade)
                     local e = boxWidth.e
                     picked[#picked + 1] = { id = e.id, link = e.link, ilvl = e.ilvl, req = e.req, rec = e.rec,
-                        quality = e.quality, score = boxWidth.score, upgrade = hasUpgrade, baseIlvl = baseIlvl, baseScore = base,
+                        quality = e.quality, score = boxWidth.score, relic = boxWidth.relicPriority ~= nil,
+                        upgrade = hasUpgrade, baseIlvl = baseIlvl, baseScore = base,
                         bis = boxWidth.bis, rank = boxWidth.rank, worn = worn[e.id] and true or false,
                         baseLink = baseLink, weights = weights, sortVal = boxWidth.sv, comparable = comparable, compareNote = compareNote }
                 end
@@ -1546,7 +1823,7 @@ function ns:EvaluateAllSlotCandidates()
                         if savedDB.upgradeOnly and not presentReference and not hasUpgrade and not worn[e.id] then break end
                     end
                     if allowed(e) then
-                        if boxWidth.score - (e.ilvl or 0) * ns.ILVL_WEIGHT > 1e-6 then
+                        if boxWidth.relicPriority or boxWidth.score - (e.ilvl or 0) * ns.ILVL_WEIGHT > 1e-6 then
                             rank = rank + 1
                             boxWidth.rank = rank
                             if rank <= bisCount + 2 then
@@ -1555,7 +1832,8 @@ function ns:EvaluateAllSlotCandidates()
                             end
                             if rank <= keep then
                                 rankedList[#rankedList + 1] = { id = e.id, link = e.link, ilvl = e.ilvl, req = e.req, rec = e.rec,
-                                    quality = e.quality, score = boxWidth.score, rank = rank, bis = boxWidth.bis,
+                                    quality = e.quality, score = boxWidth.score, relic = boxWidth.relicPriority ~= nil,
+                                    rank = rank, bis = boxWidth.bis,
                                     worn = worn[e.id] and true or false, upgrade = hasUpgrade }
                             end
                         end
@@ -1575,8 +1853,7 @@ function ns:EvaluateAllSlotCandidates()
                         for i, x in ipairs(itemList) do order[i] = x end
                         table.sort(order, function(alphaVal, buttonWidget)
                             if alphaVal.sv ~= buttonWidget.sv then return alphaVal.sv > buttonWidget.sv end
-                            if alphaVal.score ~= buttonWidget.score then return alphaVal.score > buttonWidget.score end
-                            return alphaVal.e.id < buttonWidget.e.id
+                            return candidateComesFirst(alphaVal, buttonWidget)
                         end)
                     end
                     for _, boxWidth in ipairs(order) do
@@ -1605,6 +1882,7 @@ function ns:EvaluateAllSlotCandidates()
                                 picked[#picked + 1] = { id = wid, link = link, ilvl = ilvl or 0, req = reqLevel or 0, rec = rec,
                                     quality = quality, score = (GearScoringEngine.evaluateItemRoleScore(link, ilvl, weights)), upgrade = false,
                                     baseIlvl = baseIlvl, baseScore = base, bis = 0, worn = true, baseLink = baseLink, weights = weights,
+                                    relic = wornLoc == "INVTYPE_RELIC",
                                     comparable = comparable, compareNote = compareNote }
                             end
                         end
@@ -1650,10 +1928,11 @@ function GearScoringEngine.resolveQuestDone(qid)
 end
 
 function GearScoringEngine.resolveSrcAllowed(sourceData)
+    if not ns.IsItemSourceVisible(sourceData) then return false end
     local entryKey = sourceData.kind
     if entryKey == "craft" then return savedDB.crafting and true or false end
-    if savedDB.sourcedOnly and (entryKey == "unknown" or (sourceData.chance and sourceData.chance < (savedDB.minChance or 0))) then return false end
-    if entryKey == "unknown" then return savedDB.newItems and true or false end
+    if entryKey == "unknown" then return savedDB.unknownItems and not savedDB.sourcedOnly or false end
+    if savedDB.sourcedOnly and sourceData.chance and sourceData.chance < (savedDB.minChance or 0) then return false end
     if entryKey == "quest" then return savedDB.quests and true or false end   
 
     if sourceData.chance and sourceData.chance < (savedDB.minChance or 0) then return savedDB.auction and true or false end
@@ -1794,26 +2073,32 @@ ns.GetLocalizedInstanceName, ns.GetLocalizedBossName = GearScoringEngine.locInst
 function ns:SourceSearchText(rec)
     if type(rec) ~= "table" then return "" end
     local lang = (ns.GetActiveLocale and ns.GetActiveLocale()) or ""
-    if rec.searchText and rec.searchLang == lang then return rec.searchText end
+    if rec.searchText and rec.searchLang == lang and rec.searchFilterRevision == sourceFilterRevision then return rec.searchText end
     local parts = {}
+    local hasSchedule
     for _, stateFlag in ipairs(rec.src or {}) do
-        parts[#parts + 1] = stateFlag.boss or ""
-        parts[#parts + 1] = stateFlag.inst or ""
-        if stateFlag.boss and stateFlag.boss ~= "" and stateFlag.boss ~= "?" then
-            local ok, name = pcall(GearScoringEngine.locBoss, stateFlag.boss, stateFlag.creature)
-            if ok and type(name) == "string" then parts[#parts + 1] = name end
-        end
-        if stateFlag.kind == "quest" then
-            local ok, title = pcall(ns.QuestTitle, ns, stateFlag)
-            if ok and type(title) == "string" then parts[#parts + 1] = title end
-        elseif stateFlag.inst and stateFlag.inst ~= "" then
-            local ok, name = pcall(GearScoringEngine.locInst, stateFlag.inst)
-            if ok and type(name) == "string" then parts[#parts + 1] = name end
+        hasSchedule = hasSchedule or stateFlag.contentGate
+        if ns.IsItemSourceVisible(stateFlag) then
+            parts[#parts + 1] = stateFlag.boss or ""
+            parts[#parts + 1] = stateFlag.inst or ""
+            if stateFlag.boss and stateFlag.boss ~= "" and stateFlag.boss ~= "?" then
+                local ok, name = pcall(GearScoringEngine.locBoss, stateFlag.boss, stateFlag.creature)
+                if ok and type(name) == "string" then parts[#parts + 1] = name end
+            end
+            if stateFlag.kind == "quest" then
+                local ok, title = pcall(ns.QuestTitle, ns, stateFlag)
+                if ok and type(title) == "string" then parts[#parts + 1] = title end
+            elseif stateFlag.inst and stateFlag.inst ~= "" then
+                local ok, name = pcall(GearScoringEngine.locInst, stateFlag.inst)
+                if ok and type(name) == "string" then parts[#parts + 1] = name end
+            end
         end
     end
-    rec.searchText = string.lower(table.concat(parts, " "))
-    rec.searchLang = lang
-    return rec.searchText
+    local text = string.lower(table.concat(parts, " "))
+    if not hasSchedule then
+        rec.searchText, rec.searchLang, rec.searchFilterRevision = text, lang, sourceFilterRevision
+    end
+    return text
 end
 
 -- zone / dungeon of a source, or nil when it isn't known (shared records can lack it)
@@ -1931,7 +2216,8 @@ function GearScoringEngine.resolveKnownSource(rec)
     local best, bpVal
     for _, stateFlag in ipairs(rec.src) do
         local anchorTarget = EST_KIND[stateFlag.kind]
-        if anchorTarget and (not bpVal or anchorTarget < bpVal) then best, bpVal = stateFlag, anchorTarget end
+        if anchorTarget and GearScoringEngine.isSourceAvailable(stateFlag)
+            and (not bpVal or anchorTarget < bpVal) then best, bpVal = stateFlag, anchorTarget end
     end
     return best
 end
@@ -2110,7 +2396,8 @@ function ns:Prewarm()
     local armorType = GearScoringEngine.resolveArmorType(rules, level)
     local dwOK = rules.dualWield and level >= (ns.DUAL_WIELD_LEVEL[class] or 99) or false
     for id, rec in pairs(self.index) do
-        if rec and not rec.new and not rec.name and GearScoringEngine.isItemUsableByClass(rec, rules, armorType, dwOK) then
+        if rec and not rec.new and not rec.name and GearScoringEngine.isItemUsableByClass(rec, rules, armorType, dwOK) and self:IsArmorMaterialAllowed(rec)
+            and self:IsItemConfirmed(rec) then
             if not hasCached or not hasCached(id) then
                 local elVal = rec.estLvl or rec.minLvl
                 if (elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) or self:IsBestInSlotCandidate(id) then
@@ -2199,7 +2486,7 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
         elseif coroutine.status(indexCo) == "dead" then
             indexCo = nil
             baseNotified = false
-            ns.indexState = (ns.indexStats.items > 0) and "done" or "empty"
+            ns.indexState = "done"
             if ns.indexState == "done" and ns.FlushPendingLearn then pcall(ns.FlushPendingLearn) end
             if ns.frame and ns.frame:IsShown() then
                 local okR, errR = pcall(ns.Refresh, ns)
@@ -2307,7 +2594,7 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
     elseif event == "PLAYER_REGEN_ENABLED" then
         if ns.indexState == "idle" or ns.indexState == "empty" then ns:Refresh(true) end
         -- records that came in during combat, while the window is open
-        if ns.indexState == "done" and ns.frame and ns.frame:IsShown() then ns:MergeStaleSharedSources() end
+        if ns.indexState == "done" and GearScoringEngine.hasOpenSourceWindow() then ns:MergeStaleSharedSources() end
     end
 end)
 
@@ -2350,7 +2637,7 @@ SlashCmdList["EZWOWBESTGEARFINDER"] = function(msg)
         local level = UnitLevel("player")
         local dwVal = rules.dualWield and level >= (ns.DUAL_WIELD_LEVEL[class] or 99) or false
         local minReq, maxReq = ns:GetLevelFilterRange()
-        platformHelper(("loc=%s class=%s sub=%s new=%s"):format(tostring(rec.loc), tostring(rec.classID), tostring(rec.subID), tostring(rec.new)))
+        platformHelper(("loc=%s class=%s sub=%s"):format(tostring(rec.loc), tostring(rec.classID), tostring(rec.subID)))
         for _, srVal in ipairs(rec.src) do
             platformHelper(("src kind=%s inst=%s allowed=%s%s"):format(tostring(srVal.kind), tostring(srVal.inst), tostring(GearScoringEngine.resolveSrcAllowed(srVal)),
                 srVal.qid and (" qid=" .. srVal.qid .. " done=" .. tostring(GearScoringEngine.resolveQuestDone(srVal.qid))) or ""))
@@ -2464,9 +2751,9 @@ SlashCmdList["EZWOWBESTGEARFINDER"] = function(msg)
         ns:UpdateLauncher()
         GearScoringEngine.printAddonChatMessage(L["화면 아이콘: "] .. (savedDB.iconShown and L["켜짐"] or L["꺼짐"]))
     elseif msg == "new" or msg == "신규" then
-        savedDB.newItems = not savedDB.newItems
-        GearScoringEngine.printAddonChatMessage(L["신규 아이템(출처 불명) 포함: "] .. (savedDB.newItems and L["켜짐"] or L["꺼짐"]))
-        ns:Refresh(true)
+        savedDB.unknownItems = not savedDB.unknownItems
+        GearScoringEngine.printAddonChatMessage(L["신규 아이템(출처 불명) 포함: "] .. (savedDB.unknownItems and L["켜짐"] or L["꺼짐"]))
+        ns:RefreshGearFilters()
     elseif msg == "rescan" or msg == "재검색" then
         savedDB.scan = {}
         -- items remembered as not in the game are checked again too
@@ -2505,8 +2792,8 @@ function ns:OpenInMapFinder(id, rec, link)
     local query
     local itemName = (id and resolveItemInfoC and resolveItemInfoC(id)) or (type(link) == "string" and link:match("%[(.-)%]"))
     rec = rec or (id and self.index and self.index[id])
-    if rec and type(rec.src) == "table" and #rec.src > 0 then
-        local stateFlag = rec.src[1]
+    local stateFlag = rec and self:PrimarySource(rec)
+    if stateFlag then
         if stateFlag.kind == "quest" and type(stateFlag.inst) == "string" and stateFlag.inst ~= "" then
             query = "Q " .. stateFlag.inst
         elseif stateFlag.kind == "vendor" and type(stateFlag.boss) == "string" and stateFlag.boss ~= "" then

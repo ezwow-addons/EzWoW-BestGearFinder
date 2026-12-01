@@ -41,7 +41,7 @@ local BOTTOM = {
 local ALL = {}
 for _, list in ipairs({ LEFT, RIGHT, BOTTOM }) do for _, info in ipairs(list) do ALL[#ALL + 1] = info end end
 
-local frame, model, menu, specTabs, statLines, noteText, scoreText, referenceButton
+local frame, model, menu, specTabs, statLines, noteText, scoreText, referenceButton, setButton
 local slotButtons = {}
 local state = { si = nil, sel = {}, custom = false }
 
@@ -82,6 +82,87 @@ local function entryLoc(entry)
     if not entry or entry == NONE or not entry.link then return nil end
     local ok, _, _, _, loc = pcall(C_Item.GetItemInfoInstant, entry.link)
     return ok and loc or nil
+end
+
+local itemEquipLimits = {}
+local function equipmentLimit(entry)
+    if not entry or entry == NONE or not entry.id then return end
+    local id = entry.id
+    local cached = itemEquipLimits[id]
+    if cached ~= nil then return cached or nil end
+    local function remember(key, maximum)
+        local limit = { key = key, maximum = maximum }
+        itemEquipLimits[id] = limit
+        return limit
+    end
+    local function readable(value) return not issecretvalue or not issecretvalue(value) end
+    local info = C_Item and C_Item.GetItemUniquenessByID
+    if type(info) == "function" then
+        local ok, unique, name, maximum, category = pcall(info, id)
+        if ok and readable(unique) and readable(name) and readable(maximum) and readable(category) then
+            if type(maximum) == "number" and maximum > 0 then
+                local key = type(category) == "number" and category > 0 and category
+                    or type(name) == "string" and name ~= "" and name or -id
+                return remember(key, maximum)
+            elseif unique == true then
+                return remember(-id, 1)
+            elseif unique == false then
+                itemEquipLimits[id] = false
+                return
+            end
+        end
+    end
+    local lookup = (C_Item and C_Item.GetItemUniqueness) or _G.GetItemUniqueness
+    if type(lookup) == "function" then
+        local ok, category, maximum = pcall(lookup, id)
+        if ok and readable(category) and readable(maximum) and type(maximum) == "number" and maximum > 0 then
+            return remember(type(category) == "number" and category > 0 and category or -id, maximum)
+        end
+    end
+    -- Older clients can expose the restriction only in their item tooltip.
+    local getTip = C_TooltipInfo and C_TooltipInfo.GetItemByID
+    local pattern = ns.SetBonus and ns.SetBonus.PatternOf and ns.SetBonus.PatternOf(_G.ITEM_LIMIT_CATEGORY_MULTIPLE)
+    if type(getTip) ~= "function" or (not pattern and not _G.ITEM_UNIQUE_EQUIPPABLE) then return end
+    local ok, tip = pcall(getTip, id)
+    if not ok or type(tip) ~= "table" or type(tip.lines) ~= "table" then return end
+    local first = tip.lines[1] and tip.lines[1].leftText
+    if not readable(first) or type(first) ~= "string" or first == "" or first == _G.RETRIEVING_ITEM_INFO then return end
+    local complete = true
+    for _, line in ipairs(tip.lines) do
+        local text = line.leftText
+        if not readable(text) then
+            complete = false
+        elseif type(text) == "string" then
+            text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+            if pattern then
+                local name, maximum = text:match(pattern)
+                maximum = tonumber(maximum)
+                if name and maximum and maximum > 0 then return remember(name, maximum) end
+            end
+            if text == _G.ITEM_UNIQUE_EQUIPPABLE then return remember(-id, 1) end
+        end
+    end
+    if complete then itemEquipLimits[id] = false end
+end
+
+local function acceptEquipmentLimit(used, entry)
+    local limit = equipmentLimit(entry)
+    if not limit then return true end
+    local count = used[limit.key] or 0
+    if count >= limit.maximum then return false end
+    used[limit.key] = count + 1
+    return true
+end
+
+local function enforceEquipmentLimits(sel, preferred)
+    local used, picked = {}, {}
+    for _, inv in ipairs(preferred or {}) do
+        picked[inv] = true
+        if not acceptEquipmentLimit(used, sel[inv]) then sel[inv] = NONE end
+    end
+    for _, info in ipairs(ALL) do
+        if not picked[info.inv] and not acceptEquipmentLimit(used, sel[info.inv]) then sel[info.inv] = NONE end
+    end
 end
 
 -- the slot group an item is weighed in, for one inventory slot
@@ -125,14 +206,21 @@ function BisPreview.defaultSet(si)
     end
     local twoHand = ranked(si, "MAIN2H")[1]
     local oneHand = ranked(si, "MAIN1H")[1]
+    local wornMain = wornEntry(16)
+    if entryLoc(wornMain) == "INVTYPE_2HWEAPON" then
+        if not oneHand then twoHand = twoHand or wornMain end
+    else
+        oneHand = oneHand or wornMain
+    end
     local offHand = firstOther(ranked(si, "OFF"), oneHand and oneHand.id)
     local pairScore = (oneHand and oneHand.score or 0) + (offHand and offHand.score or 0)
-    if twoHand and twoHand.score >= pairScore then
+    if twoHand and (not oneHand or (twoHand.score or 0) >= pairScore) then
         sel[16], sel[17] = twoHand, NONE
     else
-        sel[16] = oneHand or wornEntry(16)
+        sel[16] = oneHand
         sel[17] = offHand or wornEntry(17)
     end
+    enforceEquipmentLimits(sel)
     return sel
 end
 
@@ -312,7 +400,7 @@ function BisPreview.refreshStats()
     if score >= 0 then scoreText:SetTextColor(0.41, 0.85, 0.64) else scoreText:SetTextColor(0.95, 0.45, 0.45) end
     -- item sets of the chosen gear, below the stats: "Name (3/5)" and how many bonuses come on or go off
     -- against the gear worn now; the bonuses themselves are on the row's tooltip (Modules/SetBonus.lua)
-    local setRows = (not ns.viewClass and ns.SetBonus) and ns.SetBonus.Rows(state.sel, BisPreview.currentSet()) or {}
+    local setRows = ns.SetBonus and ns.SetBonus.Rows(state.sel, BisPreview.currentSet()) or {}
     local room = #statLines - #setRows
     for i = #rows, math.max(room, 0) + 1, -1 do rows[i] = nil end
     for _, row in ipairs(setRows) do rows[#rows + 1] = row end
@@ -353,7 +441,7 @@ function BisPreview.refresh()
     if not specs[state.si] then state.si = 1 end
     local ref = currentReference()
     referenceButton:SetShown(#referenceSpecs() > 0)
-    referenceButton:SetText(ref and referenceName(ref) or L["전문화별 참고 장비"])
+    referenceButton:SetText(ref and (L["참고 장비"] .. " · " .. referenceName(ref)) or L["전문화별 참고 장비"])
     for i, tab in ipairs(specTabs) do
         local spec = specs[i]
         if spec then
@@ -372,15 +460,22 @@ end
 
 -- new places from a weighing of the slots: shown again unless slots were picked by hand
 function BisPreview.OnRanksUpdated()
-    if frame and frame:IsShown() and not state.custom then BisPreview.refresh() end
+    if frame and frame:IsShown() then
+        if not state.custom then BisPreview.refresh() end
+        if BisPreview.UpdateSetMenu then BisPreview.UpdateSetMenu() end
+    end
+end
+
+function BisPreview.OnFiltersChanged()
+    if not frame or not frame:IsShown() then return end
+    state.custom = false
+    menu:Hide()
 end
 
 -----------------------------------------------------------------------------
 -- Picking another place for a slot
 -----------------------------------------------------------------------------
-local function choose(info, entry)
-    state.custom = true
-    local sel = state.sel
+local function assignSlot(sel, info, entry)
     if info.group == "FINGER" or info.group == "TRINKET" then
         local other = (info.inv == 11 and 12) or (info.inv == 12 and 11) or (info.inv == 13 and 14) or 13
         local otherEntry = sel[other]
@@ -392,13 +487,24 @@ local function choose(info, entry)
             sel[17] = firstOther(ranked(state.si, "OFF"), entry and entry.id) or wornEntry(17)
         end
     elseif info.inv == 17 and sel[16] and sel[16] ~= NONE and entryLoc(sel[16]) == "INVTYPE_2HWEAPON" then
-        sel[16] = firstOther(ranked(state.si, "MAIN1H"), entry and entry.id) or wornEntry(16)
+        local replacement = firstOther(ranked(state.si, "MAIN1H"), entry and entry.id) or wornEntry(16)
+        sel[16] = entryLoc(replacement) ~= "INVTYPE_2HWEAPON" and replacement or NONE
     end
     sel[info.inv] = entry
+end
+
+local function refreshSelection()
+    state.custom = true
     menu:Hide()
     BisPreview.refreshSlots()
     BisPreview.dressModel()
     BisPreview.refreshStats()
+end
+
+local function choose(info, entry)
+    assignSlot(state.sel, info, entry)
+    enforceEquipmentLimits(state.sel, { info.inv })
+    refreshSelection()
 end
 
 local menuRows = {}
@@ -408,16 +514,31 @@ local function menuRow(i)
     local row = menuRows[i]
     if row then return row end
     row = CreateFrame("Button", nil, menu)
-    row:SetSize(330, 24)
     row.icon = row:CreateTexture(nil, "ARTWORK")
     row.icon:SetSize(20, 20)
     row.icon:SetPoint("LEFT", 4, 0)
     row.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
     row.text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     row.text:SetPoint("LEFT", row.icon, "RIGHT", 6, 0)
-    row.text:SetPoint("RIGHT", -6, 0)
     row.text:SetJustifyH("LEFT")
     row.text:SetWordWrap(false)
+    row.level = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    row.level:SetPoint("RIGHT", -6, 0)
+    row.level:SetWidth(100)
+    row.level:SetJustifyH("RIGHT")
+    row.level:SetWordWrap(false)
+    row.details = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.details:SetPoint("RIGHT", row.level, "LEFT", -8, 0)
+    row.details:SetWidth(214)
+    row.details:SetTextColor(0.655, 0.725, 0.773)
+    row.details:SetJustifyH("LEFT")
+    row.details:SetWordWrap(false)
+    row.recommendedSpec = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    row.recommendedSpec:SetPoint("RIGHT", row.details, "LEFT", -8, 0)
+    row.recommendedSpec:SetWidth(92)
+    row.recommendedSpec:SetTextColor(0.52, 0.83, 0.70)
+    row.recommendedSpec:SetJustifyH("LEFT")
+    row.recommendedSpec:SetWordWrap(false)
     row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
     row:SetScript("OnEnter", function(self)
         if not self.entry or self.entry == NONE or not self.entry.link then return end
@@ -431,6 +552,8 @@ local function menuRow(i)
 end
 
 local function renderMenu()
+    local isSetMenu = menu.owner == setButton
+    local rowWidth = isSetMenu and 648 or 330
     local y = -8
     local shown = math.min(MENU_VISIBLE_ROWS, #menuItems - menuOffset)
     for i = 1, shown do
@@ -438,6 +561,17 @@ local function renderMenu()
         local row = menuRow(i)
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", 6, y)
+        row:SetSize(rowWidth, 24)
+        local rightInset = item.recommendedSpec and 434 or item.details and 334 or item.levelText and 112 or 6
+        row.text:SetPoint("RIGHT", -rightInset, 0)
+        row.level:SetText(item.levelText or "")
+        if item.levelText then ns.UIKit:FitFontString(row.level, 100, 1) end
+        row.details:SetText(item.details or "")
+        row.details:SetShown(item.details ~= nil)
+        if item.details then ns.UIKit:FitFontString(row.details, 214, 1) end
+        row.recommendedSpec:SetShown(item.recommendedSpec ~= nil)
+        row.recommendedSpec:SetText(item.recommendedSpec and L[item.recommendedSpec] or "")
+        if item.recommendedSpec then ns.UIKit:FitFontString(row.recommendedSpec, 92, 1) end
         if item.header then
             row.entry = nil
             row.icon:Hide()
@@ -461,11 +595,12 @@ local function renderMenu()
                 name = name .. "  " .. format(L["요구 %d"], entry.req)
             end
             local place = tagFor(entry)
-            local scoreText = entry.score and ("  |cff9baabd" .. format(L["점수 %.1f"], entry.score) .. "|r") or ""
+            local scoreText = entry.score and not entry.relic and ("  |cff9baabd" .. format(L["점수 %.1f"], entry.score) .. "|r") or ""
             row.text:SetText(format("|cff%02x%02x%02x%s|r  %s%s", r * 255, g * 255, b * 255, name, place, scoreText))
             row:EnableMouse(true)
             row:SetScript("OnClick", item.pick)
         end
+        ns.UIKit:FitFontString(row.text, rowWidth - 30 - rightInset, 1)
         row:Show()
         y = y - 24
     end
@@ -473,12 +608,14 @@ local function renderMenu()
     local scrollable = #menuItems > MENU_VISIBLE_ROWS
     menu.range:SetShown(scrollable)
     if scrollable then menu.range:SetText(format("%d–%d / %d", menuOffset + 1, menuOffset + shown, #menuItems)) end
-    menu:SetSize(342, -y + (scrollable and 24 or 8))
+    menu:SetSize(rowWidth + 12, -y + (scrollable and 24 or 8))
 end
 
-local function openMenu(items, button, below)
+local function openMenu(items, button, below, preserveOffset)
     if #items == 0 then menu:Hide(); return end
-    menuItems, menuOffset = items, 0
+    menuItems = items
+    menuOffset = preserveOffset and math.max(0, math.min(menuOffset, #items - MENU_VISIBLE_ROWS)) or 0
+    menu.owner = button
     renderMenu()
     menu:ClearAllPoints()
     if below then
@@ -499,6 +636,8 @@ local function refreshReferenceEntry(entry, id)
 end
 
 local function referenceEntry(id)
+    local rec = ns.index[id]
+    if not rec or not ns:IsArmorMaterialAllowed(rec) or not ns:IsItemSourceAllowed(rec) then return end
     local entry = { id = id, link = "item:" .. id, ilvl = 0, reference = true }
     if refreshReferenceEntry(entry, id) or ns:RequestItem(id) then return entry end
 end
@@ -548,8 +687,10 @@ function BisPreview.openMenu(info, button)
 end
 
 local function openReferenceMenu()
-    local items = {}
+    if menu:IsShown() and menu.owner == referenceButton then menu:Hide(); return end
+    local items, selected = {}, currentReference()
     local function add(label, spec)
+        if spec == selected then label = "|cfff1bd57> |r" .. label end
         items[#items + 1] = { label = label, action = function()
             state.reference = spec
             menu:Hide()
@@ -559,6 +700,227 @@ local function openReferenceMenu()
     add(L["기본 추천만 보기"])
     for _, spec in ipairs(referenceSpecs()) do add(referenceName(spec), spec) end
     openMenu(items, referenceButton, true)
+end
+
+-----------------------------------------------------------------------------
+-- Wearable item sets
+-----------------------------------------------------------------------------
+local function slotsForSetItem(rec, canDualWield)
+    local slots = {}
+    for _, info in ipairs(ALL) do
+        local group = info.group == "MAIN" and (rec.loc == "INVTYPE_2HWEAPON" and "MAIN2H" or "MAIN1H") or info.group
+        local rule = groupByKey(group)
+        if rule.locs[rec.loc] or (canDualWield and group == "OFF" and ns.OFF_EXTRA_LOCS[rec.loc]) then
+            slots[#slots + 1] = info
+        end
+    end
+    return slots
+end
+
+local function pickSetSlot(piece, selected)
+    for _, info in ipairs(piece.slots) do
+        if not selected[info.inv] and (info.inv ~= 17 or entryLoc(selected[16]) ~= "INVTYPE_2HWEAPON")
+            and (info.inv ~= 16 or entryLoc(piece.entry) ~= "INVTYPE_2HWEAPON" or not selected[17]) then return info end
+    end
+end
+
+function BisPreview.WearableSets(level)
+    local sets, pending = {}, {}
+    local class = ns:GetActiveClassToken()
+    local rules = ns.CLASS_RULES[class]
+    local canDualWield = rules and rules.dualWield and level >= (ns.DUAL_WIELD_LEVEL[class] or 99)
+    local classSpecs = {}
+    for _, spec in ipairs(ns:GetSpecList()) do classSpecs[spec.nameKo] = true end
+    local function addSet(setID, total, ids, variantSpec)
+        local pieces, selected, used, count = {}, {}, {}, 0
+        local minItemLevel, maxItemLevel
+        for _, id in ipairs(ids) do
+            local rec = ns.index[id]
+            -- The game's confirmed set members can be tried on before their sources are observed.
+            local previewOnly = variantSpec and (not rec or ns:HasOnlyUnknownSource(rec))
+            if previewOnly and not rec then rec = ns.GearScoringEngine.constructRecord(id) end
+            if rec and ns:IsArmorMaterialAllowed(rec) and ns:IsItemUsableByActiveClass(rec)
+                and (previewOnly or ns:IsItemSourceAllowed(rec, nil, level)) then
+                local name, link, quality, ilvl, req = ns:GetCachedItemInfo(id)
+                if not name then
+                    if ns:RequestItem(id) then pending[id] = true end
+                elseif (req or 0) <= level and ns:IsItemUsableByActiveClass(rec, id) then
+                    local slots = slotsForSetItem(rec, canDualWield)
+                    if #slots > 0 then
+                        local itemLevel = ilvl or 0
+                        if itemLevel > 0 then
+                            minItemLevel = math.min(minItemLevel or itemLevel, itemLevel)
+                            maxItemLevel = math.max(maxItemLevel or itemLevel, itemLevel)
+                        end
+                        local entry = { id = id, name = name, link = link or "item:" .. id,
+                            quality = quality, ilvl = itemLevel, req = req or 0, rec = rec, previewOnly = previewOnly }
+                        local piece = { entry = entry, slots = slots }
+                        pieces[#pieces + 1] = piece
+                        local info = pickSetSlot(piece, selected)
+                        if info and acceptEquipmentLimit(used, entry) then
+                            piece.setSlot = info
+                            selected[info.inv], count = entry, count + 1
+                        end
+                    end
+                end
+            end
+        end
+        if count > 0 then
+            local name = ns.SetBonus.Texts(setID, pieces[1].entry.id) or pieces[1].entry.name
+            sets[#sets + 1] = { id = setID, key = variantSpec and (setID .. ":" .. variantSpec) or setID,
+                name = name, pieces = pieces, count = count, total = total,
+                minItemLevel = minItemLevel, maxItemLevel = maxItemLevel,
+                recommendedSpec = variantSpec or ns.SET_RECOMMENDED_SPEC[setID] }
+        end
+    end
+    for setID, data in pairs(ns.SetData or {}) do
+        local variants = ns.SET_SPEC_VARIANTS[setID]
+        if variants then
+            local specByItem, itemsBySpec = {}, {}
+            for spec, ids in pairs(variants) do
+                for _, id in ipairs(ids) do specByItem[id] = spec end
+            end
+            for _, id in ipairs(data[3]) do
+                local spec = specByItem[id] or false
+                local ids = itemsBySpec[spec]
+                if not ids then
+                    ids = {}
+                    itemsBySpec[spec] = ids
+                end
+                ids[#ids + 1] = id
+            end
+            for spec, ids in pairs(itemsBySpec) do
+                if not spec or classSpecs[spec] then addSet(setID, data[1], ids, spec or nil) end
+            end
+        else
+            addSet(setID, data[1], data[3])
+        end
+    end
+    table.sort(sets, function(a, b)
+        local aMax, bMax = a.maxItemLevel or 0, b.maxItemLevel or 0
+        if aMax ~= bMax then return aMax > bMax end
+        local aMin, bMin = a.minItemLevel or 0, b.minItemLevel or 0
+        if aMin ~= bMin then return aMin > bMin end
+        if a.name ~= b.name then return a.name < b.name end
+        if a.id ~= b.id then return a.id < b.id end
+        return (a.recommendedSpec or "") < (b.recommendedSpec or "")
+    end)
+    return sets, pending
+end
+
+local pendingSetItems, openedSet, recommendedSetsOnly
+local function tryOnSet(set)
+    local preferred = {}
+    for _, piece in ipairs(set.pieces) do
+        if piece.setSlot then
+            assignSlot(state.sel, piece.setSlot, piece.entry)
+            preferred[#preferred + 1] = piece.setSlot.inv
+        end
+    end
+    enforceEquipmentLimits(state.sel, preferred)
+    refreshSelection()
+end
+
+local function setLabel(set)
+    return format("%s (%d/%d)", set.name, set.count, set.total)
+end
+
+local function itemLevelLabel(minimum, maximum)
+    local label = L["아이템 레벨"] .. " "
+    if not minimum or minimum <= 0 then return label .. "—" end
+    if maximum and minimum ~= maximum then return label .. format("%d–%d", minimum, maximum) end
+    return label .. format("%d", minimum)
+end
+
+local ARMOR_MATERIALS = { "천", "가죽", "사슬", "판금" }
+local ACCESSORY_SLOTS = { INVTYPE_NECK = true, INVTYPE_FINGER = true, INVTYPE_TRINKET = true }
+
+local function setPieceKind(rec)
+    if rec.classID == ns.CLASS_WEAPON then return L["무기"] end
+    if ACCESSORY_SLOTS[rec.loc] then return L["장신구"] end
+    if rec.classID == ns.CLASS_ARMOR then
+        local material = ARMOR_MATERIALS[rec.subID] or (rec.subID == 6 and "방패")
+        return L["방어구"] .. (material and (" (" .. L[material] .. ")") or "")
+    end
+end
+
+local function setDetails(pieces)
+    local parts, kinds, qualities = {}, {}, {}
+    for _, piece in ipairs(pieces) do
+        local entry = piece.entry
+        local kind = setPieceKind(entry.rec)
+        if kind and not kinds[kind] then
+            kinds[kind] = true
+            parts[#parts + 1] = kind
+        end
+        if entry.quality ~= nil then qualities[entry.quality] = true end
+    end
+    local grades = {}
+    local catalog = ns.CatalogSearchWindow
+    for grade = 0, 8 do
+        if qualities[grade] then
+            grades[#grades + 1] = catalog and catalog.resolveQualityName(grade) or _G["ITEM_QUALITY" .. grade .. "_DESC"]
+        end
+    end
+    if #grades > 0 then parts[#parts + 1] = table.concat(grades, " / ") end
+    return #parts > 0 and table.concat(parts, " · ") or nil
+end
+
+local function openSetMenu(setKey, preserveOffset)
+    local sets, pending = BisPreview.WearableSets(UnitLevel("player") or 1)
+    local loading = next(pending) or ns.indexState == "running"
+    local items, current = {}
+    for _, set in ipairs(sets) do if set.key == setKey then current = set; break end end
+    openedSet, pendingSetItems = current and current.key, pending
+    if current then
+        items[#items + 1] = { label = "‹ " .. L["세트 목록"], action = function() openSetMenu() end }
+        items[#items + 1] = { label = L["세트 착용"] .. " · " .. setLabel(current),
+            levelText = itemLevelLabel(current.minItemLevel, current.maxItemLevel), details = setDetails(current.pieces),
+            recommendedSpec = current.recommendedSpec, action = function() tryOnSet(current) end }
+        local ordered = { unpack(current.pieces) }
+        table.sort(ordered, function(a, b)
+            if a.entry.ilvl ~= b.entry.ilvl then return a.entry.ilvl > b.entry.ilvl end
+            return a.entry.id < b.entry.id
+        end)
+        for _, piece in ipairs(ordered) do
+            local details = setDetails({ piece })
+            if piece.entry.previewOnly then details = details and (details .. " · " .. L["획득처 미확인"]) or L["획득처 미확인"] end
+            items[#items + 1] = { entry = piece.entry, levelText = itemLevelLabel(piece.entry.ilvl), details = details, pick = function()
+                local info = piece.setSlot or piece.slots[1]
+                choose(info, piece.entry)
+            end }
+        end
+    else
+        local spec = ns:GetSpecList()[state.si or 1]
+        if spec then
+            items[1] = {
+                label = recommendedSetsOnly and L["전체 착용 가능 세트 보기"] or format(L["%s 권장 세트만 보기"], spec.name),
+                action = function()
+                    recommendedSetsOnly = not recommendedSetsOnly
+                    openSetMenu()
+                end,
+            }
+        end
+        for _, set in ipairs(sets) do
+            if not recommendedSetsOnly or (spec and set.recommendedSpec == spec.nameKo) then
+                items[#items + 1] = { label = setLabel(set), levelText = itemLevelLabel(set.minItemLevel, set.maxItemLevel),
+                    details = setDetails(set.pieces), recommendedSpec = set.recommendedSpec,
+                    action = function() openSetMenu(set.key) end }
+            end
+        end
+        if #items == (spec and 1 or 0) and not loading then
+            items[#items + 1] = { header = recommendedSetsOnly and L["현재 조건에 맞는 권장 세트가 없습니다."]
+                or L["착용할 수 있는 세트가 없습니다."] }
+        end
+    end
+    if loading then
+        items[#items + 1] = { header = L["세트 장비 불러오는 중"] }
+    end
+    openMenu(items, setButton, true, preserveOffset)
+end
+
+function BisPreview.UpdateSetMenu()
+    if menu and menu:IsShown() and menu.owner == setButton then openSetMenu(openedSet, true) end
 end
 
 -----------------------------------------------------------------------------
@@ -629,7 +991,7 @@ local function makeSlot(info, x, y)
             if not viaPostCall then addSlotHint(GameTooltip) end
         else
             local group = info.group == "MAIN" and groupByKey("MAIN1H") or groupByKey(info.group)
-            GameTooltip:AddLine(entry == NONE and L["(양손 무기)"] or (group and group.label or ""), 1, 1, 1)
+            GameTooltip:AddLine(entry == NONE and info.inv == 17 and L["(양손 무기)"] or (group and group.label or ""), 1, 1, 1)
             addSlotHint(GameTooltip)
         end
         GameTooltip:Show()
@@ -682,6 +1044,20 @@ function BisPreview.build()
     end
     referenceButton = ns.CreateStyledButton(frame, 154, 22, "", false, openReferenceMenu)
     referenceButton:SetPoint("TOPRIGHT", -16, -40)
+    referenceButton:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:AddLine(L["전문화별 참고 장비"], 1, 1, 1)
+        ns:AddTooltipText(GameTooltip, L["전문화를 고른 뒤 장비 슬롯을 클릭하면 그 전문화의 참고 후보가 위에 표시됩니다."], 0.8, 0.8, 0.8)
+        ns:AddTooltipText(GameTooltip, L["후보를 직접 고르면 미리보기 장비가 바뀝니다. 기본 추천만 보기로 참고 후보를 숨길 수 있습니다."], 0.8, 0.8, 0.8)
+        GameTooltip:Show()
+    end)
+    referenceButton:HookScript("OnLeave", function() GameTooltip:Hide() end)
+    setButton = ns.CreateStyledButton(frame, 108, 22, L["세트 장비"], false, function()
+        if menu:IsShown() and menu.owner == setButton then menu:Hide(); return end
+        recommendedSetsOnly = false
+        openSetMenu()
+    end)
+    setButton:SetPoint("RIGHT", referenceButton, "LEFT", -8, 0)
 
     -- model in the middle, slots around it like the character window
     model = CreateFrame("DressUpModel", nil, frame)
@@ -794,9 +1170,17 @@ function BisPreview.build()
     frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
     pcall(frame.RegisterEvent, frame, "GET_ITEM_INFO_RECEIVED")
     pcall(frame.RegisterEvent, frame, "ITEM_DATA_LOAD_RESULT")
+    local setMenuUpdatePending
     frame:SetScript("OnEvent", function(_, event, id, ok)
         if not frame:IsShown() then return end
         if event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
+            if pendingSetItems and pendingSetItems[id] and menu:IsShown() and menu.owner == setButton and not setMenuUpdatePending then
+                setMenuUpdatePending = true
+                C_Timer.After(0.15, function()
+                    setMenuUpdatePending = nil
+                    BisPreview.UpdateSetMenu()
+                end)
+            end
             if not ok then return end
             local changed = false
             for _, row in ipairs(menuItems) do
@@ -836,6 +1220,12 @@ local function ensureRanks()
         end, 120)
     end
     return false
+end
+
+function BisPreview.RefreshFilteredRanks()
+    if not frame or not frame:IsShown() then return end
+    ensureRanks()
+    BisPreview.refresh()
 end
 
 function ns:ToggleBisPreview()

@@ -47,9 +47,9 @@ function LiveLootLearner.hasGear(entityID)
 end
 
 function LiveLootLearner.resolvePlayerLocationContext()
-    local displayName, itype = GetInstanceInfo()
+    local displayName, itype, _, _, _, _, _, map = GetInstanceInfo()
     displayName, itype = LiveLootLearner.unwrapNonSecretValue(displayName), LiveLootLearner.unwrapNonSecretValue(itype)
-    if displayName and itype and itype ~= "none" then return displayName end
+    if displayName and itype and itype ~= "none" then return displayName, LiveLootLearner.unwrapNonSecretValue(map), itype end
     return LiveLootLearner.unwrapNonSecretValue(GetRealZoneText and GetRealZoneText()) or LiveLootLearner.unwrapNonSecretValue(GetZoneText and GetZoneText()) or "?"
 end
 
@@ -112,7 +112,7 @@ function LiveLootLearner.flushLearnedNotices()
     for _, text in ipairs(list) do print(text) end
 end
 
--- Only items with no known source are learned. Loot seen before the source index is built waits for it.
+-- Items the bundled tables explain are not recorded again (a shop's price is).
 local pendingLearn, pendingCount = {}, 0
 local indexBuildScheduled = false
 -- Index still idle (login timer fell in combat, rescan with the window closed): build it out of combat.
@@ -127,8 +127,7 @@ function LiveLootLearner.scheduleIndexBuild()
 end
 
 function LiveLootLearner.learnOrQueue(entityID, kind, entry, link)
-    local known = ns:HasKnownSource(entityID)
-    if known == nil then
+    if ns.indexState ~= "done" then
         if ns.indexState ~= "empty" and pendingCount < 200 then
             pendingCount = pendingCount + 1
             pendingLearn[pendingCount] = { entityID, kind, entry, link }
@@ -136,7 +135,9 @@ function LiveLootLearner.learnOrQueue(entityID, kind, entry, link)
         end
         return
     end
-    if known == false and ns:LearnSource(entityID, kind, entry) and kind ~= "vendors" then
+    local known = ns:HasKnownSource(entityID)
+    if known and kind ~= "vendors" then return end
+    if ns:LearnSource(entityID, kind, entry) and not known and kind ~= "vendors" then
         LiveLootLearner.printLearnedSourceNotice(entityID, link)
     end
 end
@@ -154,7 +155,7 @@ ns.FlushPendingLearn = LiveLootLearner.flushPendingLearn
 
 function LiveLootLearner.handleChatLootMessage()
     local nodeEntry = GetNumLootItems and GetNumLootItems() or 0
-    local where = LiveLootLearner.resolvePlayerLocationContext()
+    local where, map, instanceType = LiveLootLearner.resolvePlayerLocationContext()
     for slot = 1, nodeEntry do
         local link = GetLootSlotLink and GetLootSlotLink(slot)
         local entityID = LiveLootLearner.resolveItemID(link)
@@ -176,7 +177,7 @@ function LiveLootLearner.handleChatLootMessage()
                 local tnVal = LiveLootLearner.unwrapNonSecretValue(UnitName("target"))
                 if tnVal and UnitIsDead and UnitIsDead("target") then boss = tnVal end
             end
-            LiveLootLearner.learnOrQueue(entityID, "drops", { inst = where, boss = boss or L["몹"], npc = npc }, link)
+            LiveLootLearner.learnOrQueue(entityID, "drops", { inst = where, boss = boss or L["몹"], npc = npc, map = map, instanceType = instanceType }, link)
         end
     end
 end
@@ -185,12 +186,13 @@ function LiveLootLearner.onQuestComplete()
     local questIDVal = LiveLootLearner.unwrapNonSecretValue(GetQuestID and GetQuestID())
     local titleStr = LiveLootLearner.unwrapNonSecretValue(GetTitleText and GetTitleText())
     if not questIDVal or not titleStr then return end
+    local _, map, instanceType = LiveLootLearner.resolvePlayerLocationContext()
     local function scanActiveTargetAndLoot(kind, count)
         for index = 1, count or 0 do
             local link = GetQuestItemLink and GetQuestItemLink(kind, index)
             local entityID = LiveLootLearner.resolveItemID(link)
             if entityID and LiveLootLearner.isItemTrackedForLearning(entityID, link) then
-                LiveLootLearner.learnOrQueue(entityID, "quests", { qid = questIDVal, title = titleStr, lvl = 0 }, link)
+                LiveLootLearner.learnOrQueue(entityID, "quests", { qid = questIDVal, title = titleStr, choice = kind == "choice", map = map, instanceType = instanceType }, link)
             end
         end
     end
@@ -203,21 +205,60 @@ function LiveLootLearner.onMerchant()
     if not displayName then return end
     local greenVal = LiveLootLearner.unwrapNonSecretValue(UnitGUID("npc"))
     local npc = greenVal and LiveLootLearner.resolveNpcID(greenVal)
-    local zone = LiveLootLearner.resolvePlayerLocationContext()
+    local zone, map, instanceType = LiveLootLearner.resolvePlayerLocationContext()
     for index = 1, (GetMerchantNumItems and GetMerchantNumItems() or 0) do
         local link = GetMerchantItemLink and GetMerchantItemLink(index)
         local entityID = LiveLootLearner.resolveItemID(link)
         if entityID and LiveLootLearner.isItemTrackedForLearning(entityID, link) then
-            LiveLootLearner.learnOrQueue(entityID, "vendors", { zone = zone, boss = displayName, npc = npc }, link)
+            local extended
+            if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+                local ok, info = pcall(C_MerchantFrame.GetItemInfo, index)
+                local value = ok and type(info) == "table" and info.hasExtendedCost
+                if ok and type(info) == "table" and type(value) == "boolean" and not (issecretvalue and issecretvalue(value)) then extended = value end
+            end
+            if extended == nil and GetMerchantItemCostInfo then
+                local ok, count = pcall(GetMerchantItemCostInfo, index)
+                if ok then
+                    count = LiveLootLearner.unwrapNonSecretValue(count)
+                    if type(count) == "number" then extended = count > 0 end
+                end
+            end
+            LiveLootLearner.learnOrQueue(entityID, "vendors", { zone = zone, boss = displayName, npc = npc,
+                map = map, instanceType = instanceType, extendedCost = extended }, link)
+        end
+    end
+end
+
+local function craftMessagePattern(template)
+    if type(template) ~= "string" then return nil end
+    local marker = "\001"
+    local pattern, substitutions = template:gsub("%%[%d$]*[sd]", marker)
+    if substitutions == 0 then return nil end
+    pattern = pattern:gsub("([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")
+    return "^" .. pattern:gsub(marker, ".-") .. "$"
+end
+
+local craftMessages = { craftMessagePattern(LOOT_ITEM_CREATED_SELF), craftMessagePattern(LOOT_ITEM_CREATED_SELF_MULTIPLE) }
+
+function LiveLootLearner.onCraftLoot(message)
+    message = LiveLootLearner.unwrapNonSecretValue(message)
+    if type(message) ~= "string" then return end
+    for _, pattern in pairs(craftMessages) do
+        if message:find(pattern) then
+            local id = LiveLootLearner.resolveItemID(message)
+            if id and LiveLootLearner.isItemTrackedForLearning(id, message) then
+                LiveLootLearner.learnOrQueue(id, "craft", {}, message:match("(|c%x+|Hitem:.-|h.-|h|r)"))
+            end
+            return
         end
     end
 end
 
 local windowFrame = CreateFrame("Frame")
-for _, eventFrame in ipairs({ "LOOT_OPENED", "QUEST_COMPLETE", "MERCHANT_SHOW", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_REGEN_ENABLED" }) do
+for _, eventFrame in ipairs({ "LOOT_OPENED", "CHAT_MSG_LOOT", "QUEST_COMPLETE", "MERCHANT_SHOW", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_REGEN_ENABLED" }) do
     pcall(windowFrame.RegisterEvent, windowFrame, eventFrame)
 end
-windowFrame:SetScript("OnEvent", function(_, event)
+windowFrame:SetScript("OnEvent", function(_, event, message)
     if event == "PLAYER_REGEN_ENABLED" then
         pcall(LiveLootLearner.flushLearnedNotices)
         -- index not started (login or rescan in combat): build it now so queued loot is checked
@@ -227,6 +268,7 @@ windowFrame:SetScript("OnEvent", function(_, event)
     if not ns.db or ns.db.learn == false then return end
     pcall(function()
         if event == "LOOT_OPENED" then LiveLootLearner.handleChatLootMessage()
+        elseif event == "CHAT_MSG_LOOT" then LiveLootLearner.onCraftLoot(message)
         elseif event == "QUEST_COMPLETE" then LiveLootLearner.onQuestComplete()
         elseif event == "MERCHANT_SHOW" then LiveLootLearner.onMerchant()
         elseif event == "PLAYER_TARGET_CHANGED" then LiveLootLearner.recordDiscoveredEntry("target")

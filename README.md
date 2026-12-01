@@ -37,8 +37,8 @@ WoW Forever (`Interface: 16001`) · `/ezbg`
 
 | 번호 | 부분 | 설명 |
 |---|---|---|
-| ① | 정렬 · BiS 기준 | **추천순**(특성별 능력치 가치로 매긴 점수, 기본). 방어도·초당 공격력·힘·민첩성·체력·지능·정신력 등을 체크하면 **체크한 값의 합계가 큰 순서**로 정렬합니다. 옆의 **BiS 기준** 단추는 점수와 BiS를 정하는 방법(특성별 능력치 1점의 가치, 지금 적중과 상한)을 보여 줍니다. 창을 처음 열 때 한 번 뜨며 “다시 보지 않기”로 끌 수 있습니다. |
-| ② | 요구 레벨 범위 | 두 칸에 레벨을 넣고 **검색**(또는 Enter). **자동(현재-10)**은 “내 레벨-10 ~ 내 레벨”로 되돌리며, 레벨이 오르면 같이 올라갑니다. |
+| ① | 정렬 · BiS 기준 | 정렬은 **필터 ▼** 안에 있습니다. **추천순**(특성별 능력치 가치로 매긴 점수, 기본). 방어도·초당 공격력·힘·민첩성·체력·지능·정신력 등을 체크하면 **체크한 값의 합계가 큰 순서**로 정렬합니다. 옆의 **BiS 기준** 단추는 점수와 BiS를 정하는 방법(특성별 능력치 1점의 가치, 지금 적중과 상한)을 보여 줍니다. 창을 처음 열 때 한 번 뜨며 “다시 보지 않기”로 끌 수 있습니다. |
+| ② | 요구 레벨 범위 | **필터 ▼** 안의 두 칸에 레벨을 넣고 **검색**(또는 Enter). **자동(현재-10)**은 “내 레벨-10 ~ 내 레벨”로 되돌리며, 레벨이 오르면 같이 올라갑니다. |
 | ③ | 역할 열 · 단추 | 직업의 특성별 열(예: 징벌(딜) · 신성(힐) · 보호(탱))을 나란히 보여 줍니다. 오른쪽 위 **내 캐릭터 ▼**에서 다른 직업을 골라 미리 볼 수 있습니다(이때는 내 장비와 비교하지 않습니다. 목록에는 지금 보고 있는 직업이 `>` 표시와 금색으로 나옵니다). 정렬·직업 펼침 메뉴는 바깥을 누르면 닫힙니다. **아이템 검색**은 전체 아이템 검색 창을, **설정**은 설정창을 엽니다. |
 | ④ | 부위(슬롯) 헤더 | 클릭하면 모든 역할 열에서 그 부위를 접거나 펼칩니다. 접힌 상태는 저장됩니다. |
 | ⑤ | 추천 행 | 녹색 배경과 `▲ +%`는 **업그레이드**, 회색 `%`는 참고용, `BiS`(노랑)는 지금 범위에서 점수 1위(반지·장신구는 1·2위)이고 늘 보입니다. 이미 끼고 있으면 `착용 중`으로 나옵니다. 그 아래 `2위`·`3위`…는 대체품으로, 지금 장비보다 좋은 것만 나옵니다(“업그레이드만” 설정). 쓸 후보가 없는 부위는 지금 장비를 `착용 중`으로 보여 줍니다. 셋째 줄은 **요구 레벨 · 획득처**(던전 이름, `제작:대장기술`, `퀘스트:…`, `상인:…`, `월드 드랍`)입니다. |
@@ -51,33 +51,40 @@ WoW Forever (`Interface: 16001`) · `/ezbg`
 - **BiS 착용 보기** (추천 창의 **BiS 착용** 단추 또는 `/ezbg bis`): 캐릭터 창 모양으로 부위마다 BiS를 놓고, 가운데 내 캐릭터 모델에 입혀 보여 줍니다(끌어서 돌리기). 오른쪽에는 지금 장비와 비교한 능력치 변화와 점수 변화가 나옵니다. 부위 칸을 누르면 BiS·2위·3위…·지금 장비 중에서 고를 수 있고, 위쪽 탭으로 특성을 바꿉니다. 무기는 양손 무기와 한손+보조 중 점수가 높은 쪽으로 입힙니다.
 - **점수 계산**: 특성마다 정한 60레벨 기준 능력치 가치를 지금 레벨의 게임 환산값(민첩성·지능 → 치명타, 등급 → %)과 내 전투력·주문력에 맞춰 씁니다. 적중·숙련·방어 숙련은 상한까지만 높게 치고, 그 부위에 지금 낀 장비의 적중은 빼고 계산합니다. 무기 초당 공격력은 주무기·보조·원거리에 따라 다르게 셉니다.
 - **퀘스트 수락 레벨 검사**: 지금 레벨(또는 지정한 범위)에서 받을 수 없는 고레벨 퀘스트 보상은 후보에서 뺍니다.
+- **세트 장비** (BiS 착용 보기): 착용할 수 있는 세트를 아이템 레벨 순으로 보고, 특성별 권장 세트만 골라 한 부위씩 또는 한꺼번에 입어 봅니다.
 - **획득처 자동 기록**: 전리품, 퀘스트 보상, 상인 목록에서 기본 데이터에 없던 획득처를 배워 바로 추천과 툴팁에 반영합니다(`/ezbg 기록`, `/ezbg 내보내기`). 회색(잡동사니) 아이템은 기록하지 않고, 예전에 기록된 회색 아이템 항목은 자동으로 지웁니다. 전투 중에 기록되면 “획득처를 기록했습니다” 알림은 전투가 끝난 뒤 채팅에 나옵니다.
 - **아이템 툴팁 확장**: 가방·보상·채팅 링크 아이템에 역할별 BiS 여부와 획득처를 덧붙입니다. 목록에 마우스를 올리면 착용 장비 비교 툴팁을 함께 띄웁니다.
 - **전체 아이템 검색 창** (`/ezbg find 이름`): 이름, 드랍 보스, 요구 레벨, 품질, 획득처 종류, 착용 분류(무기·방어구·방패·성물·목걸이·반지·장신구 등)로 전체 데이터베이스를 찾습니다. 오른쪽 아래 모서리를 끌어 창 크기를 바꿀 수 있고(크기 저장), 배경 불투명도 막대가 있습니다.
 - **가벼운 백그라운드 준비**: 아이템 목록은 창을 열거나 툴팁 표시가 필요할 때 조금씩 만들며, 전투 중에는 잠시 멈췄다가 전투가 끝나면 이어 갑니다.
 
+### 필터 (추천 장비 창의 **필터 ▼**)
+
+| 묶음 | 항목 | 기본값 |
+|---|---|---|
+| 요구 레벨 | 최소~최대 레벨, 검색, 자동(현재-10) | 자동 |
+| 조건 | 업그레이드만 · 출처가 확인된 것만 · 다른 직업 전용 숨김 · 몹 레벨 제한(범위+8) | 켬 · 끔 · 켬 · 켬 |
+| 방어구 재질 | 천 · 가죽 · 사슬 · 판금 중 추천과 검색에 넣을 재질 (직업마다 따로 저장) | 모두 켬 |
+| 등급 | 하급·일반·고급·희귀·영웅·전설 | 고급·희귀·영웅 |
+| 출처 | 제작템 · 퀘스트 보상 · 던전 · 공격대 · 월드 드랍(저확률) | 모두 켬 |
+| 출처 | 출처 불명(신규): 획득처를 알 수 없는 신규 아이템 | 끔 |
+| 출처 | 기준 드랍률: 이 확률(0~20%) 미만 드랍은 월드 드랍으로 분류 | 1% |
+| 구매 조건 | 화폐 구매 · 평판 필요 | 켬 · 켬 |
+| 정렬 · 표시 | 추천순 또는 고른 능력치 합계, 슬롯당 표시 개수(2~10) | 추천순 |
+
+아직 열리지 않은 공격대의 장비는 추천과 검색에 나오지 않습니다.
+
 ### 설정창 (`/ezbg config`)
 
-| 번호 | 항목 | 설명 | 기본값 |
-|---|---|---|---|
-| ① | 언어 | 상자를 누르고 목록에서 언어를 고릅니다. | 자동 |
-| ① | 업그레이드만 | 지금 장비보다 점수가 높은 것만 표시 | 켬 |
-| ① | 출처가 확인된 것만 | 획득처 정보가 있는 아이템만 | 끔 |
-| ① | 다른 직업 전용 숨김 | 다른 직업 전용 아이템 제외 | 켬 |
-| ① | 몹 레벨 제한 (범위+8) | 요구 레벨 상한보다 8레벨 넘게 높은 몹의 드랍 제외 | 켬 |
-| ① | 아이템 툴팁에 획득처 표시 | 기본 툴팁에 드랍 보스·던전·BiS 정보 | 켬 |
-| ① | 착용 장비 비교 툴팁 자동 표시 | 목록에 마우스를 올리면 Shift 없이 착용 장비 비교창 표시. **EzWoW - Tooltip**이 있으면 회색으로 바뀌고 그쪽의 “Shift 없이 착용 장비 비교” 설정을 따릅니다. | 켬 |
-| ① | 화면에 아이콘 표시 | 런처 아이콘 | 켬 |
-| ① | 획득처 자동 기록 | 루팅·상점에서 새 획득처 기록 | 켬 |
-| ② | 슬롯당 표시 개수 | 부위별 후보 수 (2~10) | 2 |
-| ③ | 제작템 포함 / 퀘스트 보상 | 전문기술 제작품, 퀘스트 보상 포함 | 켬 / 켬 |
-| ③ | 월드 드랍 (저확률) | 드랍률이 기준치보다 낮은 월드 드랍(착용 시 귀속 등) 포함 | 켬 |
-| ③ | 신규 아이템 포함 (출처 불명) | 게임에서 새로 확인된 출처 미확인 아이템 포함 | 켬 |
-| ④ | 등급 | 하급·일반·고급·희귀·영웅·전설 중 표시할 품질 | 고급·희귀·영웅 |
-| ⑤ | 창 열기 버튼 | 추천 장비 창(/ezbg), 아이템 검색 창(/ezbg find) | - |
-| ⑥ | 배경 불투명도 | 메인 창 배경 30~100% (5% 단위) | 92% |
-| ⑥ | 월드 드랍 기준 | 이 확률(0~20%, 0.5% 단위) 미만 드랍은 “월드 드랍”으로 분류 | 1% |
-| ⑦ | 창 위치 초기화 / 아이콘 복원 · 후원 | 메인 창 · 아이템 검색 창 · 설정창 위치와 검색 창 크기, 런처 아이콘 위치 초기화 | - |
+| 항목 | 설명 | 기본값 |
+|---|---|---|
+| 언어 | 상자를 누르고 목록에서 언어를 고릅니다. | 자동 |
+| 아이템 툴팁에 획득처 표시 | 기본 툴팁에 드랍 보스·던전·BiS 정보 | 켬 |
+| 착용 장비 비교 툴팁 자동 표시 | 목록에 마우스를 올리면 Shift 없이 착용 장비 비교창 표시. **EzWoW - Tooltip**이 있으면 그쪽의 “Shift 없이 착용 장비 비교” 설정을 따릅니다. | 켬 |
+| 화면에 아이콘 표시 | 런처 아이콘 | 켬 |
+| 획득처 자동 기록 | 루팅·상점에서 새 획득처 기록 | 켬 |
+| 창 열기 버튼 | 추천 장비 창(/ezbg), 아이템 검색 창(/ezbg find) | - |
+| 배경 불투명도 | 메인 창 배경 30~100% (5% 단위) | 92% |
+| 창 위치 초기화 / 아이콘 복원 · 후원 | 메인 창 · 아이템 검색 창 · 설정창 위치와 검색 창 크기, 런처 아이콘 위치 초기화 | - |
 
 ### 명령어 (`/ezbg`, `/bgf`, `/bestgear`, `/내템`)
 
@@ -154,8 +161,8 @@ Best Gear Finder shows the **best gear you can wear right now** for your class a
 
 | No. | Part | Description |
 |---|---|---|
-| ① | Sort · BiS criteria | **Recommended** (score from per-spec stat worth, default). Tick armor, DPS, Strength, Agility, Stamina, Intellect, Spirit… to sort by **the sum of the ticked stats**. The **BiS criteria** button next to it shows how the score and BiS are worked out (each spec's worth per stat point, your hit against the cap). It opens once when you first open the window; tick “Don't show again” to stop that. |
-| ② | Required-level range | Enter two levels and press **Search** (or Enter). **Auto (Lv-10)** returns to “your level - 10 ~ your level” and follows you as you level. |
+| ① | Sort · BiS criteria | Sorting is inside **Filter ▼**. **Recommended** (score from per-spec stat worth, default). Tick armor, DPS, Strength, Agility, Stamina, Intellect, Spirit… to sort by **the sum of the ticked stats**. The **BiS criteria** button next to it shows how the score and BiS are worked out (each spec's worth per stat point, your hit against the cap). It opens once when you first open the window; tick “Don't show again” to stop that. |
+| ② | Required-level range | Inside **Filter ▼**: enter two levels and press **Search** (or Enter). **Auto (Lv-10)** returns to “your level - 10 ~ your level” and follows you as you level. |
 | ③ | Role columns · buttons | One column per spec (e.g. Retribution (DPS) · Holy (Heal) · Protection (Tank)). **My character ▼** previews other classes (no comparison with your gear in that mode; the class being shown is marked with `>` in gold). The sort and class drop-downs close when you click anywhere else. **Item search** opens the full item search, **Settings** the settings window. |
 | ④ | Slot header | Click to collapse/expand that slot in every column. The state is saved. |
 | ⑤ | Item row | Green background and `▲ +%` = **upgrade**, grey `%` = reference only, `BiS` (yellow) = top score in the current range (1st and 2nd for rings and trinkets), always listed; when you already wear it, it shows `Equipped`. Below it `#2`, `#3`… are alternatives, listed when better than what you wear (“upgrades only”). A slot with no candidates shows the item you wear as `Equipped`. The third line shows **required level · source** (dungeon, `Craft: Blacksmithing`, `Quest: …`, `Vendor: …`, `World drop`). |
@@ -168,33 +175,40 @@ Best Gear Finder shows the **best gear you can wear right now** for your class a
 - **BiS try-on** (the **Try on BiS** button in the gear window, or `/ezbg bis`): a character-window layout with the BiS of each slot, worn by your character's model in the middle (drag to turn). On the right, the stat and score changes against your current gear. Click a slot to pick the BiS, #2, #3… or your current item; the tabs at the top switch spec. Weapons use the better of a two-hand weapon or one-hand + off hand.
 - **Scoring**: each spec has level-60 stat worths, scaled with the game's conversions at your level (Agility / Intellect to crit, rating to percent) and your attack / spell power. Hit, expertise and defense count fully only up to their caps, leaving out the item now worn in that slot. Weapon DPS counts differently for main hand, off hand and ranged.
 - **Quest level check**: quest rewards you cannot pick up yet at your level (or chosen range) are left out.
+- **Item sets** (BiS try-on): wearable sets by item level, optionally only those recommended for a spec, tried on piece by piece or all at once.
 - **Learning sources**: loot, quest rewards and vendor lists teach the addon sources missing from its data; they show up in recommendations and tooltips at once (`/ezbg learned`, `/ezbg export`). Grey (junk) items are never recorded, and entries recorded for them earlier are removed. When a source is recorded during combat, the chat notice appears after the fight.
 - **Item tooltips**: bag, reward and chat-link tooltips get BiS info per role and the sources. Hovering list rows also opens the equipped-gear comparison.
 - **Full item search** (`/ezbg find name`): search the whole database by name, boss, required level, quality, source type and equip slot (weapons, armor, shields, relics, necks, rings, trinkets, …). Drag its bottom-right corner to resize it (the size is saved); it has its own background opacity slider.
 - **Light background work**: the item list is built in small steps when it is needed (opening the window or showing tooltip sources) and pauses during combat, continuing afterwards.
 
+### Filter (**Filter ▼** in the gear window)
+
+| Group | Options | Default |
+|---|---|---|
+| Required level | Minimum and maximum level, Search, Auto (Lv-10) | Auto |
+| Conditions | Upgrades only · Known sources only · Hide other-class items · Mob level limit (range+8) | On · Off · On · On |
+| Armor materials | Cloth, leather, mail and plate to use in recommendations and search (kept per class) | All on |
+| Quality | Poor, Common, Uncommon, Rare, Epic, Legendary | Uncommon · Rare · Epic |
+| Sources | Crafted items · Quest rewards · Dungeons · Raids · World drops (low chance) | All on |
+| Sources | New - source unknown: new items with no known source | Off |
+| Sources | Drop rate cutoff: drops below this chance (0–20%) count as world drops | 1% |
+| Purchase requirements | Currency purchase · Reputation required | On · On |
+| Sorting · display | Recommended or the sum of chosen stats, items per slot (2–10) | Recommended |
+
+Gear of raids that have not opened yet is left out of recommendations and search.
+
 ### Settings window (`/ezbg config`)
 
-| No. | Option | Description | Default |
-|---|---|---|---|
-| ① | Language | Click the box and pick a language from the list. | Auto |
-| ① | Upgrades only | Only items scoring higher than what you wear | On |
-| ① | Known sources only | Only items with a known source | Off |
-| ① | Hide other-class items | Drop class-restricted items for other classes | On |
-| ① | Mob level limit (range+8) | Hide drops from mobs more than 8 levels above the range | On |
-| ① | Show sources in item tooltips | Boss, dungeon and BiS info in default tooltips | On |
-| ① | Auto-compare equipped gear | Show the equipped comparison without Shift when hovering list items. With **EzWoW - Tooltip** installed it turns grey and follows that addon's “Compare with equipped gear without Shift” setting. | On |
-| ① | Show on-screen icon | Launcher icon | On |
-| ① | Record sources automatically | Record new sources from loot and vendors | On |
-| ② | Items per slot | Candidates per slot (2–10) | 2 |
-| ③ | Include crafted items / Quest rewards | Profession crafts and quest rewards | On / On |
-| ③ | World drops (low chance) | World drops below the threshold (BoE etc.) | On |
-| ③ | Include new items (source unknown) | Items newly seen in the game with no known source | On |
-| ④ | Quality | Poor, Common, Uncommon, Rare, Epic, Legendary | Uncommon · Rare · Epic |
-| ⑤ | Window buttons | Gear window (/ezbg), item search (/ezbg find) | - |
-| ⑥ | Background opacity | Main window background 30–100% (5% steps) | 92% |
-| ⑥ | World-drop threshold | Drops below this chance (0–20%, 0.5% steps) count as “World drop” | 1% |
-| ⑦ | Reset Window Pos / Restore icon · Support | Reset the main, item search and settings window positions, the search window size and the launcher icon | - |
+| Option | Description | Default |
+|---|---|---|
+| Language | Click the box and pick a language from the list. | Auto |
+| Show sources in item tooltips | Boss, dungeon and BiS info in default tooltips | On |
+| Auto-compare equipped gear | Show the equipped comparison without Shift when hovering list items. With **EzWoW - Tooltip** installed it follows that addon's “Compare with equipped gear without Shift” setting. | On |
+| Show on-screen icon | Launcher icon | On |
+| Record sources automatically | Record new sources from loot and vendors | On |
+| Window buttons | Gear window (/ezbg), item search (/ezbg find) | - |
+| Background opacity | Main window background 30–100% (5% steps) | 92% |
+| Reset Window Pos / Restore icon · Support | Reset the main, item search and settings window positions, the search window size and the launcher icon | - |
 
 ### Slash commands (`/ezbg`, `/bgf`, `/bestgear`, `/내템`)
 

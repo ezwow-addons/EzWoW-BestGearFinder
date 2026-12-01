@@ -25,6 +25,8 @@ Finds the **best gear you can wear right now** for your class and level, slot by
 - The score uses each spec's level-60 stat worth, scaled to your level and your attack / spell power; hit, expertise and defense count fully only up to their caps. The "BiS criteria" button shows the worth of every stat and your hit against the cap.
 - **Try on BiS** (`/ezbg bis`): a character-window view with the BiS of every slot on your character's model, the stat and score changes against your current gear, and #2, #3… or your current item to pick per slot.
 - Required-level range you can type, or "Auto" (your level - 10 up to your level) that follows you as you level.
+- **Filter** button: armor materials, sources (dungeons, raids, crafted, quests, world drops), currency and reputation offers, quality and sorting in one place. Gear of raids that have not opened yet is left out.
+- **Item sets** in the try-on view: wearable sets, with the ones recommended for a spec.
 - Green rows and ▲ mark upgrades; `BiS` marks the top score in the current range (always listed, `Equipped` when you wear it) and `#2`, `#3`… the alternatives better than your gear; the third line shows the required level and source.
 - Hover a row for the comparison with your equipped item and the estimated score. Right-click to find the source on the map (with EzWoW - Map Finder), Shift+click to link, Ctrl+click to preview.
 - Preview other classes from the "My character" menu (the class being shown is marked). Drop-down menus close when you click anywhere else.
@@ -89,6 +91,8 @@ Languages: English, 한국어, Deutsch, Français, Español, Русский, 简
 - 점수는 특성별 60레벨 기준 능력치 가치를 내 레벨과 전투력·주문력에 맞춰 계산하고, 적중 · 숙련 · 방어 숙련은 상한까지만 높게 칩니다. "BiS 기준" 단추로 능력치별 가치와 지금 적중·상한을 볼 수 있습니다.
 - **BiS 착용** (`/ezbg bis`): 캐릭터 창 모양으로 부위마다 BiS를 내 캐릭터 모델에 입혀 보고, 지금 장비와 비교한 능력치·점수 변화를 봅니다. 부위마다 2위 · 3위…나 지금 장비로 바꿔 볼 수 있습니다.
 - 요구 레벨 범위를 직접 입력하거나 "자동"(내 레벨-10 ~ 내 레벨)으로 두면 레벨이 오를 때 같이 바뀝니다.
+- **필터** 단추: 방어구 재질, 출처(던전·공격대·제작·퀘스트·월드 드랍), 화폐·평판 구매, 등급, 정렬을 한곳에서 고릅니다. 아직 열리지 않은 공격대 장비는 나오지 않습니다.
+- 착용 보기의 **세트 장비**: 착용할 수 있는 세트와 특성별 권장 세트를 입어 봅니다.
 - 녹색 행과 ▲는 업그레이드, `BiS`는 지금 범위에서 점수 1위(늘 보이고, 끼고 있으면 `착용 중`), `2위` · `3위`…는 지금 장비보다 좋은 대체품, 셋째 줄은 요구 레벨과 획득처.
 - 행에 마우스를 올리면 착용 장비와의 비교와 추정 점수. 우클릭: 지도에서 획득처 찾기(EzWoW - Map Finder), Shift+클릭: 링크, Ctrl+클릭: 미리보기.
 - "내 캐릭터" 메뉴에서 다른 직업도 미리 볼 수 있습니다(지금 보고 있는 직업이 표시됨). 펼침 메뉴는 바깥을 누르면 닫힙니다.

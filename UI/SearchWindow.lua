@@ -21,7 +21,7 @@ function CatalogSearchWindow.commitDefaults()
     filter.cat, filter.catKey = nil, nil
     for _, set in ipairs({ filter.q, filter.src }) do wipe(set) end
     filter.q[2], filter.q[3] = true, true
-    for _, entryKey in ipairs({ "drop", "quest", "craft", "vendor", "unknown" }) do filter.src[entryKey] = true end
+    for _, entryKey in ipairs({ "drop", "quest", "craft", "vendor" }) do filter.src[entryKey] = true end
 end
 CatalogSearchWindow.commitDefaults()
 local timer, polling = nil, false
@@ -247,13 +247,12 @@ resolveCatMatch = function(node, rec)
 end
 
 function CatalogSearchWindow.resolveSrcMatch(rec, set)
-    if next(set) == nil then return true end
-    for lookupKey in pairs(set) do
-        if lookupKey == "unknown" then
-            if rec.kinds.unknown or next(rec.kinds) == nil then return true end
-        elseif rec.kinds[lookupKey] then
-            return true
-        end
+    local any = next(set) == nil
+    for _, source in ipairs(rec.src) do
+        -- (no box ticked: every known source; "source unknown" only with its own box)
+        local wanted = set[source.kind]
+        if any then wanted = source.kind ~= "unknown" end
+        if wanted and ns.IsItemSourceVisible(source) then return true end
     end
     return false
 end
@@ -308,6 +307,7 @@ function CatalogSearchWindow.executeCatalogSearchBatch()
         if rec then
             local isCallOk = true
             if filter.cat and not resolveCatMatch(filter.cat, rec) then isCallOk = false end
+            if isCallOk and not ns:IsArmorMaterialAllowed(rec) then isCallOk = false end
             if isCallOk and not CatalogSearchWindow.resolveSrcMatch(rec, filter.src) then isCallOk = false end
             if isCallOk and filter.mine and not ns:IsItemUsableByActiveClass(rec) then isCallOk = false end
             if isCallOk then
@@ -445,6 +445,7 @@ end
 
 function CatalogSearchWindow.startSearch()
     if not windowFrame then return end
+    ns:EnsureIndex()
     searchEpoch = searchEpoch + 1
     searchCo = nil
     ns:CancelSearchRequests()
@@ -701,7 +702,11 @@ function CatalogSearchWindow.constructMainFrame()
     local reset = ns.CreateStyledButton(windowFrame, 80, 22, L["초기화"], false, function()
         CatalogSearchWindow.stopSearch()
         CatalogSearchWindow.commitDefaults()
-        nameBox:SetText(""); ns.SearchDefaultRange(); mineChk:SetChecked(false); noReqChk:SetChecked(true)
+        nameBox:SetText("")
+        minBox:SetText("")
+        maxBox:SetText("")
+        mineChk:SetChecked(false)
+        noReqChk:SetChecked(true)
         for _, c in ipairs(verifyLists) do c.cb:SetChecked(c.set[c.key] and true or false) end
         treeRefresh()
     end)
@@ -813,12 +818,6 @@ function CatalogSearchWindow.constructMainFrame()
     end)
     CatalogSearchWindow.attachResizeGrip()
 
-    local function resolveDefaultRange()
-        local loVal, hiVal = ns:GetLevelFilterRange()
-        minBox:SetText(tostring(loVal)); maxBox:SetText(tostring(hiVal))
-    end
-    ns.SearchDefaultRange = resolveDefaultRange
-    resolveDefaultRange()
     windowFrame:SetScript("OnHide", function() CatalogSearchWindow.stopSearch() end)
 end
 
@@ -884,4 +883,8 @@ CatalogSearchWindow.ToggleCatalogSearchWindow = ns.ToggleCatalogSearchWindow
 -- a search is walking the index (Core/Init.lua holds back merging shared sources then)
 function ns:IsCatalogSearchRunning()
     return searchCo ~= nil
+end
+
+function ns:IsCatalogSearchOpen()
+    return windowFrame and windowFrame:IsShown()
 end
