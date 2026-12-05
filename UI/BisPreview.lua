@@ -1118,13 +1118,14 @@ function BisPreview.build()
         local hit = CreateFrame("Frame", nil, frame)
         hit:SetPoint("TOPLEFT", left, "TOPLEFT", 0, 2)
         hit:SetSize(statsW, 18)
-        hit:EnableMouse(false)
         hit:SetScript("OnEnter", function(self)
             if not self.row or not ns.SetBonus then return end
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             if ns.SetBonus.FillTooltip(GameTooltip, self.row) then GameTooltip:Show() else GameTooltip:Hide() end
         end)
         hit:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        -- (after the scripts: setting a mouse script turns the mouse on; only a set's row takes it)
+        hit:EnableMouse(false)
         statLines[i] = { left = left, right = right, hit = hit }
     end
 
@@ -1150,6 +1151,7 @@ function BisPreview.build()
     menu = CreateFrame("Frame", nil, frame, BackdropTemplateMixin and "BackdropTemplate" or nil)
     menu:SetFrameStrata("FULLSCREEN_DIALOG")
     menu:SetClampedToScreen(true)
+    menu:EnableMouse(true)   -- a click on the drawn list stays on it
     menu.range = menu:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     menu.range:SetPoint("BOTTOMRIGHT", -9, 9)
     menu:EnableMouseWheel(true)

@@ -359,11 +359,13 @@ function MainGearAdvisorWindow.buildFilterMenu(parent, button, template)
         local check = CreateFrame("CheckButton", nil, menu, "UICheckButtonTemplate")
         check:SetSize(22, 22)
         check:SetPoint("TOPLEFT", x, y)
-        check:SetHitRectInsets(0, -width - 3, 0, 0)
         local fs = check:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         fs:SetPoint("LEFT", check, "RIGHT", 3, 0)
         fs:SetText(text)
         ns.UIKit:FitFontString(fs, width, 1)
+        -- the box and its label take the mouse, not the empty space after a short label
+        local labelWidth = math.min(width, fs:GetStringWidth() or width)
+        check:SetHitRectInsets(0, -math.ceil(labelWidth) - 3, 0, 0)
         if tip then attachHoverTooltip(check, text, tip) end
         refreshers[#refreshers + 1] = function()
             local available = not enabled or enabled()
@@ -638,6 +640,7 @@ function MainGearAdvisorWindow.assembleFrame()
     classMenu:SetFrameStrata("FULLSCREEN_DIALOG")
     classMenu:SetFrameLevel(containerFrame:GetFrameLevel() + 30)
     classMenu:SetSize(120, (#CLASS_ORDER + 1) * 20 + 16)
+    classMenu:EnableMouse(true)   -- a click on the drawn menu stays on it
     classMenu:SetPoint("TOPRIGHT", classBtn, "BOTTOMRIGHT", 0, -2)
     ns.ApplyWindowTheme(classMenu)
     MainGearAdvisorWindow.resolveSolidBG(classMenu)
@@ -775,6 +778,19 @@ function MainGearAdvisorWindow.assembleFrame()
         GameTooltip:Show()
     end)
     statusBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    -- the status tooltip only over the status text (nothing is drawn after it,
+    -- and with no text there is nothing to point at; 2026-12-03 mouse rule)
+    statusBtn:ClearAllPoints()
+    statusBtn:SetPoint("BOTTOMLEFT", 20, 14)
+    local function fitStatusBtn()
+        local width = statusRegion:GetStringWidth() or 0
+        local box = statusRegion:GetWidth() or 0
+        if box > 0 and width > box then width = box end
+        statusBtn:SetWidth(math.max(1, width))
+        statusBtn:SetShown(width > 0)
+    end
+    hooksecurefunc(statusRegion, "SetText", fitStatusBtn)
+    fitStatusBtn()
 
     pcall(function()
         containerFrame:SetResizable(true)
