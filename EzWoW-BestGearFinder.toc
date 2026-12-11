@@ -36,6 +36,7 @@ Libs\EzWoWShare\Share.lua
 Core\Locales.lua
 Core\UIKit.lua
 Data\Rules.lua
+Data\ItemLevelHints.lua
 Data\GearDatabase.lua
 Data\QuestData.lua
 Data\CraftData.lua

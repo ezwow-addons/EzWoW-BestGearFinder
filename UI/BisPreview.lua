@@ -312,6 +312,7 @@ end
 
 local function tagFor(entry)
     if not entry or entry == NONE then return "" end
+    if entry.provisional then return "|cff9baabd" .. L["순위 확인 중"] .. "|r" end
     if entry.worn and not entry.rank then return "|cff4bc8e8" .. L["착용"] .. "|r" end
     if entry.bis == 2 then return "|cffffcf68BiS|r" end
     if entry.rank then return "|cff9baabd" .. format(L["%d위"], entry.rank) .. "|r" end
@@ -1168,7 +1169,10 @@ function BisPreview.build()
     menu:Hide()
     frame:HookScript("OnHide", function() menu:Hide() end)
 
-    frame:SetScript("OnShow", function() BisPreview.refresh() end)
+    frame:SetScript("OnShow", function()
+        ns:Refresh(true)
+        if ns.indexState ~= "done" and not ns.indexBaseReady then BisPreview.refresh() end
+    end)
     frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
     pcall(frame.RegisterEvent, frame, "GET_ITEM_INFO_RECEIVED")
     pcall(frame.RegisterEvent, frame, "ITEM_DATA_LOAD_RESULT")
@@ -1203,37 +1207,18 @@ function BisPreview.build()
 end
 
 -- the places need the slots weighed once: done here when the gear window hasn't been opened
-local waitTicker
-local function ensureRanks()
-    if ns.rankedLists and ns.rankedLists[1] and next(ns.rankedLists[1]) then return true end
-    if ns.indexState == "done" then
-        pcall(ns.EvaluateAllSlotCandidates, ns)
-        return true
-    end
-    if ns.EnsureIndex then ns:EnsureIndex() end
-    if not waitTicker then
-        waitTicker = C_Timer.NewTicker(1, function()
-            if ns.indexState == "done" then
-                waitTicker:Cancel()
-                waitTicker = nil
-                pcall(ns.EvaluateAllSlotCandidates, ns)
-                BisPreview.refresh()
-            end
-        end, 120)
-    end
-    return false
+function BisPreview.IsShown()
+    return frame and frame:IsShown()
 end
 
 function BisPreview.RefreshFilteredRanks()
     if not frame or not frame:IsShown() then return end
-    ensureRanks()
-    BisPreview.refresh()
+    ns:Refresh(true)
 end
 
 function ns:ToggleBisPreview()
     if not frame then BisPreview.build() end
     if frame:IsShown() then frame:Hide(); return end
     state.custom = false
-    ensureRanks()
     frame:Show()
 end

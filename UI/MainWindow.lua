@@ -892,7 +892,7 @@ function ns:UpdateUI()
         local outputList = {}
         -- the BiS and the item worn now stay listed with "upgrades only" too
         for _, recordEntry in ipairs(list) do
-            if recordEntry.upgrade or not recordEntry.comparable or recordEntry.bis == 2 or recordEntry.worn then outputList[#outputList + 1] = recordEntry end
+            if recordEntry.upgrade or not recordEntry.comparable or recordEntry.bis == 2 or recordEntry.provisional or recordEntry.worn then outputList[#outputList + 1] = recordEntry end
         end
         return #outputList > 0 and outputList or nil
     end
@@ -957,7 +957,8 @@ function ns:UpdateUI()
                     end
                     -- place in the slot: BiS, then 2nd, 3rd ... (the alternatives)
                     local badge = ""
-                    if recordEntry.bis == 2 then badge = " |cffffcf68BiS|r"
+                    if recordEntry.provisional then badge = " |cff9baabd" .. L["순위 확인 중"] .. "|r"
+                    elseif recordEntry.bis == 2 then badge = " |cffffcf68BiS|r"
                     elseif recordEntry.rank then badge = " |cff9baabd" .. format(L["%d위"], recordEntry.rank) .. "|r" end
                     local scoreText = ""
                     if not recordEntry.relic then

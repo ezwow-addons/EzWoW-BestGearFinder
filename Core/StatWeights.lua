@@ -14,7 +14,7 @@
 -- slot being judged is left out of the present total.
 local ADDON, ns = ...
 local type, pairs, ipairs, pcall = type, pairs, ipairs, pcall
-local min, max, floor = math.min, math.max, math.floor
+local min, max = math.min, math.max
 
 local StatWeights = {}
 ns.StatWeights = StatWeights
@@ -288,8 +288,8 @@ function StatWeights.For(si, spec, group, hand)
     local startPhys, startSpell = curPhys - wP, curSpell - wS
     local startExp, startDef = curExp - wE, curDef - wD
 
-    local key = table.concat({ class or "", si or 0, group and group.key or "", hand or "", lv, floor(power / 10),
-        floor(startPhys * 10), floor(startSpell * 10), floor(startExp * 10), floor(startDef) }, ":")
+    local key = table.concat({ class or "", si or 0, group and group.key or "", hand or "", lv, power,
+        startPhys, startSpell, startExp, startDef }, ":")
     local cached = ctxCache[key]
     if cached then return cached end
 
@@ -355,22 +355,28 @@ function StatWeights.For(si, spec, group, hand)
     local expV, expOver = (v.exp or 0) * scale, (v.expOver or 0) * scale
     local defV, defOver = v.def or 0, v.defOver or v.def or 0
     local physCR = v.ranged and CR.HIT_RANGED or CR.HIT_MELEE
-    w[K.HIT] = hitP * StatWeights.PerRating(physCR) + hitS * StatWeights.PerRating(CR.HIT_SPELL)
-    w[K.SHIT] = hitS * StatWeights.PerRating(CR.HIT_SPELL)
-    w[K.EXP] = expV * StatWeights.PerRating(CR.EXPERTISE)
-    w[K.DEF] = defV * StatWeights.PerRating(CR.DEFENSE)
-    w.__skip = { [K.HIT] = true, [K.SHIT] = true, [K.EXP] = true, [K.DEF] = true }
+    local physPerRating, spellPerRating = StatWeights.PerRating(physCR), StatWeights.PerRating(CR.HIT_SPELL)
+    local expPerRating, defPerRating = StatWeights.PerRating(CR.EXPERTISE), StatWeights.PerRating(CR.DEFENSE)
+    w[K.HIT] = hitP * physPerRating + hitS * spellPerRating
+    w[K.SHIT] = hitS * spellPerRating
+    w[K.EXP] = expV * expPerRating
+    w[K.DEF] = defV * defPerRating
+    w.__skip = { [K.HIT] = true, [K.SHIT] = true, [K.EXP] = true, [K.DEF] = true,
+        [K.HEAL] = true, [K.HEAL2] = true }
     local defCap = (lv >= 60) and DEF_CAP_60 or math.huge
     w.__special = function(stats)
-        local p, s = itemHit(stats, v.ranged)
+        local hit = num(stats[K.HIT]) or 0
+        local p, s = hit * physPerRating, max(hit, num(stats[K.SHIT]) or 0) * spellPerRating
         local value = capped(p, startPhys, capPhys, hitP, hitPOver) + capped(s, startSpell, capSpell, hitS, hitSOver)
-        local e = itemExpertise(stats)
+        -- The API and localized tooltip can supply different keys for the same healing bonus.
+        value = value + max(num(stats[K.HEAL]) or 0, num(stats[K.HEAL2]) or 0) * w[K.HEAL]
+        local e = (num(stats[K.EXP]) or 0) * expPerRating
         if e > 0 then
             local soft = min(e, max(0, EXP_SOFT - startExp))
             local mid = min(e - soft, max(0, EXP_HARD - max(startExp, EXP_SOFT)))
             value = value + soft * expV + mid * expOver
         end
-        local df = itemDefense(stats)
+        local df = (num(stats[K.DEF]) or 0) * defPerRating
         if df > 0 then value = value + capped(df, startDef, defCap, defV, defOver) end
         return value
     end

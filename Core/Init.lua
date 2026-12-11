@@ -19,7 +19,7 @@ ns.views = {}
 ns.bands = {}          
 ns.stats = { candidates = 0, ready = 0, pending = 0 }
 
-local savedDB
+local savedDB, observedLevels
 local scoreCache = {}
 local requested, queueHi, queue, queueLo = {}, {}, {}, {}
 local queueSearch, queued = {}, {}
@@ -78,6 +78,14 @@ function GearScoringEngine.bootstrapDB()
     if type(savedDB.perSlot) ~= "number" or savedDB.perSlot < 2 then savedDB.perSlot = 2 elseif savedDB.perSlot > 10 then savedDB.perSlot = 10 end
     savedDB.bisPriority = nil   -- old "level 30 BiS first" sort; BiS now comes from the score
     GearScoringEngine.loadMissing()
+    local build = GearScoringEngine.currentBuild()
+    local meta = savedDB.itemLevels
+    if type(meta) ~= "table" or meta.build ~= build or type(meta.ids) ~= "table"
+        or type(meta.at) ~= "number" or time() - meta.at > 7 * 86400 then
+        meta = { build = build, at = time(), ids = {} }
+        savedDB.itemLevels = meta
+    end
+    observedLevels = meta.ids
     ns.db = savedDB
     if ns.SetLang then ns.SetLang(savedDB.lang) end
     if ns.RelabelData then ns.RelabelData() end
@@ -195,13 +203,17 @@ local legacyRaidNames = {
     ["안퀴라즈 사원"] = true, ["ahn'qiraj temple"] = true, ["temple of ahn'qiraj"] = true,
     ["낙스라마스"] = true, ["naxxramas"] = true,
 }
+local firstRaidMaps = { [249] = true, [2981] = true, [3052] = true }
 local firstRaidNames = {
     ["오닉시아의 둥지"] = true, ["onyxia's lair"] = true,
-    ["지하 심굴"] = true, ["barrow deeps"] = true, ["the barrow deeps"] = true,
+    ["지하 심굴"] = true, ["지하굴"] = true, ["지하 동굴"] = true, ["barrow deeps"] = true, ["the barrow deeps"] = true,
     ["하이잘 정상"] = true, ["hyjal summit"] = true,
 }
 -- The first raids open on December 10 (Korea); their gear is left out until then.
-local firstRaidEarliest = 1796828400
+local firstRaidEarliest = 1796857200
+-- The first Darkmoon decks are scheduled for about two hours before the raids.
+local darkmoonDeckEarliest = firstRaidEarliest - 2 * 60 * 60
+local darkmoonDeckQuests = { [7907] = true, [7927] = true, [7928] = true, [7929] = true }
 local foreverLaunch = 1793833200
 local firstRaidQuests = { [7491] = true, [7496] = true, [7509] = true }
 local legacyRaidQuests = {
@@ -223,8 +235,9 @@ end
 function GearScoringEngine.classifySource(source)
     local name = (source.inst or ""):lower()
     if legacyRaidMaps[source.map] or legacyRaidNames[name] or legacyRaidQuests[source.qid] then return "legacyRaid" end
-    if source.map == 249 or source.creature == 10184 or source.creature == 12129
+    if firstRaidMaps[source.map] or source.creature == 10184 or source.creature == 12129
         or firstRaidNames[name] or firstRaidQuests[source.qid] then return "firstRaid" end
+    if source.kind == "quest" and darkmoonDeckQuests[source.qid] then return "darkmoonDeck" end
     -- The Darkmoon prize vendor (shown also while the Faire is away; a currency offer).
     if source.kind == "vendor" and (source.creature == 14828
         or (type(source.cost) == "string" and ("," .. source.cost):find(",19182:", 1, true))) then return "darkmoon" end
@@ -235,6 +248,7 @@ function GearScoringEngine.isSourceAvailable(source)
     local gate = source.contentGate
     if gate == "legacyRaid" then return false end
     if gate == "firstRaid" then return GetServerTime and GetServerTime() >= firstRaidEarliest or false end
+    if gate == "darkmoonDeck" then return GetServerTime and GetServerTime() >= darkmoonDeckEarliest or false end
     return true
 end
 ns.IsContentSourceAvailable = GearScoringEngine.isSourceAvailable
@@ -1049,7 +1063,11 @@ function ns:MergeStaleSharedSources()
 end
 
 function GearScoringEngine.hasOpenSourceWindow()
-    return (ns.frame and ns.frame:IsShown()) or (ns.IsCatalogSearchOpen and ns:IsCatalogSearchOpen())
+    return GearScoringEngine.ranksVisible() or (ns.IsCatalogSearchOpen and ns:IsCatalogSearchOpen())
+end
+
+function GearScoringEngine.ranksVisible()
+    return (ns.frame and ns.frame:IsShown()) or (ns.BisPreview and ns.BisPreview.IsShown and ns.BisPreview.IsShown())
 end
 
 -- The open windows take new records without waiting for their next refresh.
@@ -1066,7 +1084,7 @@ end
 function GearScoringEngine.finishSharedMerge(ok, err)
     if not ok then ns.sharedMergeError = tostring(err) end
     ns.knownIDs = nil
-    if ns.frame and ns.frame:IsShown() then ns:ScheduleRefresh(0.25) end
+    if GearScoringEngine.ranksVisible() then ns:ScheduleRefresh(0.25) end
     if ok and ns.RefreshCatalogSearchForClass then ns:RefreshCatalogSearchForClass() end
     -- records that came in while it ran
     if sharedStale then GearScoringEngine.scheduleSharedMerge() end
@@ -1166,9 +1184,10 @@ end
 -- equip lines that state a percent (hit / crit / expertise), read as the rating the game counts for it;
 -- lines without cr give the number itself (spell penetration)
 local PERCENT_LINES = {
-    { key = "ITEM_MOD_HIT_RATING_SHORT", cr = 6, pats = { "적중률이 ([%d%.]+)%%", "chance to hit with spells by ([%d%.]+)%%", "chance to hit by ([%d%.]+)%%" } },
-    { key = "ITEM_MOD_CRIT_RATING_SHORT", cr = 9, pats = { "극대화율이 ([%d%.]+)%%", "치명타율이 ([%d%.]+)%%",
-        "critical strike with spells by ([%d%.]+)%%", "critical strike by ([%d%.]+)%%" } },
+    { key = "ITEM_MOD_HIT_SPELL_RATING_SHORT", cr = 8, pats = { "주문.-적중률이 ([%d%.]+)%%", "chance to hit with spells by ([%d%.]+)%%" } },
+    { key = "ITEM_MOD_CRIT_SPELL_RATING_SHORT", cr = 11, pats = { "주문.-극대화율이 ([%d%.]+)%%", "주문.-치명타율이 ([%d%.]+)%%", "critical strike with spells by ([%d%.]+)%%" } },
+    { key = "ITEM_MOD_HIT_RATING_SHORT", cr = 6, pats = { "적중률이 ([%d%.]+)%%", "chance to hit by ([%d%.]+)%%" } },
+    { key = "ITEM_MOD_CRIT_RATING_SHORT", cr = 9, pats = { "극대화율이 ([%d%.]+)%%", "치명타율이 ([%d%.]+)%%", "critical strike by ([%d%.]+)%%" } },
     { key = "ITEM_MOD_EXPERTISE_RATING_SHORT", cr = 24, pats = { "막힐 확률이 ([%d%.]+)%%", "dodged or parried by ([%d%.]+)%%" } },
     { key = "ITEM_MOD_SPELL_PENETRATION_SHORT", pats = { "저항력을 (%d+)만큼 관통", "resistances of your spell targets by (%d+)" } },
 }
@@ -1192,6 +1211,8 @@ function GearScoringEngine.tooltipStats(id)
     local outputList = {}
     for _, lnVal in ipairs(payloadData.lines) do
         local resolvedValue = lnVal.leftText
+        if type(resolvedValue) == "string" and not (issecretvalue and issecretvalue(resolvedValue))
+            and resolvedValue == RETRIEVING_ITEM_INFO then return nil end
         if type(resolvedValue) == "string" and not (issecretvalue and issecretvalue(resolvedValue)) and resolvedValue ~= "" and resolvedValue:find("%d") then
             resolvedValue = resolvedValue:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
             local skipLine = false
@@ -1209,14 +1230,17 @@ function GearScoringEngine.tooltipStats(id)
                     end
                 end
                 for _, pctLine in ipairs(PERCENT_LINES) do
+                    local matched
                     for _, anchorTarget in ipairs(pctLine.pats) do
                         local pct = tonumber(resolvedValue:match(anchorTarget))
                         if pct then
                             local rating = pctLine.cr and math.floor(pct / ns.StatWeights.PerRating(pctLine.cr) + 0.5) or pct
                             if (outputList[pctLine.key] or 0) < rating then outputList[pctLine.key] = rating end
+                            matched = true
                             break
                         end
                     end
+                    if matched then break end
                 end
             end
         end
@@ -1233,7 +1257,7 @@ function GearScoringEngine.resolveStats(link)
         local base = resolveItemStatsC and resolveItemStatsC(link) or false
         local id = tonumber(link:match("item:(%d+)"))
         local tipWidget = id and GearScoringEngine.tooltipStats(id)
-        if tipWidget then
+        if tipWidget and (type(base) == "table" or not resolveItemStatsC) then
             local merged = {}
             if base then for entryKey, entryValue in pairs(base) do merged[entryKey] = entryValue end end
             for entryKey, entryValue in pairs(tipWidget) do
@@ -1263,8 +1287,6 @@ ns.GetStats = GearScoringEngine.resolveStats
 function GearScoringEngine.evaluateItemRoleScore(link, ilvl, weights)
     local stats, complete = GearScoringEngine.resolveStats(link)
     local score = stats and ns.StatWeights.Score(stats, weights) or 0
-    local okLoc, _, _, _, equipLoc = pcall(resolveItemInfoInstantC, link)
-    if not okLoc or equipLoc ~= "INVTYPE_RELIC" then score = score + (ilvl or 0) * ns.ILVL_WEIGHT end
     return score, complete
 end
 
@@ -1273,21 +1295,25 @@ local function candidateComesFirst(a, b)
         return (a.relicPriority or math.huge) < (b.relicPriority or math.huge)
     end
     if a.score ~= b.score then return a.score > b.score end
+    if a.e.ilvl ~= b.e.ilvl then return a.e.ilvl > b.e.ilvl end
     return a.e.id < b.e.id
 end
 
 local inspectTip, classPrefix
 local allowCache = {}
 function GearScoringEngine.invalidateItemCaches(id)
-    for link in pairs(statsLinks[id] or {}) do statsCache[link] = nil end
+    local links = statsLinks[id]
+    if links then
+        for link in pairs(links) do statsCache[link] = nil end
+        for _, groups in pairs(scoreCache) do
+            for _, cache in pairs(groups) do cache.s[id] = nil end
+        end
+    end
     statsLinks[id] = nil
     tooltipStatsByID[id] = nil
     allowCache[id] = nil
     local rec = ns.index and ns.index[id]
     if type(rec) == "table" then rec.junk = nil end
-    for _, groups in pairs(scoreCache) do
-        for _, cache in pairs(groups) do cache.s[id] = nil end
-    end
 end
 
 function GearScoringEngine.hasClassAllowed(id)
@@ -1453,7 +1479,7 @@ end
 
 local hasCached = C_Item and C_Item.IsItemDataCachedByID
 
--- Items that aren't in this game version (the server says so, or doesn't answer three requests)
+-- Items that aren't in this game version (the server explicitly rejects the request)
 -- are remembered, so later windows and searches don't wait for them again. The list belongs to one
 -- game build and is dropped when the build changes or after a week (items the server adds without
 -- a new build); an item leaves it as soon as the game has its data (seen in a bag, link, tooltip...).
@@ -1466,9 +1492,9 @@ function GearScoringEngine.loadMissing()
     if not savedDB then return end
     local build, now = GearScoringEngine.currentBuild(), time()
     local missing = savedDB.missing
-    if type(missing) ~= "table" or missing.build ~= build or type(missing.ids) ~= "table"
+    if type(missing) ~= "table" or missing.confirmed ~= true or missing.build ~= build or type(missing.ids) ~= "table"
         or type(missing.t) ~= "number" or now - missing.t > MISSING_KEEP then
-        missing = { build = build, t = now, ids = {} }
+        missing = { confirmed = true, build = build, t = now, ids = {} }
         savedDB.missing = missing
     end
     for id in pairs(missing.ids) do dead[id] = true end
@@ -1491,19 +1517,16 @@ function requestUncachedItemData(id, prio)
     if queued[id] then GearScoringEngine.enqueue(id, tier); return true end
     local resolvedValue = requested[id]
     if resolvedValue and GetTime() - resolvedValue < 10 then return true end
-    if (attempts[id] or 0) >= 3 then GearScoringEngine.markMissing(id); return false end
+    if (attempts[id] or 0) >= 3 then
+        if resolvedValue and GetTime() - resolvedValue < 60 then return true end
+        attempts[id] = nil
+    end
     GearScoringEngine.enqueue(id, tier)
     return true
 end
 
 function ns:RequestItem(id)
-    if dead[id] then return false end
-    if queued[id] then GearScoringEngine.enqueue(id, 1); return true end
-    local resolvedValue = requested[id]
-    if resolvedValue and GetTime() - resolvedValue < 10 then return true end
-    if (attempts[id] or 0) >= 3 then GearScoringEngine.markMissing(id); return false end
-    GearScoringEngine.enqueue(id, 1)
-    return true
+    return requestUncachedItemData(id, 1)
 end
 function ns:CancelSearchRequests()
     for id, tier in pairs(queued) do
@@ -1521,8 +1544,9 @@ function ns:GetCachedItemInfo(id)
     end
     if hasCached and not hasCached(id) then return nil end
     local name, link, quality, ilvl, req, alphaVal, buttonWidget, themeColor, localeTbl, iconTex = resolveItemInfoC(id)
-    if name and type(rec) == "table" then
+    if name and link and type(rec) == "table" then
         rec.name, rec.link, rec.quality, rec.ilvl, rec.req = name, link, quality, ilvl or 0, req or 0
+        if observedLevels and type(req) == "number" then observedLevels[id] = req end
         if iconTex then rec.icon = iconTex end
     end
     -- the game has the item after all: it is in this version
@@ -1536,6 +1560,10 @@ function GearScoringEngine.inRange(req, minReq, maxReq, ilvl, isBis)
     if isBis then return true end
     local lvVal = ilvl or 0
     return lvVal <= maxReq + 10 and lvVal >= maxReq - 2   
+end
+
+local function knownRequirement(id)
+    return observedLevels[id] or (ns.FixedRequiredLevels and ns.FixedRequiredLevels[id])
 end
 
 local bisRanks = {}   -- [spec index][item id] = 2 (BiS) / 1 (alternative)
@@ -1582,7 +1610,7 @@ end
 -- background now and then (the open window keeps them up to date itself)
 local lastRankRun = 0
 function ns:MaybeRankBis()
-    if self.frame and self.frame:IsShown() then return end
+    if GearScoringEngine.ranksVisible() then return end
     if self.indexState ~= "done" or not savedDB then return end
     if InCombatLockdown and InCombatLockdown() then return end
     local now = GetTime()
@@ -1621,6 +1649,17 @@ function ns:EvaluateAllSlotCandidates()
     local buckets = {}
     for _, greenVal in ipairs(ns.GROUPS) do buckets[greenVal.key] = {} end
     local cand, ready, pending, skipped = 0, 0, 0, 0
+    local pendingGroups, pendingIDs = {}, {}
+    local function markPending(id)
+        if pendingIDs[id] then return end
+        pendingIDs[id] = true
+        pending = pending + 1
+    end
+    local function waitForItem(id, rec)
+        markPending(id)
+        for _, group in ipairs(locToGroups[rec.loc] or {}) do pendingGroups[group.key] = true end
+        if rec.loc == "INVTYPE_WEAPON" and dwOK then pendingGroups.OFF = true end
+    end
     local errCount, firstErr = 0, nil
     local function handle(id, rec)
         if rec and GearScoringEngine.isItemUsableByClass(rec, rules, armorType, dwOK) and ns:IsArmorMaterialAllowed(rec)
@@ -1630,15 +1669,18 @@ function ns:EvaluateAllSlotCandidates()
             local name, link, quality, ilvl, reqLevel = rec.name, rec.link, rec.quality, rec.ilvl, rec.req
             if not name and (not hasCached or hasCached(id)) then
                 name, link, quality, ilvl, reqLevel = resolveItemInfoC(id)
-                if name then
+                if name and link then
                     rec.name, rec.link, rec.quality, rec.ilvl, rec.req = name, link, quality, ilvl or 0, reqLevel or 0
+                    if type(reqLevel) == "number" then observedLevels[id] = reqLevel end
                 end
             end
-            if not name then
+            if not name or not link then
+                local knownLevel = knownRequirement(id)
+                if type(knownLevel) == "number" and knownLevel > 0 and (knownLevel < minReq or knownLevel > maxReq) then return end
                 local elVal = rec.estLvl or rec.minLvl
-                local tier = rec.new and 4 or ((elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) and 2 or 3)
+                local tier = knownLevel and 2 or (rec.new and 4 or ((elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) and 2 or 3))
                 requestUncachedItemData(id, tier)
-                if dead[id] then skipped = skipped + 1 else pending = pending + 1 end
+                if dead[id] then skipped = skipped + 1 else waitForItem(id, rec) end
             else
                 ready = ready + 1
                 if rec.junk == nil then
@@ -1690,8 +1732,7 @@ function ns:EvaluateAllSlotCandidates()
     for si, spec in ipairs(specs) do
         scoreCache[si] = scoreCache[si] or {}
         local specCache = scoreCache[si]
-        local ranks = {}
-        bisRanks[si] = ranks
+        bisRanks[si] = {}
         local specRanked = {}
         rankedLists[si] = specRanked
         local picks = {}
@@ -1723,7 +1764,7 @@ function ns:EvaluateAllSlotCandidates()
                         if not score then
                             local complete
                             score, complete = GearScoringEngine.evaluateItemRoleScore(e.link, e.ilvl, weights)
-                            if complete then scVal[e.id] = score end
+                            if complete then scVal[e.id] = score else waitForItem(e.id, e.rec) end
                         end
                         local svVal
                         if sortTokens then
@@ -1759,6 +1800,14 @@ function ns:EvaluateAllSlotCandidates()
                     end
                 end
                 local comparable = not other and baseReady and not weaponSwitch
+                if not other and not baseReady then
+                    pendingGroups[greenVal.key] = true
+                    local slots = greenVal.key == "MAIN2H" and { 16, 17 } or greenVal.inv
+                    for _, invSlot in ipairs(slots) do
+                        local id = GetInventoryItemID and GetInventoryItemID("player", invSlot)
+                        if id then markPending(id) end
+                    end
+                end
                 local compareNote = other and L["다른 직업 보기"] or (not baseReady and L["착용 장비 확인 중"])
                     or (weaponSwitch and L["무기 조합 확인 필요"])
                     or (greenVal.key == "MAIN2H" and not twoHanded and not baseLink and base > 0 and L["주무기 + 보조 장비 합산 비교"])
@@ -1792,7 +1841,10 @@ function ns:EvaluateAllSlotCandidates()
                     return boxWidth.score > base * (1 + ns.UPGRADE_MARGIN_PCT) + ns.UPGRADE_MARGIN_ABS
                 end
                 local function allowed(e)
-                    return not savedDB.classFilter or GearScoringEngine.hasClassAllowed(e.id) ~= false
+                    if not savedDB.classFilter then return true end
+                    local usable = GearScoringEngine.hasClassAllowed(e.id)
+                    if usable == nil then waitForItem(e.id, e.rec) end
+                    return usable
                 end
                 local function pick(boxWidth, hasUpgrade)
                     local e = boxWidth.e
@@ -1823,12 +1875,11 @@ function ns:EvaluateAllSlotCandidates()
                         if savedDB.upgradeOnly and not presentReference and not hasUpgrade and not worn[e.id] then break end
                     end
                     if allowed(e) then
-                        if boxWidth.relicPriority or boxWidth.score - (e.ilvl or 0) * ns.ILVL_WEIGHT > 1e-6 then
+                        if boxWidth.relicPriority or boxWidth.score > 0 then
                             rank = rank + 1
                             boxWidth.rank = rank
                             if rank <= bisCount + 2 then
                                 boxWidth.bis = (rank <= bisCount) and 2 or 1
-                                if (ranks[e.id] or 0) < boxWidth.bis then ranks[e.id] = boxWidth.bis end
                             end
                             if rank <= keep then
                                 rankedList[#rankedList + 1] = { id = e.id, link = e.link, ilvl = e.ilvl, req = e.req, rec = e.rec,
@@ -1841,8 +1892,6 @@ function ns:EvaluateAllSlotCandidates()
                             local isBis = boxWidth.rank and boxWidth.rank <= bisCount
                             if isBis or presentReference or not savedDB.upgradeOnly or hasUpgrade then pick(boxWidth, hasUpgrade) end
                         end
-                    else
-                        boxWidth.blocked = true
                     end
                 end
                 -- sorted by a chosen stat, or a search: that order, with the usual rules
@@ -1860,7 +1909,7 @@ function ns:EvaluateAllSlotCandidates()
                         local hasUpgrade = isUpgrade(boxWidth)
                         if priorityQueue and not doesCandidateMatchFilter(boxWidth.e) then
                             -- not what is searched for
-                        elseif (priorityQueue or presentReference or not savedDB.upgradeOnly or hasUpgrade) and not boxWidth.blocked and allowed(boxWidth.e) then
+                        elseif (priorityQueue or presentReference or not savedDB.upgradeOnly or hasUpgrade) and allowed(boxWidth.e) then
                             pick(boxWidth, hasUpgrade)
                             if #picked >= limit then break end
                         end
@@ -1905,6 +1954,23 @@ function ns:EvaluateAllSlotCandidates()
         if matchRef > 0 then bands[#bands + 1] = { group = greenVal, count = matchRef } end
     end
 
+    -- Publish badges only after all candidates that can affect that slot have been weighed.
+    -- An item may belong to both hands. Rebuild the tooltip marks from the finished groups.
+    local scanning = self.indexState == "running" and savedDB.unknownItems and not savedDB.sourcedOnly
+    for si, groups in ipairs(rankedLists) do
+        local ranks = bisRanks[si]
+        for key, list in pairs(groups) do
+            if scanning or pendingGroups[key] or errCount > 0 or self.slotError then
+                for _, row in ipairs(list) do row.provisional, row.bis = true, 0 end
+                for _, row in ipairs(views[si][key] or {}) do row.provisional, row.bis = true, 0 end
+            else
+                for _, row in ipairs(list) do
+                    if row.bis and row.bis > (ranks[row.id] or 0) then ranks[row.id] = row.bis end
+                end
+            end
+        end
+    end
+    self.pendingRankItems = pendingIDs
     self.views, self.bands = views, bands
     self.stats.candidates, self.stats.ready, self.stats.pending = cand, ready, pending
     self.stats.skipped = skipped
@@ -2400,7 +2466,10 @@ function ns:Prewarm()
             and self:IsItemConfirmed(rec) then
             if not hasCached or not hasCached(id) then
                 local elVal = rec.estLvl or rec.minLvl
-                if (elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) or self:IsBestInSlotCandidate(id) then
+                local known = knownRequirement(id)
+                if type(known) == "number" and known > 0 then
+                    if known >= minReq and known <= maxReq then requestUncachedItemData(id, 2) end
+                elseif (elVal and elVal >= minReq - 8 and elVal <= maxReq + 10) or self:IsBestInSlotCandidate(id) then
                     requestUncachedItemData(id, 2)
                 elseif not elVal then
                     requestUncachedItemData(id, 3)
@@ -2411,11 +2480,12 @@ function ns:Prewarm()
 end
 
 function ns:Refresh(userAction)
-    if not (self.frame and self.frame:IsShown()) then return end
+    local mainOpen = self.frame and self.frame:IsShown()
+    if not GearScoringEngine.ranksVisible() then return end
     if userAction then stall = 0; lastPending = -1; self.pendingStalled = false end
     self:EnsureIndex()
     if self.indexState == "idle" or (self.indexState == "running" and not self.indexBaseReady) then
-        self:UpdateUI()
+        if mainOpen then self:UpdateUI() end
         return
     end
     if self.indexState == "done" or self.indexBaseReady then
@@ -2429,7 +2499,7 @@ function ns:Refresh(userAction)
                 self.lastErrorPrinted = evalResult
                 GearScoringEngine.printAddonChatMessage(L["|cffff5555계산 중 오류:|r "] .. tostring(evalResult))
             end
-            self:UpdateUI()
+            if mainOpen then self:UpdateUI() end
             return
         end
         local pending = evalResult or 0
@@ -2437,13 +2507,13 @@ function ns:Refresh(userAction)
             if pending >= lastPending and lastPending >= 0 then stall = stall + 1 else stall = 0 end
             lastPending = pending
             self.pendingStalled = stall >= 8
-            if stall < 8 then self:ScheduleRefresh(0.8) end
+            self:ScheduleRefresh(stall < 2 and 0.8 or 10)
         else
             lastPending, stall = -1, 0
             self.pendingStalled = false
         end
     end
-    self:UpdateUI()
+    if mainOpen then self:UpdateUI() end
 end
 
 function ns:ForceRefresh()
@@ -2488,7 +2558,7 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
             baseNotified = false
             ns.indexState = "done"
             if ns.indexState == "done" and ns.FlushPendingLearn then pcall(ns.FlushPendingLearn) end
-            if ns.frame and ns.frame:IsShown() then
+            if GearScoringEngine.ranksVisible() then
                 local okR, errR = pcall(ns.Refresh, ns)
                 if not okR then ns.lastError = tostring(errR); GearScoringEngine.printAddonChatMessage(L["|cffff5555화면 갱신 오류:|r "] .. tostring(errR)) end
             elseif ns.indexState == "done" then
@@ -2497,7 +2567,7 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
         else
             if ns.indexBaseReady and not baseNotified then
                 baseNotified = true
-                if ns.frame and ns.frame:IsShown() then
+                if GearScoringEngine.ranksVisible() then
                     pcall(ns.Refresh, ns)
                 else
                     pcall(ns.Prewarm, ns)
@@ -2520,7 +2590,7 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
     end
 
     elapsedAcc = elapsedAcc + dt
-    local activeLoad = ns.fastLoad or (ns.frame and ns.frame:IsShown() and (ns.stats.pending or 0) > 0)
+    local activeLoad = ns.fastLoad or (GearScoringEngine.ranksVisible() and (ns.stats.pending or 0) > 0)
     if inCombat and not activeLoad then elapsedAcc = 0 end
     if elapsedAcc >= (activeLoad and 0.025 or 0.05) then
         elapsedAcc = 0
@@ -2576,12 +2646,19 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
             if ns.UpdateLauncher then pcall(ns.UpdateLauncher, ns) end
         end)
     elseif event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
+        local rec = ns.index[arg1]
+        local refreshRank = (ns.pendingRankItems and ns.pendingRankItems[arg1])
+            or (arg2 == true and type(rec) == "table" and (dead[arg1] or not rec.name))
         if arg2 == true then
             requested[arg1], attempts[arg1] = nil, nil
             GearScoringEngine.unmarkMissing(arg1)
             GearScoringEngine.invalidateItemCaches(arg1)
-        elseif arg2 == false and requested[arg1] then GearScoringEngine.markMissing(arg1) end
-        if ns.frame and ns.frame:IsShown() and ns.stats.pending > 0 then ns:ScheduleRefresh(0.25) end
+        elseif arg2 == false and requested[arg1] and (attempts[arg1] or 0) >= 3 then
+            GearScoringEngine.markMissing(arg1)
+        end
+        if refreshRank and GearScoringEngine.ranksVisible() then
+            ns:ScheduleRefresh(0.25)
+        end
         if ns.HandleItemInfoReceived then ns.HandleItemInfoReceived(arg1, arg2) end
     elseif event == "QUEST_TURNED_IN" then
         ns:ScheduleRefresh(0.8)
@@ -2756,6 +2833,7 @@ SlashCmdList["EZWOWBESTGEARFINDER"] = function(msg)
         ns:RefreshGearFilters()
     elseif msg == "rescan" or msg == "재검색" then
         savedDB.scan = {}
+        wipe(observedLevels)
         -- items remembered as not in the game are checked again too
         savedDB.missing = nil
         wipe(dead)

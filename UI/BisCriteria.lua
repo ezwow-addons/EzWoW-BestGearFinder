@@ -128,6 +128,7 @@ function BisCriteria.refresh()
         add(L["BiS 아래로 다음 순위를 차례로 보여 줍니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     end
     add(L["점수: 아이템 능력치마다 아래 '1점의 가치'를 곱해 더한 값"], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
+    add(L["부위별 단품 점수입니다. 세트 조합과 사용·발동 효과는 별도로 비교하세요."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     add(L["가치: 60레벨 기준값을 지금 레벨과 내 전투력·주문력에 맞춘 값"], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     add(L["적중·숙련·방어 숙련은 상한까지만 높게 칩니다."], "GameFontHighlightSmall", 0.93, 0.95, 0.97)
     local rules = ns.CLASS_RULES and ns.CLASS_RULES[ns:GetActiveClassToken()]
