@@ -32,6 +32,7 @@
 ## SavedVariables: EzWoW_BestGearFinderDB, EzWoW_SharedData, EzWoW_ShareStore_BestGearFinder
 
 Libs\EzWoWGamePad\GamePad.lua
+Libs\EzWoWSkin\Skin.lua
 Libs\EzWoWShare\Share.lua
 Core\Locales.lua
 Core\UIKit.lua

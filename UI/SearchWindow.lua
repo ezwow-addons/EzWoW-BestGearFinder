@@ -545,6 +545,7 @@ function CatalogSearchWindow.constructMainFrame()
     if ns.ApplySolidBackdrop then ns.ApplySolidBackdrop(windowFrame) end
     local function commitAlpha(a)
         a = math.max(0.3, math.min(1, a or 0.92))
+        if ns.Skin and ns.Skin.WindowAlpha(windowFrame, a) then return end
         if windowFrame.solidBG then windowFrame.solidBG:SetAlpha(a) end
         if windowFrame.SetBackdropColor then windowFrame.SetBackdropColor(windowFrame, 0.071, 0.094, 0.122, a) end
         if windowFrame.SetBackdropBorderColor then windowFrame.SetBackdropBorderColor(windowFrame, 0.204, 0.298, 0.357, math.min(1, a + 0.2)) end
@@ -574,6 +575,7 @@ function CatalogSearchWindow.constructMainFrame()
         ns.UIKit:ApplyBackdrop(slVal, 1, 1)
         slVal:SetBackdropColor(0.047, 0.067, 0.086, 0.96)
         slVal:SetBackdropBorderColor(0.204, 0.298, 0.357, 1.00)
+        if ns.Skin then ns.Skin.Input(slVal) end
     end
     slVal:SetThumbTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
     slVal:SetMinMaxValues(0.3, 1)
@@ -640,6 +642,7 @@ function CatalogSearchWindow.constructMainFrame()
     tlVal:SetText("~")
     maxBox = resolveLevelEdit(tlVal, 4)
     noReqChk = CreateFrame("CheckButton", nil, windowFrame, "UICheckButtonTemplate")
+    if ns.Skin then ns.Skin.Check(noReqChk) end
     noReqChk:SetSize(22, 22)
     noReqChk:SetPoint("LEFT", maxBox, "RIGHT", 6, 0)
     local nrl = noReqChk:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -661,6 +664,7 @@ function CatalogSearchWindow.constructMainFrame()
         txVal:SetText(titleStr)
         for entryIndex, recordEntry in ipairs(entries) do
             local checkWidget = CreateFrame("CheckButton", nil, windowFrame, "UICheckButtonTemplate")
+            if ns.Skin then ns.Skin.Check(checkWidget) end
             checkWidget:SetSize(22, 22)
             checkWidget:SetPoint("TOPLEFT", 78 + (entryIndex - 1) * CELL, coordY)
             checkWidget.label = checkWidget:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -685,6 +689,7 @@ function CatalogSearchWindow.constructMainFrame()
     }, filter.src)
 
     mineChk = CreateFrame("CheckButton", nil, windowFrame, "UICheckButtonTemplate")
+    if ns.Skin then ns.Skin.Check(mineChk) end
     mineChk:SetPoint("TOPLEFT", 16, coordY - 2)
     mineChk:SetSize(24, 24)
     local mlVal = mineChk:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")

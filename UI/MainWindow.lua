@@ -29,6 +29,7 @@ function ns:ClassLabel(class)
 end
 
 function MainGearAdvisorWindow.resolveSolidBG(f)
+    if ns.Skin and f.__ezSkinWindow then return end
     local resolvedValue = f:CreateTexture(nil, "BACKGROUND", nil, -8)
     resolvedValue:SetColorTexture(0.071, 0.094, 0.122, 1)
     resolvedValue:SetPoint("TOPLEFT", 3, -3)
@@ -59,6 +60,8 @@ function ns.ApplyWindowTheme(f)
     line:SetPoint("TOPLEFT", 1, -1)
     line:SetPoint("TOPRIGHT", -1, -1)
     line:SetHeight(2)
+    if ns.Skin then ns.Skin.Window(f) end
+    if ns.Skin then ns.Skin.Rule(line) end
 end
 
 function ns.CreateStyledButton(parent, w, h, text, isAccent, onClick)
@@ -66,6 +69,7 @@ function ns.CreateStyledButton(parent, w, h, text, isAccent, onClick)
     buttonWidget:SetSize(w, h)
     if buttonWidget.SetBackdrop then
         ns.UIKit:ApplyBackdrop(buttonWidget, 1, 1)
+        if ns.Skin then ns.Skin.Button(buttonWidget, isAccent and "gold") end
     end
     local function applyNormalButtonLook()
         if not buttonWidget.SetBackdropColor then return end
@@ -119,6 +123,7 @@ function ns.CreateStyledEditBox(parent, w, h)
         ns.UIKit:ApplyBackdrop(recordEntry, 1, 1)
         recordEntry:SetBackdropColor(0.047, 0.067, 0.086, 0.96)
         recordEntry:SetBackdropBorderColor(0.204, 0.298, 0.357, 1.00)
+        if ns.Skin then ns.Skin.Input(recordEntry) end
     end
     recordEntry:HookScript("OnEditFocusGained", function(self)
         if self.SetBackdropBorderColor then
@@ -357,6 +362,7 @@ function MainGearAdvisorWindow.buildFilterMenu(parent, button, template)
     end
     local function checkbox(x, y, width, text, read, write, tip, enabled)
         local check = CreateFrame("CheckButton", nil, menu, "UICheckButtonTemplate")
+        if ns.Skin then ns.Skin.Check(check) end
         check:SetSize(22, 22)
         check:SetPoint("TOPLEFT", x, y)
         local fs = check:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -689,6 +695,7 @@ function MainGearAdvisorWindow.assembleFrame()
     MainGearAdvisorWindow.resolveSolidBG(containerFrame)
     local function ApplyAlpha(a)
         a = math.max(0.3, math.min(1, a or 0.92))
+        if ns.Skin and ns.Skin.WindowAlpha(containerFrame, a) then return end
         if containerFrame.solidBG then containerFrame.solidBG:SetAlpha(a) end
         if containerFrame.SetBackdropColor then containerFrame:SetBackdropColor(0.071, 0.094, 0.122, a) end
         if containerFrame.SetBackdropBorderColor then containerFrame:SetBackdropBorderColor(0.204, 0.298, 0.357, math.min(1, a + 0.2)) end

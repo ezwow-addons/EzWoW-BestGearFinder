@@ -21,6 +21,8 @@ ns.stats = { candidates = 0, ready = 0, pending = 0 }
 
 local savedDB, observedLevels
 local scoreCache = {}
+local workFrame = CreateFrame("Frame")
+workFrame:Hide()
 local requested, queueHi, queue, queueLo = {}, {}, {}, {}
 local queueSearch, queued = {}, {}
 local queueHiHead, queueHead, queueLoHead, searchHead = 1, 1, 1, 1
@@ -30,6 +32,7 @@ function GearScoringEngine.enqueue(id, tier)
     queued[id] = tier
     local priorityQueue = tier == 1 and queueSearch or (tier == 2 and queueHi or (tier == 3 and queue or queueLo))
     priorityQueue[#priorityQueue + 1] = id
+    workFrame:Show()
 end
 function GearScoringEngine.popQueue(priorityQueue, head, tier)
     while head <= #priorityQueue do
@@ -143,15 +146,15 @@ end
 -- Maybe Yield
 -----------------------------------------------------------------------------
 
--- Background indexing gets about 5 ms per frame.
-local FRAME_BUDGET_MS = 5
+-- Indexing and the incremental merge share one slice with each other.
+local frameBudget = 0.90
 local budgetStart = 0
 local yieldSteps = 0
 function GearScoringEngine.maybeYield()
     yieldSteps = yieldSteps + 1
-    if yieldSteps >= 250 then
+    if yieldSteps >= 48 then
         yieldSteps = 0
-        if debugprofilestop() - budgetStart > FRAME_BUDGET_MS then coroutine.yield() end
+        if debugprofilestop() - budgetStart >= frameBudget then coroutine.yield() end
     end
 end
 
@@ -517,7 +520,6 @@ function ns:LearnSource(id, kind, entry)
             GearScoringEngine.onSharedRecords({ drops = true })
         else
             GearScoringEngine.addRecordedSource(id, kind, entry, true)
-            self.knownIDs = nil
             if self.frame and self.frame:IsShown() then self:ScheduleRefresh(0.25) end
             if self.RefreshCatalogSearchForClass then self:RefreshCatalogSearchForClass() end
         end
@@ -549,10 +551,13 @@ function GearScoringEngine.sharedSources(yieldFn)
     end
 
     local zoneCache = {}
+    local map = _G.EzWoWMapFinderAPI
+    local directory = map and map.EntityIndex and map.EntityIndex()
+    local npc = directory and directory.npc
     local spawnByNpc, instByCreature
     local function zoneOf(npcID)
         if zoneCache[npcID] ~= nil then return zoneCache[npcID] or nil end
-        if not spawnByNpc then
+        if not npc and not spawnByNpc then
             spawnByNpc = {}
             for _, e in ipairs(_G.EzWoWMapFinderData or {}) do
                 if type(e) == "table" and e.kind == "npc" and type(e.id) == "number" and not spawnByNpc[e.id]
@@ -561,7 +566,8 @@ function GearScoringEngine.sharedSources(yieldFn)
                 end
             end
         end
-        local sp = spawnByNpc[npcID]
+        local entry = npc and npc[npcID]
+        local sp = entry and entry.spawns and entry.spawns[1] or (spawnByNpc and spawnByNpc[npcID])
         local name
         if sp and C_Map and C_Map.GetMapPosFromWorldPos and C_Map.GetMapInfo and CreateVector2D then
             local ok, mapID = pcall(C_Map.GetMapPosFromWorldPos, sp[1], CreateVector2D(sp[2], sp[3]))
@@ -923,7 +929,8 @@ function GearScoringEngine.indexBody()
                     for _, sourceData in ipairs(sources) do
                         stateEntry.bosses = stateEntry.bosses + 1
                         GearScoringEngine.addSource(rec, sourceData.inst or "?", sourceData.boss or "?", sourceData.minLvl, "drop", nil, {
-                            creature = sourceData.creature, map = sourceData.map, chance = sourceData.chance
+                            creature = sourceData.creature, map = sourceData.map, chance = sourceData.chance,
+                            worldDrop = sourceData.worldDrop
                         })
                     end
                 end
@@ -1031,7 +1038,7 @@ function GearScoringEngine.loadSharedData()
     end)
 end
 
-local indexCo
+local indexCo, passiveCo
 
 -----------------------------------------------------------------------------
 -- Records other EzWoW users send during play (drops, shops, quest rewards,
@@ -1059,7 +1066,9 @@ function ns:MergeStaleSharedSources()
     if now - lastSharedMerge < SHARED_MERGE_GAP then return end
     lastSharedMerge = now
     sharedStale = false
+    passiveCo = nil
     mergeCo = coroutine.create(GearScoringEngine.mergeSharedBody)
+    workFrame:Show()
 end
 
 function GearScoringEngine.hasOpenSourceWindow()
@@ -1083,7 +1092,6 @@ end
 -- the merge ended (ok: no error)
 function GearScoringEngine.finishSharedMerge(ok, err)
     if not ok then ns.sharedMergeError = tostring(err) end
-    ns.knownIDs = nil
     if GearScoringEngine.ranksVisible() then ns:ScheduleRefresh(0.25) end
     if ok and ns.RefreshCatalogSearchForClass then ns:RefreshCatalogSearchForClass() end
     -- records that came in while it ran
@@ -1124,13 +1132,13 @@ function ns:EnsureIndex()
     -- a new index reads every shared record there is now
     sharedStale, mergeCo = false, nil
     indexCo = coroutine.create(GearScoringEngine.indexBody)
+    workFrame:Show()
 end
 
 function ns:ResetIndex()
-    self.knownIDs = nil
     self.indexState = "idle"
     self.indexBaseReady = false
-    indexCo = nil
+    indexCo, passiveCo = nil, nil
     mergeCo = nil
 end
 
@@ -1572,6 +1580,7 @@ local RANK_KEEP = 6
 ns.rankedLists = rankedLists
 
 function ns:RefreshGearFilters()
+    passiveCo = nil
     sourceFilterRevision = sourceFilterRevision + 1
     wipe(bisRanks)
     wipe(rankedLists)
@@ -1614,12 +1623,10 @@ function ns:MaybeRankBis()
     if self.indexState ~= "done" or not savedDB then return end
     if InCombatLockdown and InCombatLockdown() then return end
     local now = GetTime()
-    if now - lastRankRun < 30 then return end
+    if now - lastRankRun < 30 or mergeCo or passiveCo then return end
     lastRankRun = now
-    C_Timer.After(0, function()
-        if InCombatLockdown and InCombatLockdown() then return end
-        pcall(ns.EvaluateAllSlotCandidates, ns)
-    end)
+    passiveCo = coroutine.create(function() ns:EvaluateAllSlotCandidates() end)
+    workFrame:Show()
 end
 
 -- BiS = the highest score in a slot among the items the window weighs (level range and
@@ -1634,6 +1641,8 @@ end
 ns.bisRanks = bisRanks
 
 function ns:EvaluateAllSlotCandidates()
+    local passive = passiveCo and coroutine.running() == passiveCo
+    if not passive then passiveCo = nil end
     local class = ns:GetActiveClassToken()
     local other = ns.viewClass ~= nil   
     local rules = ns.CLASS_RULES[class]
@@ -1707,14 +1716,13 @@ function ns:EvaluateAllSlotCandidates()
         end
     end
     for id, rec in pairs(self.index) do
+        if passive then GearScoringEngine.maybeYield() end
         local isCallOk, errorObj = pcall(handle, id, rec)
         if not isCallOk then
             errCount = errCount + 1
             firstErr = firstErr or (tostring(id) .. ": " .. tostring(errorObj))
         end
     end
-    self.itemErrors, self.firstItemError = errCount, firstErr
-
     local twoHanded = false
     local mhVal = (not other) and GetInventoryItemLink("player", 16) or nil
     if mhVal then
@@ -1724,11 +1732,9 @@ function ns:EvaluateAllSlotCandidates()
     end
 
     local perSlot = savedDB.perSlot
-    self.funnel = {}
-    local views = {}
-    self.slotError = nil
-    wipe(bisRanks)
-    wipe(rankedLists)
+    -- Keep the previous complete ranks visible across background yields.
+    local finalRanks, finalLists = bisRanks, rankedLists
+    local bisRanks, rankedLists, funnel, views, slotError = {}, {}, {}, {}, nil
     for si, spec in ipairs(specs) do
         scoreCache[si] = scoreCache[si] or {}
         local specCache = scoreCache[si]
@@ -1812,7 +1818,7 @@ function ns:EvaluateAllSlotCandidates()
                     or (weaponSwitch and L["무기 조합 확인 필요"])
                     or (greenVal.key == "MAIN2H" and not twoHanded and not baseLink and base > 0 and L["주무기 + 보조 장비 합산 비교"])
                 local presentReference = other or weaponSwitch or not baseReady
-                if si == 1 then self.funnel = self.funnel or {}; self.funnel[greenVal.key] = { cand = #itemList, base = base, top = itemList[1] and itemList[1].score or 0, topId = itemList[1] and itemList[1].e.id } end
+                if si == 1 then funnel[greenVal.key] = { cand = #itemList, base = base, top = itemList[1] and itemList[1].score or 0, topId = itemList[1] and itemList[1].e.id } end
                 local baseIlvl = GearScoringEngine.resolveEquippedIlvl(greenVal)
                 local picked = {}
                 
@@ -1939,7 +1945,8 @@ function ns:EvaluateAllSlotCandidates()
                 end
                 if #picked > 0 then picks[greenVal.key] = picked end
             end)
-            if not okSlot then self.slotError = greenVal.key .. ": " .. tostring(errSlot) end
+            if not okSlot then slotError = greenVal.key .. ": " .. tostring(errSlot) end
+            if passive and debugprofilestop() - budgetStart >= frameBudget then coroutine.yield() end
         end
         views[si] = picks
     end
@@ -1960,7 +1967,7 @@ function ns:EvaluateAllSlotCandidates()
     for si, groups in ipairs(rankedLists) do
         local ranks = bisRanks[si]
         for key, list in pairs(groups) do
-            if scanning or pendingGroups[key] or errCount > 0 or self.slotError then
+            if scanning or pendingGroups[key] or errCount > 0 or slotError then
                 for _, row in ipairs(list) do row.provisional, row.bis = true, 0 end
                 for _, row in ipairs(views[si][key] or {}) do row.provisional, row.bis = true, 0 end
             else
@@ -1970,6 +1977,12 @@ function ns:EvaluateAllSlotCandidates()
             end
         end
     end
+    wipe(finalRanks)
+    wipe(finalLists)
+    for si, ranks in pairs(bisRanks) do finalRanks[si] = ranks end
+    for si, groups in pairs(rankedLists) do finalLists[si] = groups end
+    self.funnel, self.slotError = funnel, slotError
+    self.itemErrors, self.firstItemError = errCount, firstErr
     self.pendingRankItems = pendingIDs
     self.views, self.bands = views, bands
     self.stats.candidates, self.stats.ready, self.stats.pending = cand, ready, pending
@@ -1998,6 +2011,7 @@ function GearScoringEngine.resolveSrcAllowed(sourceData)
     local entryKey = sourceData.kind
     if entryKey == "craft" then return savedDB.crafting and true or false end
     if entryKey == "unknown" then return savedDB.unknownItems and not savedDB.sourcedOnly or false end
+    if sourceData.worldDrop then return savedDB.auction and not savedDB.sourcedOnly or false end
     if savedDB.sourcedOnly and sourceData.chance and sourceData.chance < (savedDB.minChance or 0) then return false end
     if entryKey == "quest" then return savedDB.quests and true or false end   
 
@@ -2147,6 +2161,11 @@ function ns:SourceSearchText(rec)
         if ns.IsItemSourceVisible(stateFlag) then
             parts[#parts + 1] = stateFlag.boss or ""
             parts[#parts + 1] = stateFlag.inst or ""
+            if stateFlag.map == 3052 or stateFlag.inst == "지하 심굴" then
+                parts[#parts + 1] = "지하심굴 지하굴 Barrow Deeps"
+            elseif stateFlag.map == 2981 or stateFlag.inst == "하이잘 정상" then
+                parts[#parts + 1] = "하이잘정상 Hyjal Summit"
+            end
             if stateFlag.boss and stateFlag.boss ~= "" and stateFlag.boss ~= "?" then
                 local ok, name = pcall(GearScoringEngine.locBoss, stateFlag.boss, stateFlag.creature)
                 if ok and type(name) == "string" then parts[#parts + 1] = name end
@@ -2235,7 +2254,7 @@ function ns:FormatCompactDropSource(rec, id)
     if stateFlag.kind == "craft" then return L["제작:"] .. GearScoringEngine.locInst(stateFlag.inst) end
     if stateFlag.kind == "quest" then return L["퀘스트:"] .. self:QuestTitle(stateFlag) end
     if stateFlag.kind == "vendor" then return L["상인:"] .. GearScoringEngine.locBoss(stateFlag.boss or "?", stateFlag.creature) end
-    if stateFlag.chance and stateFlag.chance < (savedDB.minChance or 0) then return L["월드 드랍"] end
+    if stateFlag.worldDrop or (stateFlag.chance and stateFlag.chance < (savedDB.minChance or 0)) then return L["월드 드랍"] end
     return GearScoringEngine.dropPlace(stateFlag)
 end
 
@@ -2271,6 +2290,7 @@ function ns:FormatPrimaryDropSource(stateFlag)
     local dropZone = GearScoringEngine.placeName(stateFlag.inst)
     local dropBoss = (stateFlag.boss and stateFlag.boss ~= "" and stateFlag.boss ~= "?") and GearScoringEngine.locBoss(stateFlag.boss, stateFlag.creature) or nil
     local resolvedValue = (dropZone and dropBoss) and (dropZone .. " - " .. dropBoss) or dropZone or dropBoss or L["월드 드랍"]
+    if stateFlag.worldDrop then return resolvedValue .. " (" .. L["월드 드랍"] .. ")" end
     if stateFlag.chance then resolvedValue = resolvedValue .. string.format(" (%.1f%%)", stateFlag.chance) end
     return resolvedValue
 end
@@ -2299,29 +2319,27 @@ end
 
 function ns:EstimateSourceByNumber(id)
     if type(id) ~= "number" or self.indexState ~= "done" then return nil end
-    local known = self.knownIDs
-    if not known then
-        known = {}
-        for kid, rec in pairs(self.index) do
-            if rec and GearScoringEngine.resolveKnownSource(rec) then known[kid] = true end
-        end
-        self.knownIDs = known
+    -- Only the immediate neighbourhood participates in the estimate. Do not
+    -- build a second full directory on the first hover or after a shared update.
+    local function sourceAt(number)
+        local rec = self.index[number]
+        return rec and GearScoringEngine.resolveKnownSource(rec)
     end
-    if known[id] then return nil end
+    if sourceAt(id) then return nil end
     local best, bestD
     for dataEntry = 1, EST_WINDOW do
-        for _, cand in ipairs({ id - dataEntry, id + dataEntry }) do
-            if not best and known[cand] then best, bestD = cand, dataEntry end
-        end
+        if sourceAt(id - dataEntry) then best, bestD = id - dataEntry, dataEntry
+        elseif sourceAt(id + dataEntry) then best, bestD = id + dataEntry, dataEntry end
         if best then break end
     end
     if not best then
         
         local kinds, insts, nodeEntry, nearest, ndVal = {}, {}, 0, nil, nil
-        for dataEntry = 1, EST_WIDE do
-            for _, cand in ipairs({ id - dataEntry, id + dataEntry }) do
-                if known[cand] then
-                    local optionRef = GearScoringEngine.resolveKnownSource(self.index[cand])
+        for dataEntry = EST_WINDOW + 1, EST_WIDE do
+            for side = -1, 1, 2 do
+                local cand = id + dataEntry * side
+                local optionRef = sourceAt(cand)
+                if optionRef then
                     nodeEntry = nodeEntry + 1
                     kinds[optionRef.kind] = true
                     insts[optionRef.inst or "?"] = true
@@ -2366,8 +2384,8 @@ function ns:EstimateSourceByNumber(id)
     local sure = false
     for dataEntry = 1, EST_WINDOW * 2 do
         local other = (best < id) and (id + dataEntry) or (id - dataEntry)
-        if known[other] then
-            local optionRef = GearScoringEngine.resolveKnownSource(self.index[other])
+        local optionRef = sourceAt(other)
+        if optionRef then
             sure = (optionRef.kind == stateFlag.kind and optionRef.inst == stateFlag.inst)
             break
         end
@@ -2462,6 +2480,7 @@ function ns:Prewarm()
     local armorType = GearScoringEngine.resolveArmorType(rules, level)
     local dwOK = rules.dualWield and level >= (ns.DUAL_WIELD_LEVEL[class] or 99) or false
     for id, rec in pairs(self.index) do
+        if passiveCo and coroutine.running() == passiveCo then GearScoringEngine.maybeYield() end
         if rec and not rec.new and not rec.name and GearScoringEngine.isItemUsableByClass(rec, rules, armorType, dwOK) and self:IsArmorMaterialAllowed(rec)
             and self:IsItemConfirmed(rec) then
             if not hasCached or not hasCached(id) then
@@ -2537,15 +2556,29 @@ function ns:ForceRefresh()
     self:Refresh(true)
 end
 
-local PulseAnimationDriver = CreateFrame("Frame")
 local elapsedAcc = 0
 local baseNotified = false
-PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
+workFrame:SetScript("OnUpdate", function(self, dt)
     
+    if not indexCo and not mergeCo and not passiveCo and queueHiHead > #queueHi and queueHead > #queue
+        and queueLoHead > #queueLo and searchHead > #queueSearch then
+        elapsedAcc = 0
+        wipe(queueHi)
+        wipe(queue)
+        wipe(queueLo)
+        wipe(queueSearch)
+        queueHiHead, queueHead, queueLoHead, searchHead = 1, 1, 1, 1
+        self:Hide()
+        return
+    end
     -- indexing pauses during combat and continues afterwards
     local inCombat = InCombatLockdown and InCombatLockdown()
-    if indexCo and ns.indexState == "running" and not inCombat then
+    if (indexCo or mergeCo or passiveCo) and not inCombat then
+        local share = _G.EzWoW_Share
+        frameBudget = share and share.WorkBudget and share.WorkBudget("gear", false) or 0.90
         budgetStart = debugprofilestop()
+    end
+    if indexCo and ns.indexState == "running" and not inCombat then
         local isCallOk, errorObj = coroutine.resume(indexCo)
         if not isCallOk then
             ns.indexState = "empty"
@@ -2561,16 +2594,14 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
             if GearScoringEngine.ranksVisible() then
                 local okR, errR = pcall(ns.Refresh, ns)
                 if not okR then ns.lastError = tostring(errR); GearScoringEngine.printAddonChatMessage(L["|cffff5555화면 갱신 오류:|r "] .. tostring(errR)) end
-            elseif ns.indexState == "done" then
-                pcall(ns.Prewarm, ns)
+            elseif ns.indexState == "done" and not mergeCo then
+                passiveCo = coroutine.create(function() ns:Prewarm() end)
             end
         else
             if ns.indexBaseReady and not baseNotified then
                 baseNotified = true
                 if GearScoringEngine.ranksVisible() then
                     pcall(ns.Refresh, ns)
-                else
-                    pcall(ns.Prewarm, ns)
                 end
             elseif ns.frame and ns.frame:IsShown() and ns.UpdateProgress then
                 ns:UpdateProgress()
@@ -2579,9 +2610,8 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
     end
     -- shared sources received during play, added to the built index (pauses in combat)
     -- (not while a search walks the index: new keys would upset its traversal)
-    if mergeCo and ns.indexState == "done" and not inCombat
+    if mergeCo and ns.indexState == "done" and not inCombat and debugprofilestop() - budgetStart < frameBudget
         and not (ns.IsCatalogSearchRunning and ns:IsCatalogSearchRunning()) then
-        budgetStart = debugprofilestop()
         local isCallOk, errorObj = coroutine.resume(mergeCo)
         if not isCallOk or coroutine.status(mergeCo) == "dead" then
             mergeCo = nil
@@ -2589,6 +2619,16 @@ PulseAnimationDriver:SetScript("OnUpdate", function(_, dt)
         end
     end
 
+    if passiveCo and not inCombat then
+        if GearScoringEngine.ranksVisible() or ns.indexState ~= "done" or mergeCo then
+            passiveCo = nil
+        elseif debugprofilestop() - budgetStart < frameBudget then
+            local job = passiveCo
+            local ok, err = coroutine.resume(job)
+            if not ok then ns.lastPassiveError = tostring(err) end
+            if passiveCo == job and (not ok or coroutine.status(job) == "dead") then passiveCo = nil end
+        end
+    end
     elapsedAcc = elapsedAcc + dt
     local activeLoad = ns.fastLoad or (GearScoringEngine.ranksVisible() and (ns.stats.pending or 0) > 0)
     if inCombat and not activeLoad then elapsedAcc = 0 end
@@ -2912,6 +2952,7 @@ function ns:ShowDonate()
             ns.UIKit:ApplyBackdrop(windowFrame, 1, 1)
             windowFrame:SetBackdropColor(0.071, 0.094, 0.122, 0.97)
             windowFrame:SetBackdropBorderColor(0.945, 0.741, 0.341, 1.00)
+            if ns.Skin then ns.Skin.Window(windowFrame) end
         end
 
         local titleStr = windowFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -2936,6 +2977,7 @@ function ns:ShowDonate()
             ns.UIKit:ApplyBackdrop(inputBox, 1, 1)
             inputBox:SetBackdropColor(0.047, 0.067, 0.086, 0.96)
             inputBox:SetBackdropBorderColor(0.204, 0.298, 0.357, 1.00)
+            if ns.Skin then ns.Skin.Input(inputBox) end
         end
         inputBox:SetText(ns.DONATE_URL)
         inputBox:SetScript("OnEditFocusGained", function(self)
@@ -2967,6 +3009,7 @@ function ns:ShowDonate()
             ns.UIKit:ApplyBackdrop(close)
             close:SetBackdropColor(0.114, 0.157, 0.192, 0.96)
             close:SetBackdropBorderColor(0.204, 0.298, 0.357, 1.00)
+            if ns.Skin then ns.Skin.Button(close, "red") end
         end
         local dismissTxt = close:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         dismissTxt:SetPoint("CENTER", 0, 0)

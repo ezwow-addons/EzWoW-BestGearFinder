@@ -276,7 +276,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Ogom the Wretched 외 9", minLvl=50, chance=0.004, creature=5711, map=109, n=10},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 32", minLvl=52, chance=0.003, creature=9198, map=229, n=33},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 42", minLvl=48, chance=0.004, creature=8914, map=230, n=43},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Scholomance Neophyte 외 3", minLvl=57, chance=0.002, creature=10470, map=289, n=4},
             {inst="스트라솔름", boss="Mangled Cadaver 외 14", minLvl=55, chance=0.003, creature=10382, map=329, n=15},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -834,7 +833,6 @@ ns.GearDB = {
             {inst="줄파락", boss="Sul'lithuz Sandcrawler", minLvl=45, chance=0.002, creature=8095, map=209, n=1},
             {inst="검은바위 첨탑", boss="Scarshield Worg 외 1", minLvl=52, chance=0.003, creature=9416, map=229, n=2},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 19", minLvl=48, chance=0.004, creature=8914, map=230, n=20},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 10", minLvl=45, chance=0.004, creature=12201, map=349, n=11},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -1965,7 +1963,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 42", minLvl=55, chance=0.003, creature=9237, map=229, n=43},
             {inst="검은바위 나락", boss="Anvilrage Captain 외 5", minLvl=54, chance=0.003, creature=8903, map=230, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 26", minLvl=57, chance=0.003, creature=1853, map=289, n=27},
             {inst="줄구룹", boss="Hakkari Shadowcaster 외 26", minLvl=60, chance=0.003, creature=11338, map=309, n=27},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -2348,7 +2345,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 18", minLvl=49, chance=0.004, creature=5708, map=109, n=19},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 22", minLvl=52, chance=0.003, creature=9198, map=229, n=23},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 43", minLvl=48, chance=0.004, creature=8914, map=230, n=44},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스트라솔름", boss="Mangled Cadaver 외 7", minLvl=55, chance=0.003, creature=10382, map=329, n=8},
             {inst="마라우돈", boss="Princess Theradras", minLvl=51, chance=0.004, creature=12201, map=349, n=1},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -2359,7 +2355,6 @@ ns.GearDB = {
         [5267] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 12", minLvl=59, chance=0.004, creature=10429, map=229, n=13},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 12", minLvl=58, chance=0.004, creature=10508, map=289, n=13},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 12", minLvl=58, chance=0.003, creature=11032, map=329, n=13},
@@ -3319,7 +3314,6 @@ ns.GearDB = {
         [6622] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 12", minLvl=59, chance=0.004, creature=10429, map=229, n=13},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 12", minLvl=58, chance=0.004, creature=10508, map=289, n=13},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 12", minLvl=58, chance=0.003, creature=11032, map=329, n=13},
@@ -4384,7 +4378,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 23", minLvl=47, chance=0.004, creature=5708, map=109, n=24},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 7", minLvl=52, chance=0.003, creature=9045, map=229, n=8},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 28", minLvl=48, chance=0.004, creature=8914, map=230, n=29},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 4", minLvl=46, chance=0.004, creature=12201, map=349, n=5},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Warpwood Treant 외 1", minLvl=54, chance=0.003, creature=11462, map=429, n=2},
@@ -5594,7 +5587,6 @@ ns.GearDB = {
         [9402] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 29", minLvl=57, chance=0.004, creature=10429, map=229, n=30},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 27", minLvl=57, chance=0.004, creature=10508, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 28", minLvl=57, chance=0.003, creature=10435, map=329, n=29},
@@ -7807,7 +7799,6 @@ ns.GearDB = {
         [10135] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -7911,7 +7902,6 @@ ns.GearDB = {
         [10143] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -8011,7 +8001,6 @@ ns.GearDB = {
         [10151] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -8089,7 +8078,6 @@ ns.GearDB = {
         [10157] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -8102,7 +8090,6 @@ ns.GearDB = {
         [10158] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -8908,7 +8895,6 @@ ns.GearDB = {
         [10246] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -8920,7 +8906,6 @@ ns.GearDB = {
         [10247] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -8934,7 +8919,6 @@ ns.GearDB = {
         [10248] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -8948,7 +8932,6 @@ ns.GearDB = {
         [10249] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="상자: Old Treasure Chest 외 27", minLvl=57, chance=1.2, creature=-176944, map=289, n=28},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -8962,7 +8945,6 @@ ns.GearDB = {
         [10250] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -8976,7 +8958,6 @@ ns.GearDB = {
         [10251] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -8990,7 +8971,6 @@ ns.GearDB = {
         [10252] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -9003,7 +8983,6 @@ ns.GearDB = {
         [10253] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9017,7 +8996,6 @@ ns.GearDB = {
         [10254] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -9029,7 +9007,6 @@ ns.GearDB = {
         [10255] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9043,7 +9020,6 @@ ns.GearDB = {
         [10256] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="상자: Old Treasure Chest 외 27", minLvl=57, chance=1.2, creature=-176944, map=289, n=28},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -9057,7 +9033,6 @@ ns.GearDB = {
         [10257] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9072,7 +9047,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
             {inst="검은바위 나락", boss="상자: Dark Coffer", minLvl=0, chance=0.9, creature=-160845, map=230, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="상자: Old Treasure Chest 외 27", minLvl=57, chance=0.8, creature=-176944, map=289, n=28},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -9086,7 +9060,6 @@ ns.GearDB = {
         [10259] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9100,7 +9073,6 @@ ns.GearDB = {
         [10260] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9114,7 +9086,6 @@ ns.GearDB = {
         [10261] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9128,7 +9099,6 @@ ns.GearDB = {
         [10262] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -9141,7 +9111,6 @@ ns.GearDB = {
         [10263] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9155,7 +9124,6 @@ ns.GearDB = {
         [10264] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -9167,7 +9135,6 @@ ns.GearDB = {
         [10265] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9181,7 +9148,6 @@ ns.GearDB = {
         [10266] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -9193,7 +9159,6 @@ ns.GearDB = {
         [10267] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 27", minLvl=57, chance=0.469, creature=10503, map=289, n=28},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -9207,7 +9172,6 @@ ns.GearDB = {
         [10268] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9221,7 +9185,6 @@ ns.GearDB = {
         [10269] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9235,7 +9198,6 @@ ns.GearDB = {
         [10270] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9249,7 +9211,6 @@ ns.GearDB = {
         [10271] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -9261,7 +9222,6 @@ ns.GearDB = {
         [10272] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9271,11 +9231,11 @@ ns.GearDB = {
             {inst="안퀴라즈 폐허", boss="Flesh Hunter 외 20", minLvl=60, chance=0.011, creature=15335, map=509, n=21},
             {inst="안퀴라즈 사원", boss="Vekniss Stinger 외 15", minLvl=60, chance=0.011, creature=15235, map=531, n=16},
             {inst="낙스라마스", boss="Living Monstrosity 외 34", minLvl=60, chance=0.011, creature=16021, map=533, n=35},
+            {boss="Onyxia",creature=10184,inst="오닉시아의 둥지",map=249,minLvl=60,n=1,worldDrop=true},
         },
         [10273] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -9288,7 +9248,6 @@ ns.GearDB = {
         [10274] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9486,7 +9445,6 @@ ns.GearDB = {
         [10367] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -9691,7 +9649,6 @@ ns.GearDB = {
         [10384] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -9703,7 +9660,6 @@ ns.GearDB = {
         [10385] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9717,7 +9673,6 @@ ns.GearDB = {
         [10386] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -9731,7 +9686,6 @@ ns.GearDB = {
         [10387] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="상자: Old Treasure Chest 외 27", minLvl=57, chance=2.3, creature=-176944, map=289, n=28},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -9745,7 +9699,6 @@ ns.GearDB = {
         [10388] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9759,7 +9712,6 @@ ns.GearDB = {
         [10389] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -9772,7 +9724,6 @@ ns.GearDB = {
         [10390] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -9787,7 +9738,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
             {inst="검은바위 나락", boss="상자: Dark Coffer", minLvl=0, chance=0.5, creature=-160845, map=230, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="상자: Old Treasure Chest 외 27", minLvl=57, chance=1.2, creature=-176944, map=289, n=28},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -10095,7 +10045,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 22", minLvl=47, chance=0.004, creature=5708, map=109, n=23},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 7", minLvl=52, chance=0.003, creature=9045, map=229, n=8},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 29", minLvl=48, chance=0.004, creature=8914, map=230, n=30},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 1", minLvl=48, chance=0.004, creature=12201, map=349, n=2},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Whip Lasher 외 2", minLvl=54, chance=0.003, creature=13022, map=429, n=3},
@@ -10484,7 +10433,6 @@ ns.GearDB = {
         [11980] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -10758,7 +10706,6 @@ ns.GearDB = {
         [12017] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -10956,7 +10903,6 @@ ns.GearDB = {
         [12048] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -11019,7 +10965,6 @@ ns.GearDB = {
         [12058] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -11395,7 +11340,6 @@ ns.GearDB = {
         [13000] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 16", minLvl=58, chance=0.004, creature=10429, map=229, n=17},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 22", minLvl=57, chance=0.004, creature=10508, map=289, n=23},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 20", minLvl=58, chance=0.003, creature=11032, map=329, n=21},
@@ -11409,7 +11353,6 @@ ns.GearDB = {
         [13001] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 29", minLvl=57, chance=0.004, creature=10429, map=229, n=30},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 27", minLvl=57, chance=0.004, creature=10508, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 28", minLvl=57, chance=0.003, creature=10435, map=329, n=29},
@@ -11424,7 +11367,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 44", minLvl=55, chance=0.004, creature=10429, map=229, n=45},
             {inst="검은바위 나락", boss="Anvilrage Captain 외 5", minLvl=54, chance=0.003, creature=8903, map=230, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 27", minLvl=57, chance=0.004, creature=10508, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -11440,7 +11382,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="Spire Scorpid 외 43", minLvl=52, chance=0.003, creature=9701, map=229, n=44},
             {inst="검은바위 나락", boss="Crest Killer 외 28", minLvl=52, chance=0.003, creature=9680, map=230, n=29},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 17", minLvl=57, chance=0.003, creature=10433, map=289, n=18},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 25", minLvl=55, chance=0.003, creature=10435, map=329, n=26},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -11452,7 +11393,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=54, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Dark Keeper Vorfalk 외 20", minLvl=54, chance=0.003, creature=9437, map=230, n=21},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 26", minLvl=57, chance=0.003, creature=1853, map=289, n=27},
             {inst="줄구룹", boss="Hakkari Shadowcaster 외 26", minLvl=60, chance=0.003, creature=11338, map=309, n=27},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -11474,7 +11414,6 @@ ns.GearDB = {
         [13006] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 16", minLvl=58, chance=0.004, creature=10429, map=229, n=17},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 22", minLvl=57, chance=0.004, creature=10508, map=289, n=23},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 20", minLvl=58, chance=0.003, creature=11032, map=329, n=21},
@@ -11489,7 +11428,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=54, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Anvilrage Captain 외 12", minLvl=54, chance=0.003, creature=8903, map=230, n=13},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 24", minLvl=57, chance=0.003, creature=10433, map=289, n=25},
             {inst="줄구룹", boss="Gurubashi Axe Thrower 외 17", minLvl=60, chance=0.003, creature=11350, map=309, n=18},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -11504,7 +11442,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 22", minLvl=47, chance=0.004, creature=5708, map=109, n=23},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 7", minLvl=52, chance=0.003, creature=9045, map=229, n=8},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 37", minLvl=48, chance=0.004, creature=8914, map=230, n=38},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 1", minLvl=48, chance=0.004, creature=12201, map=349, n=2},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Whip Lasher 외 2", minLvl=54, chance=0.003, creature=13022, map=429, n=3},
@@ -11516,7 +11453,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 23", minLvl=47, chance=0.004, creature=5708, map=109, n=24},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 7", minLvl=52, chance=0.003, creature=9045, map=229, n=8},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 28", minLvl=48, chance=0.004, creature=8914, map=230, n=29},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 4", minLvl=46, chance=0.004, creature=12201, map=349, n=5},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Warpwood Treant 외 1", minLvl=54, chance=0.003, creature=11462, map=429, n=2},
@@ -11551,7 +11487,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="Spire Scorpid 외 48", minLvl=52, chance=0.003, creature=9701, map=229, n=49},
             {inst="검은바위 나락", boss="Crest Killer 외 28", minLvl=52, chance=0.003, creature=9680, map=230, n=29},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 23", minLvl=57, chance=0.003, creature=10433, map=289, n=24},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -11571,7 +11506,6 @@ ns.GearDB = {
         [13015] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 29", minLvl=57, chance=0.004, creature=10429, map=229, n=30},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 27", minLvl=57, chance=0.004, creature=10508, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 28", minLvl=57, chance=0.003, creature=10435, map=329, n=29},
@@ -11694,7 +11628,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 23", minLvl=47, chance=0.004, creature=5708, map=109, n=24},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 7", minLvl=52, chance=0.003, creature=9045, map=229, n=8},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 36", minLvl=48, chance=0.004, creature=8914, map=230, n=37},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 4", minLvl=46, chance=0.004, creature=12201, map=349, n=5},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Warpwood Treant 외 1", minLvl=54, chance=0.003, creature=11462, map=429, n=2},
@@ -11743,7 +11676,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=53, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Crest Killer 외 26", minLvl=52, chance=0.003, creature=9680, map=230, n=27},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 23", minLvl=57, chance=0.003, creature=10433, map=289, n=24},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -11776,7 +11708,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="Spire Scorpid 외 47", minLvl=53, chance=0.003, creature=9701, map=229, n=48},
             {inst="검은바위 나락", boss="Crest Killer 외 26", minLvl=52, chance=0.003, creature=9680, map=230, n=27},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 23", minLvl=57, chance=0.003, creature=10433, map=289, n=24},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -11833,7 +11764,6 @@ ns.GearDB = {
             {inst="줄파락", boss="Sul'lithuz Sandcrawler", minLvl=45, chance=0.002, creature=8095, map=209, n=1},
             {inst="검은바위 첨탑", boss="Bloodaxe Worg Pup", minLvl=52, chance=0.003, creature=10221, map=229, n=1},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 14", minLvl=48, chance=0.004, creature=8914, map=230, n=15},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 10", minLvl=45, chance=0.004, creature=12201, map=349, n=11},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -11842,7 +11772,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=54, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Dark Keeper Vorfalk 외 20", minLvl=54, chance=0.003, creature=9437, map=230, n=21},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 24", minLvl=57, chance=0.003, creature=10433, map=289, n=25},
             {inst="줄구룹", boss="Gurubashi Axe Thrower 외 17", minLvl=60, chance=0.003, creature=11350, map=309, n=18},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -11881,7 +11810,6 @@ ns.GearDB = {
         [13053] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 37", minLvl=56, chance=0.004, creature=10429, map=229, n=38},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 27", minLvl=57, chance=0.01, creature=1853, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
@@ -11939,7 +11867,6 @@ ns.GearDB = {
         [13060] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 37", minLvl=56, chance=0.004, creature=10429, map=229, n=38},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 27", minLvl=57, chance=0.004, creature=10508, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
@@ -11979,7 +11906,6 @@ ns.GearDB = {
             {inst="줄파락", boss="Sul'lithuz Sandcrawler", minLvl=45, chance=0.002, creature=8095, map=209, n=1},
             {inst="검은바위 첨탑", boss="Scarshield Worg 외 1", minLvl=52, chance=0.003, creature=9416, map=229, n=2},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 19", minLvl=48, chance=0.004, creature=8914, map=230, n=20},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 10", minLvl=45, chance=0.004, creature=12201, map=349, n=11},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -11989,7 +11915,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 23", minLvl=47, chance=0.004, creature=5708, map=109, n=24},
             {inst="검은바위 첨탑", boss="Scarshield Worg 외 1", minLvl=52, chance=0.003, creature=9416, map=229, n=2},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 21", minLvl=48, chance=0.004, creature=8914, map=230, n=22},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 4", minLvl=46, chance=0.004, creature=12201, map=349, n=5},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -11999,7 +11924,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Ogom the Wretched 외 9", minLvl=50, chance=0.004, creature=5711, map=109, n=10},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 32", minLvl=52, chance=0.003, creature=9198, map=229, n=33},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 42", minLvl=48, chance=0.004, creature=8914, map=230, n=43},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Scholomance Neophyte 외 3", minLvl=57, chance=0.002, creature=10470, map=289, n=4},
             {inst="스트라솔름", boss="Mangled Cadaver 외 14", minLvl=55, chance=0.003, creature=10382, map=329, n=15},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12019,7 +11943,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=54, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Dark Keeper Vorfalk 외 20", minLvl=54, chance=0.003, creature=9437, map=230, n=21},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 24", minLvl=57, chance=0.003, creature=10433, map=289, n=25},
             {inst="줄구룹", boss="Gurubashi Axe Thrower 외 17", minLvl=60, chance=0.003, creature=11350, map=309, n=18},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -12038,7 +11961,6 @@ ns.GearDB = {
         [13072] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 37", minLvl=56, chance=0.004, creature=10429, map=229, n=38},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 27", minLvl=57, chance=0.004, creature=10508, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
@@ -12054,7 +11976,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 22", minLvl=47, chance=0.004, creature=5708, map=109, n=23},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 7", minLvl=52, chance=0.003, creature=9045, map=229, n=8},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 29", minLvl=48, chance=0.004, creature=8914, map=230, n=30},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 1", minLvl=48, chance=0.004, creature=12201, map=349, n=2},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Whip Lasher 외 2", minLvl=54, chance=0.003, creature=13022, map=429, n=3},
@@ -12069,7 +11990,6 @@ ns.GearDB = {
         [13075] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 12", minLvl=59, chance=0.004, creature=10429, map=229, n=13},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 12", minLvl=58, chance=0.004, creature=10508, map=289, n=13},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 12", minLvl=58, chance=0.003, creature=11032, map=329, n=13},
@@ -12091,7 +12011,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=53, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Dark Keeper Vorfalk 외 25", minLvl=52, chance=0.003, creature=9437, map=230, n=26},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 23", minLvl=57, chance=0.003, creature=10433, map=289, n=24},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12119,7 +12038,6 @@ ns.GearDB = {
         [13083] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 17", minLvl=58, chance=0.004, creature=10429, map=229, n=18},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 22", minLvl=57, chance=0.004, creature=10508, map=289, n=23},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 20", minLvl=58, chance=0.003, creature=11032, map=329, n=21},
@@ -12141,7 +12059,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 23", minLvl=47, chance=0.004, creature=5708, map=109, n=24},
             {inst="검은바위 첨탑", boss="Scarshield Worg 외 1", minLvl=52, chance=0.003, creature=9416, map=229, n=2},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 21", minLvl=48, chance=0.004, creature=8914, map=230, n=22},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 4", minLvl=46, chance=0.004, creature=12201, map=349, n=5},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -12172,7 +12089,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=53, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Crest Killer 외 26", minLvl=52, chance=0.003, creature=9680, map=230, n=27},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 23", minLvl=57, chance=0.003, creature=10433, map=289, n=24},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12201,7 +12117,6 @@ ns.GearDB = {
         [13096] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 37", minLvl=56, chance=0.004, creature=10429, map=229, n=38},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 27", minLvl=57, chance=0.01, creature=1853, map=289, n=28},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
@@ -12275,7 +12190,6 @@ ns.GearDB = {
         [13107] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 17", minLvl=58, chance=0.004, creature=10429, map=229, n=18},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 22", minLvl=57, chance=0.004, creature=10508, map=289, n=23},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 20", minLvl=58, chance=0.003, creature=11032, map=329, n=21},
@@ -12311,7 +12225,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Ogom the Wretched 외 9", minLvl=50, chance=0.004, creature=5711, map=109, n=10},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 22", minLvl=52, chance=0.003, creature=9198, map=229, n=23},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 42", minLvl=48, chance=0.004, creature=8914, map=230, n=43},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스트라솔름", boss="Mangled Cadaver 외 7", minLvl=55, chance=0.003, creature=10382, map=329, n=8},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="혈투의 전장", boss="Wildspawn Shadowstalker 외 13", minLvl=54, chance=0.003, creature=11456, map=429, n=14},
@@ -12328,7 +12241,6 @@ ns.GearDB = {
         [13113] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 12", minLvl=59, chance=0.004, creature=10429, map=229, n=13},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 12", minLvl=58, chance=0.004, creature=10508, map=289, n=13},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 12", minLvl=58, chance=0.003, creature=11032, map=329, n=13},
@@ -12354,7 +12266,6 @@ ns.GearDB = {
         [13116] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 19", minLvl=58, chance=0.004, creature=10429, map=229, n=20},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 23", minLvl=57, chance=0.004, creature=10508, map=289, n=24},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 21", minLvl=58, chance=0.003, creature=10435, map=329, n=22},
@@ -12378,7 +12289,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="War Master Voone 외 48", minLvl=53, chance=0.003, creature=9237, map=229, n=49},
             {inst="검은바위 나락", boss="Crest Killer 외 26", minLvl=52, chance=0.003, creature=9680, map=230, n=27},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 24", minLvl=57, chance=0.02, creature=1853, map=289, n=25},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 33", minLvl=55, chance=0.003, creature=10435, map=329, n=34},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12397,7 +12307,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Ogom the Wretched 외 3", minLvl=53, chance=0.004, creature=5711, map=109, n=4},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 36", minLvl=52, chance=0.003, creature=9198, map=229, n=37},
             {inst="검은바위 나락", boss="Shill Dinger 외 37", minLvl=48, chance=0.004, creature=9678, map=230, n=38},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Scholomance Neophyte 외 13", minLvl=57, chance=0.002, creature=10470, map=289, n=14},
             {inst="스트라솔름", boss="Mangled Cadaver 외 22", minLvl=55, chance=0.003, creature=10382, map=329, n=23},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12422,7 +12331,6 @@ ns.GearDB = {
         [13123] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 16", minLvl=58, chance=0.004, creature=10429, map=229, n=17},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 22", minLvl=57, chance=0.004, creature=10508, map=289, n=23},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 20", minLvl=58, chance=0.003, creature=11032, map=329, n=21},
@@ -12432,6 +12340,7 @@ ns.GearDB = {
             {inst="안퀴라즈 폐허", boss="Flesh Hunter 외 19", minLvl=60, chance=0.004, creature=15335, map=509, n=20},
             {inst="안퀴라즈 사원", boss="Vekniss Stinger 외 15", minLvl=60, chance=0.004, creature=15235, map=531, n=16},
             {inst="낙스라마스", boss="Sludge Belcher 외 1", minLvl=61, chance=0.004, creature=16029, map=533, n=2},
+            {boss="Onyxia",creature=10184,inst="오닉시아의 둥지",map=249,minLvl=60,n=1,worldDrop=true},
         },
         [13124] = {
             {inst="울다만", boss="Stonevault Ambusher 외 10", minLvl=35, chance=0.004, creature=7175, map=70, n=11},
@@ -12445,7 +12354,6 @@ ns.GearDB = {
             {inst="줄파락", boss="Sul'lithuz Sandcrawler", minLvl=45, chance=0.002, creature=8095, map=209, n=1},
             {inst="검은바위 첨탑", boss="Scarshield Worg 외 1", minLvl=52, chance=0.003, creature=9416, map=229, n=2},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 19", minLvl=48, chance=0.004, creature=8914, map=230, n=20},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 10", minLvl=45, chance=0.004, creature=12201, map=349, n=11},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -12455,7 +12363,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 18", minLvl=49, chance=0.004, creature=5708, map=109, n=19},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 14", minLvl=52, chance=0.003, creature=9198, map=229, n=15},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 43", minLvl=48, chance=0.004, creature=8914, map=230, n=44},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스트라솔름", boss="Mangled Cadaver 외 2", minLvl=55, chance=0.003, creature=10382, map=329, n=3},
             {inst="마라우돈", boss="Princess Theradras", minLvl=51, chance=0.004, creature=12201, map=349, n=1},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12486,7 +12393,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Jammal'an the Prophet", minLvl=54, chance=0.003, creature=5710, map=109, n=1},
             {inst="검은바위 첨탑", boss="Spire Scorpid 외 38", minLvl=52, chance=0.003, creature=9701, map=229, n=39},
             {inst="검은바위 나락", boss="Crest Killer 외 28", minLvl=52, chance=0.003, creature=9680, map=230, n=29},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 15", minLvl=57, chance=0.02, creature=1853, map=289, n=16},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 23", minLvl=55, chance=0.003, creature=10435, map=329, n=24},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12511,7 +12417,6 @@ ns.GearDB = {
         [13133] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 27", minLvl=57, chance=0.004, creature=10429, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 26", minLvl=57, chance=0.004, creature=10508, map=289, n=27},
             {inst="줄구룹", boss="Gurubashi Berserker 외 27", minLvl=60, chance=0.004, creature=11352, map=309, n=28},
             {inst="스트라솔름", boss="Malor the Zealous 외 27", minLvl=57, chance=0.003, creature=11032, map=329, n=28},
@@ -12533,7 +12438,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="War Master Voone 외 42", minLvl=55, chance=0.003, creature=9237, map=229, n=43},
             {inst="검은바위 나락", boss="Anvilrage Captain 외 5", minLvl=54, chance=0.003, creature=8903, map=230, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Darkmaster Gandling 외 26", minLvl=57, chance=0.003, creature=1853, map=289, n=27},
             {inst="줄구룹", boss="Hakkari Shadowcaster 외 26", minLvl=60, chance=0.003, creature=11338, map=309, n=27},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -12572,7 +12476,6 @@ ns.GearDB = {
             {inst="줄파락", boss="Sul'lithuz Sandcrawler", minLvl=45, chance=0.002, creature=8095, map=209, n=1},
             {inst="검은바위 첨탑", boss="Bloodaxe Worg Pup", minLvl=52, chance=0.003, creature=10221, map=229, n=1},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 14", minLvl=48, chance=0.004, creature=8914, map=230, n=15},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="마라우돈", boss="Princess Theradras 외 10", minLvl=45, chance=0.004, creature=12201, map=349, n=11},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
             {inst="검은날개 둥지", boss="Nefarian", minLvl=63, chance=2.532, creature=11583, map=469, n=1},
@@ -12591,7 +12494,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Spawn of Hakkar 외 18", minLvl=49, chance=0.004, creature=5708, map=109, n=19},
             {inst="검은바위 첨탑", boss="Spirestone Mystic 외 22", minLvl=52, chance=0.003, creature=9198, map=229, n=23},
             {inst="검은바위 나락", boss="Twilight Bodyguard 외 43", minLvl=48, chance=0.004, creature=8914, map=230, n=44},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=2.532, creature=10184, map=249, n=1},
             {inst="스트라솔름", boss="Mangled Cadaver 외 7", minLvl=55, chance=0.003, creature=10382, map=329, n=8},
             {inst="마라우돈", boss="Princess Theradras", minLvl=51, chance=0.004, creature=12201, map=349, n=1},
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=3.797, creature=11502, map=409, n=1},
@@ -12610,7 +12512,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=3.797, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand 외 50", minLvl=54, chance=0.004, creature=10429, map=229, n=51},
             {inst="검은바위 나락", boss="Dark Keeper Vorfalk 외 20", minLvl=54, chance=0.003, creature=9437, map=230, n=21},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=2.532, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper 외 25", minLvl=57, chance=0.004, creature=10508, map=289, n=26},
             {inst="줄구룹", boss="Gurubashi Berserker 외 18", minLvl=60, chance=0.004, creature=11352, map=309, n=19},
             {inst="스트라솔름", boss="Magistrate Barthilas 외 36", minLvl=55, chance=0.003, creature=10435, map=329, n=37},
@@ -14359,7 +14260,6 @@ ns.GearDB = {
         [14328] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -14371,7 +14271,6 @@ ns.GearDB = {
         [14329] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -14385,7 +14284,6 @@ ns.GearDB = {
         [14330] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -14400,7 +14298,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Spire Scorpid 외 41", minLvl=54, chance=0.008, creature=9701, map=229, n=42},
             {inst="검은바위 나락", boss="Plugger Spazzring 외 23", minLvl=54, chance=0.2, creature=9499, map=230, n=24},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 20", minLvl=57, chance=0.02, creature=10433, map=289, n=21},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=56, chance=0.826, creature=15114, map=309, n=2},
             {inst="스트라솔름", boss="Fleshflayer Ghoul 외 30", minLvl=55, chance=0.007, creature=10407, map=329, n=31},
@@ -14411,7 +14308,6 @@ ns.GearDB = {
         [14332] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -14424,7 +14320,6 @@ ns.GearDB = {
         [14333] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -14438,7 +14333,6 @@ ns.GearDB = {
         [14334] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -14452,7 +14346,6 @@ ns.GearDB = {
         [14335] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -14466,7 +14359,6 @@ ns.GearDB = {
         [14336] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -14478,7 +14370,6 @@ ns.GearDB = {
         [14337] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -15002,7 +14893,6 @@ ns.GearDB = {
         [14456] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -15098,7 +14988,6 @@ ns.GearDB = {
         [14464] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -15812,7 +15701,6 @@ ns.GearDB = {
         [14680] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -16476,7 +16364,6 @@ ns.GearDB = {
         [14811] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -16489,7 +16376,6 @@ ns.GearDB = {
         [14812] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -17514,7 +17400,6 @@ ns.GearDB = {
         [14975] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -17526,7 +17411,6 @@ ns.GearDB = {
         [14976] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -17540,7 +17424,6 @@ ns.GearDB = {
         [14977] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Jandice Barov 외 25", minLvl=57, chance=0.469, creature=10503, map=289, n=26},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -17554,7 +17437,6 @@ ns.GearDB = {
         [14978] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -17568,7 +17450,6 @@ ns.GearDB = {
         [14979] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -17581,7 +17462,6 @@ ns.GearDB = {
         [14980] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -17595,7 +17475,6 @@ ns.GearDB = {
         [14981] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 15", minLvl=58, chance=0.011, creature=10371, map=229, n=16},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 21", minLvl=57, chance=0.469, creature=10503, map=289, n=22},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 21", minLvl=58, chance=0.188, creature=10439, map=329, n=22},
@@ -17609,7 +17488,6 @@ ns.GearDB = {
         [14982] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -17622,7 +17500,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 41", minLvl=55, chance=0.008, creature=10762, map=229, n=42},
             {inst="검은바위 나락", boss="Gorosh the Dervish 외 7", minLvl=54, chance=0.008, creature=9027, map=230, n=8},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 24", minLvl=57, chance=0.02, creature=10433, map=289, n=25},
             {inst="줄구룹", boss="Gahz'ranka 외 19", minLvl=56, chance=0.826, creature=15114, map=309, n=20},
             {inst="스트라솔름", boss="Malor the Zealous 외 35", minLvl=55, chance=0.008, creature=11032, map=329, n=36},
@@ -18357,7 +18234,6 @@ ns.GearDB = {
         [15221] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -18420,7 +18296,6 @@ ns.GearDB = {
             {inst="가라앉은 사원", boss="Ogom the Wretched 외 7", minLvl=52, chance=0.008, creature=5711, map=109, n=8},
             {inst="검은바위 첨탑", boss="Scarshield Acolyte 외 22", minLvl=52, chance=0.007, creature=9045, map=229, n=23},
             {inst="검은바위 나락", boss="Plugger Spazzring 외 42", minLvl=48, chance=0.2, creature=9499, map=230, n=43},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="줄구룹", boss="Gahz'ranka", minLvl=63, chance=0.826, creature=15114, map=309, n=1},
             {inst="스트라솔름", boss="Ravaged Cadaver 외 7", minLvl=55, chance=0.007, creature=10381, map=329, n=8},
             {inst="혈투의 전장", boss="Whip Lasher 외 13", minLvl=54, chance=0.008, creature=13022, map=429, n=14},
@@ -18504,7 +18379,6 @@ ns.GearDB = {
         [15240] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -18565,7 +18439,6 @@ ns.GearDB = {
         [15247] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -18661,7 +18534,6 @@ ns.GearDB = {
         [15258] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -18735,7 +18607,6 @@ ns.GearDB = {
         [15267] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -18793,7 +18664,6 @@ ns.GearDB = {
         [15273] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -18832,7 +18702,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
             {inst="검은바위 나락", boss="상자: Dark Coffer", minLvl=0, chance=1.4, creature=-160845, map=230, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -18882,7 +18751,6 @@ ns.GearDB = {
         [15283] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -18934,7 +18802,6 @@ ns.GearDB = {
         [15289] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -19058,7 +18925,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
             {inst="검은바위 나락", boss="상자: Dark Coffer", minLvl=0, chance=0.3, creature=-160845, map=230, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -19610,7 +19476,6 @@ ns.GearDB = {
         [15434] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -19624,7 +19489,6 @@ ns.GearDB = {
         [15435] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -19638,7 +19502,6 @@ ns.GearDB = {
         [15436] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Jandice Barov 외 25", minLvl=57, chance=0.469, creature=10503, map=289, n=26},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -19652,7 +19515,6 @@ ns.GearDB = {
         [15437] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -19666,7 +19528,6 @@ ns.GearDB = {
         [15438] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -19680,7 +19541,6 @@ ns.GearDB = {
         [15439] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -19693,7 +19553,6 @@ ns.GearDB = {
         [15440] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -19707,7 +19566,6 @@ ns.GearDB = {
         [15441] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -19721,7 +19579,6 @@ ns.GearDB = {
         [15442] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -21044,7 +20901,6 @@ ns.GearDB = {
         [15678] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -21058,7 +20914,6 @@ ns.GearDB = {
         [15679] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 27", minLvl=57, chance=0.011, creature=10371, map=229, n=28},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 26", minLvl=57, chance=0.469, creature=10503, map=289, n=27},
             {inst="줄구룹", boss="Gahz'ranka 외 31", minLvl=56, chance=0.826, creature=15114, map=309, n=32},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 28", minLvl=57, chance=0.188, creature=10439, map=329, n=29},
@@ -21072,7 +20927,6 @@ ns.GearDB = {
         [15680] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -21085,7 +20939,6 @@ ns.GearDB = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Spire Scorpid 외 41", minLvl=54, chance=0.008, creature=9701, map=229, n=42},
             {inst="검은바위 나락", boss="Plugger Spazzring 외 23", minLvl=54, chance=0.2, creature=9499, map=230, n=24},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Marduk Blackpool 외 20", minLvl=57, chance=0.02, creature=10433, map=289, n=21},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=56, chance=0.826, creature=15114, map=309, n=2},
             {inst="스트라솔름", boss="Fleshflayer Ghoul 외 30", minLvl=55, chance=0.007, creature=10407, map=329, n=31},
@@ -21096,7 +20949,6 @@ ns.GearDB = {
         [15682] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -21110,7 +20962,6 @@ ns.GearDB = {
         [15683] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Thug 외 34", minLvl=56, chance=0.008, creature=10762, map=229, n=35},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Jandice Barov 외 25", minLvl=57, chance=0.469, creature=10503, map=289, n=26},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=56, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 33", minLvl=55, chance=0.188, creature=10439, map=329, n=34},
@@ -21124,7 +20975,6 @@ ns.GearDB = {
         [15684] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -21137,7 +20987,6 @@ ns.GearDB = {
         [15685] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -21151,7 +21000,6 @@ ns.GearDB = {
         [15686] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 11", minLvl=59, chance=0.011, creature=10371, map=229, n=12},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 11", minLvl=58, chance=0.469, creature=10503, map=289, n=12},
             {inst="줄구룹", boss="Gahz'ranka 외 30", minLvl=60, chance=0.826, creature=15114, map=309, n=31},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 13", minLvl=58, chance=0.188, creature=10439, map=329, n=14},
@@ -21165,7 +21013,6 @@ ns.GearDB = {
         [15687] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -21386,7 +21233,6 @@ ns.GearDB = {
         [15941] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain 외 5", minLvl=60, chance=0.011, creature=10371, map=229, n=6},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Jandice Barov 외 4", minLvl=58, chance=0.469, creature=10503, map=289, n=5},
             {inst="줄구룹", boss="Gahz'ranka 외 12", minLvl=61, chance=0.826, creature=15114, map=309, n=13},
             {inst="스트라솔름", boss="Ramstein the Gorger 외 2", minLvl=60, chance=0.188, creature=10439, map=329, n=3},
@@ -21399,7 +21245,6 @@ ns.GearDB = {
         [15942] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -21494,7 +21339,6 @@ ns.GearDB = {
         [15968] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Blackhand Elite 외 4", minLvl=60, chance=0.008, creature=10317, map=229, n=5},
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=0.826, creature=10184, map=249, n=1},
             {inst="스칼로맨스", boss="Risen Warrior 외 2", minLvl=58, chance=0.008, creature=10486, map=289, n=3},
             {inst="줄구룹", boss="Gahz'ranka", minLvl=63, chance=0.826, creature=15114, map=309, n=1},
             {inst="스트라솔름", boss="Thuzadin Necromancer 외 1", minLvl=60, chance=0.008, creature=10400, map=329, n=2},
@@ -21651,7 +21495,6 @@ ns.GearDB = {
         [15989] = {
             {inst="월드 보스", boss="Azuregos 외 5", minLvl=63, chance=1.653, creature=6109, map=-1, n=6},
             {inst="검은바위 첨탑", boss="Rage Talon Captain", minLvl=62, chance=0.011, creature=10371, map=229, n=1},
-            {inst="오닉시아의 둥지", boss="Onyxia 외 1", minLvl=60, chance=0.826, creature=10184, map=249, n=2},
             {inst="스칼로맨스", boss="Ras Frostwhisper", minLvl=62, chance=0.011, creature=10508, map=289, n=1},
             {inst="줄구룹", boss="Gahz'ranka 외 1", minLvl=62, chance=0.826, creature=15114, map=309, n=2},
             {inst="화산 심장부", boss="Molten Giant 외 12", minLvl=61, chance=0.011, creature=11658, map=409, n=13},
@@ -22138,9 +21981,6 @@ ns.GearDB = {
         [16899] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
         },
-        [16900] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
-        },
         [16901] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
         },
@@ -22162,9 +22002,6 @@ ns.GearDB = {
         [16907] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
         },
-        [16908] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
-        },
         [16909] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
         },
@@ -22179,9 +22016,6 @@ ns.GearDB = {
         },
         [16913] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
-        },
-        [16914] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
         },
         [16915] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
@@ -22200,9 +22034,6 @@ ns.GearDB = {
         },
         [16920] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
-        },
-        [16921] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
         },
         [16922] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
@@ -22224,9 +22055,6 @@ ns.GearDB = {
         },
         [16928] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
-        },
-        [16929] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
         },
         [16930] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
@@ -22255,9 +22083,6 @@ ns.GearDB = {
         [16938] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
         },
-        [16939] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
-        },
         [16940] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
         },
@@ -22278,9 +22103,6 @@ ns.GearDB = {
         },
         [16946] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
-        },
-        [16947] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
         },
         [16948] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
@@ -22303,9 +22125,6 @@ ns.GearDB = {
         [16954] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
         },
-        [16955] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
-        },
         [16956] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
         },
@@ -22326,9 +22145,6 @@ ns.GearDB = {
         },
         [16962] = {
             {inst="화산 심장부", boss="Ragnaros", minLvl=63, chance=22.222, creature=11502, map=409, n=1},
-        },
-        [16963] = {
-            {inst="오닉시아의 둥지", boss="Onyxia", minLvl=63, chance=22.222, creature=10184, map=249, n=1},
         },
         [16964] = {
             {inst="검은날개 둥지", boss="Flamegor 외 2", minLvl=63, chance=4, creature=11981, map=469, n=3},
@@ -22563,13 +22379,16 @@ ns.GearDB = {
             {inst="검은바위 첨탑", boss="Warchief Rend Blackhand", minLvl=62, chance=16.667, creature=10429, map=229, n=1},
         },
         [18202] = {
-            {inst="월드 보스", boss="Azuregos", minLvl=63, chance=20, creature=6109, map=-1, n=1},
+            {boss="Bandalar",creature=249790,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+            {boss="Azuregos",chance=20,creature=6109,inst="월드 보스",map=-1,minLvl=63,n=1},
         },
         [18203] = {
-            {inst="화산 심장부", boss="Magmadar", minLvl=63, chance=20, creature=11982, map=409, n=1},
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+            {boss="Magmadar",chance=20,creature=11982,inst="화산 심장부",map=409,minLvl=63,n=1},
         },
         [18204] = {
-            {inst="월드 보스", boss="Lord Kazzak", minLvl=63, chance=20, creature=12397, map=-1, n=1},
+            {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
+            {boss="Lord Kazzak",chance=20,creature=12397,inst="월드 보스",map=-1,minLvl=63,n=1},
         },
         [18205] = {
             {boss="Onyxia",creature=10184,inst="오닉시아의 둥지",map=249,minLvl=60,n=1},
@@ -25746,6 +25565,15 @@ ns.GearDB = {
         [278215] = {
             {boss="Bandalar",creature=249790,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278216] = {
+            {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278217] = {
+            {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278218] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278219] = {
             {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
@@ -25754,6 +25582,15 @@ ns.GearDB = {
         },
         [278221] = {
             {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278222] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278224] = {
+            {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278226] = {
+            {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278227] = {
             {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
@@ -25767,7 +25604,13 @@ ns.GearDB = {
         [278236] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278237] = {
+            {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278238] = {
+            {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278239] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278240] = {
@@ -25779,6 +25622,9 @@ ns.GearDB = {
         [278248] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278250] = {
+            {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278251] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
@@ -25788,14 +25634,41 @@ ns.GearDB = {
         [278254] = {
             {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278255] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278256] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278257] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278258] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278259] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278260] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278263] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278264] = {
             {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278266] = {
             {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278267] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278268] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278269] = {
-            {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278270] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
@@ -25803,13 +25676,52 @@ ns.GearDB = {
         [278271] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278272] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278273] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278274] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278275] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278277] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278278] = {
             {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278280] = {
             {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278294] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278295] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278296] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278297] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278298] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278299] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278300] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278301] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278302] = {
             {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278303] = {
@@ -25821,6 +25733,21 @@ ns.GearDB = {
         [278305] = {
             {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278306] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278307] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278308] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278309] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278310] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278311] = {
             {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
@@ -25830,17 +25757,50 @@ ns.GearDB = {
         [278313] = {
             {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278314] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278315] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278316] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278317] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278318] = {
             {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278319] = {
             {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278320] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278322] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278389] = {
+            {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278390] = {
             {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278394] = {
+            {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278395] = {
+            {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278405] = {
             {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278410] = {
+            {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278411] = {
+            {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278412] = {
             {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
@@ -25869,6 +25829,9 @@ ns.GearDB = {
         [278421] = {
             {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278422] = {
+            {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278424] = {
             {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
@@ -25878,13 +25841,28 @@ ns.GearDB = {
         [278426] = {
             {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278427] = {
+            {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278428] = {
             {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278429] = {
             {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278430] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278431] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278432] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278433] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278434] = {
             {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278435] = {
@@ -25893,11 +25871,26 @@ ns.GearDB = {
         [278436] = {
             {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278438] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278439] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278440] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278441] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278442] = {
             {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278443] = {
             {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278445] = {
+            {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278449] = {
             {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
@@ -25905,11 +25898,32 @@ ns.GearDB = {
         [278450] = {
             {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278451] = {
+            {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278453] = {
+            {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278455] = {
+            {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278456] = {
             {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278461] = {
+            {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278463] = {
+            {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278464] = {
+            {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278473] = {
             {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278474] = {
+            {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278475] = {
             {boss="Nythus the Dreambound",creature=250078,inst="하이잘 정상",map=2981,minLvl=60,n=1},
@@ -25920,8 +25934,41 @@ ns.GearDB = {
         [278480] = {
             {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278481] = {
+            {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278488] = {
+            {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278496] = {
+            {boss="Bandalar",creature=249790,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278497] = {
+            {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278498] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278500] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278501] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278502] = {
+            {boss="Tracker Stillwind",creature=250074,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278503] = {
             {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278504] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278505] = {
+            {boss="Kathris the Haunted",creature=250077,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278506] = {
+            {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278508] = {
             {boss="Old Gloomlurker",creature=250070,inst="하이잘 정상",map=2981,minLvl=60,n=1},
@@ -25950,10 +25997,31 @@ ns.GearDB = {
         [278524] = {
             {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278526] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278537] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278538] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278539] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278541] = {
             {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [278542] = {
+            {boss="Elder Minderel",creature=253861,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278545] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [278546] = {
+            {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [278547] = {
             {boss="Sylvestris Dusksong",creature=257638,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [278548] = {
@@ -25977,7 +26045,16 @@ ns.GearDB = {
         [278555] = {
             {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
+        [278607] = {
+            {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
         [278611] = {
+            {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278614] = {
+            {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278615] = {
             {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [278616] = {
@@ -25989,7 +26066,22 @@ ns.GearDB = {
         [278657] = {
             {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
+        [278658] = {
+            {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278659] = {
+            {boss="Khalith the Dreadspinner",creature=259902,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278660] = {
+            {boss="Khalith the Dreadspinner",creature=259902,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278661] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
         [278662] = {
+            {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278663] = {
             {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [278664] = {
@@ -25997,6 +26089,9 @@ ns.GearDB = {
         },
         [278666] = {
             {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278667] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [278668] = {
             {boss="Elder Tangleclaw",creature=259904,inst="지하 심굴",map=3052,minLvl=60,n=1},
@@ -26010,11 +26105,26 @@ ns.GearDB = {
         [278918] = {
             {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
+        [278919] = {
+            {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
         [278920] = {
             {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [278921] = {
             {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278927] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278928] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278929] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278930] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [278931] = {
             {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
@@ -26022,7 +26132,13 @@ ns.GearDB = {
         [278932] = {
             {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
+        [278933] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
         [278934] = {
+            {boss="Khalith the Dreadspinner",creature=259902,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [278935] = {
             {boss="Khalith the Dreadspinner",creature=259902,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [278936] = {
@@ -26043,6 +26159,9 @@ ns.GearDB = {
         [278958] = {
             {boss="Elder Tangleclaw",creature=259904,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
+        [278959] = {
+            {boss="Elder Tangleclaw",creature=259904,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
         [278960] = {
             {boss="Elder Tangleclaw",creature=259904,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
@@ -26061,6 +26180,9 @@ ns.GearDB = {
         [279047] = {
             {boss="Onyxia",creature=10184,inst="오닉시아의 둥지",map=249,minLvl=60,n=1},
         },
+        [279482] = {
+            {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [279484] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
@@ -26070,14 +26192,38 @@ ns.GearDB = {
         [279486] = {
             {boss="Ancient of Decay",creature=250076,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [279487] = {
+            {boss="Anara Chillwind",creature=249787,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [279488] = {
+            {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [279489] = {
+            {boss="Time-Lost Battalion",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [279490] = {
+            {boss="Council of Thorns",creature=250082,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [279491] = {
+            {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [279492] = {
             {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [279493] = {
             {boss="Chillhowl",creature=259867,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
+        [279494] = {
+            {boss="Amethrax",creature=259907,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [279495] = {
+            {boss="Well of Sorrow",creature=259866,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
         [279496] = {
             {boss="Khalith the Dreadspinner",creature=259902,inst="지하 심굴",map=3052,minLvl=60,n=1},
+        },
+        [279497] = {
+            {boss="Elder Tangleclaw",creature=259904,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [279511] = {
             {boss="Trash mobs",creature=0,inst="지하 심굴",map=3052,minLvl=60,n=1},
@@ -26086,6 +26232,12 @@ ns.GearDB = {
             {boss="Trash mobs",creature=0,inst="지하 심굴",map=3052,minLvl=60,n=1},
         },
         [279513] = {
+            {boss="Trash mobs",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [279514] = {
+            {boss="Trash mobs",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
+        [279515] = {
             {boss="Trash mobs",creature=0,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
         [279516] = {
@@ -26253,6 +26405,9 @@ ns.GearDB = {
         [280206] = {
             {boss="Gharalis the Abyssal",creature=250075,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
+        [280207] = {
+            {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
+        },
         [280213] = {
             {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
@@ -26312,6 +26467,9 @@ ns.GearDB = {
         },
         [286989] = {
             {inst="달라란", boss="Trash mobs", minLvl=0, creature=0, map=2959, n=1},
+        },
+        [291869] = {
+            {boss="The Wild King",creature=250079,inst="하이잘 정상",map=2981,minLvl=60,n=1},
         },
     },
     crafting = {

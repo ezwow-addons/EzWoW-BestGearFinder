@@ -181,7 +181,8 @@ local resolveItemInfoInstantC = (C_Item and C_Item.GetItemInfoInstant) or GetIte
 
 function TooltipUpgradeAdvisor.hasGear(entityID)
     local isCallOk, _, _, _, localeTbl = pcall(resolveItemInfoInstantC, entityID)
-    return isCallOk and type(localeTbl) == "string" and ns.EQUIP_LOCS and ns.EQUIP_LOCS[localeTbl] and true or false
+    return isCallOk and type(localeTbl) == "string" and not (issecretvalue and issecretvalue(localeTbl))
+        and ns.EQUIP_LOCS and ns.EQUIP_LOCS[localeTbl] and true or false
 end
 
 function ns:AddEstimateLines(tt, entityID)
@@ -334,7 +335,10 @@ end
 function TooltipUpgradeAdvisor.writeEntry(tt, entityID)
     if ns.indexState ~= "done" or not ns.index then
         
-        if ns.indexState == "idle" and not (InCombatLockdown and InCombatLockdown()) then ns:EnsureIndex() end
+        -- Only equipment can enter this index. Hovering a reagent or a
+        -- consumable should never start the entire gear catalog.
+        if ns.indexState == "idle" and not (InCombatLockdown and InCombatLockdown())
+            and TooltipUpgradeAdvisor.hasGear(entityID) then ns:EnsureIndex() end
         return
     end
     -- sources other EzWoW users sent since the index was built (at most once a minute)
@@ -479,15 +483,7 @@ else
     end
 end
 
-local windowFrame = CreateFrame("Frame")
-windowFrame:RegisterEvent("PLAYER_LOGIN")
-windowFrame:SetScript("OnEvent", function()
-    C_Timer.After(5, function()
-        if ns.db and (ns.db.itemTooltip ~= false or ns.db.learn ~= false) and not (InCombatLockdown and InCombatLockdown()) then
-            ns:EnsureIndex()
-        end
-    end)
-end)
+-- The tooltip, search window and loot learner start the index when they need it.
 ns._TooltipAdd = TooltipUpgradeAdvisor.appendEntry
 
 -----------------------------------------------------------------------------

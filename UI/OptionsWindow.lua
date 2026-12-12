@@ -64,6 +64,7 @@ function SettingsDialog.buildConfigWindow()
         ns.UIKit:ApplyBackdrop(windowFrame, 1, 1)
         windowFrame:SetBackdropColor(unpack(Theme.bg))
         windowFrame:SetBackdropBorderColor(unpack(Theme.border))
+        if ns.Skin then ns.Skin.Window(windowFrame) end
     end
     if UISpecialFrames and not (tContains and tContains(UISpecialFrames, "EzWoWBestGearFinderConfig")) then tinsert(UISpecialFrames, "EzWoWBestGearFinderConfig") end
 
@@ -89,6 +90,7 @@ function SettingsDialog.buildConfigWindow()
     accentLine:SetPoint("BOTTOMLEFT", top, "BOTTOMLEFT", 0, 0)
     accentLine:SetPoint("BOTTOMRIGHT", top, "BOTTOMRIGHT", 0, 0)
     accentLine:SetHeight(2)
+    if ns.Skin then ns.Skin.Header(top, accentLine) end
 
     local titleIcon = top:CreateTexture(nil, "ARTWORK")
     titleIcon:SetSize(28, 28)
@@ -120,6 +122,7 @@ function SettingsDialog.buildConfigWindow()
         line:SetPoint("TOPLEFT", windowFrame, "TOPLEFT", 20, y - 18)
         line:SetPoint("TOPRIGHT", windowFrame, "TOPRIGHT", -20, y - 18)
         line:SetHeight(1)
+        if ns.Skin then ns.Skin.Section(resolvedValue) end
         return resolvedValue
     end
 
@@ -129,6 +132,7 @@ function SettingsDialog.buildConfigWindow()
         buttonWidget:SetPoint("TOPLEFT", x, y)
         if buttonWidget.SetBackdrop then
             ns.UIKit:ApplyBackdrop(buttonWidget, 1, 1)
+            if ns.Skin then ns.Skin.Button(buttonWidget, isAccent and "gold") end
         end
         local function applyNormalButtonLook()
             if not buttonWidget.SetBackdropColor then return end
@@ -165,6 +169,7 @@ function SettingsDialog.buildConfigWindow()
 
     local function createStyledCheckbox(x, y, w, text, key, tipText)
         local themeColor = CreateFrame("CheckButton", nil, windowFrame, "UICheckButtonTemplate")
+        if ns.Skin then ns.Skin.Check(themeColor) end
         themeColor:SetSize(24, 24)
         themeColor:SetPoint("TOPLEFT", x, y)
         themeColor.key = key

@@ -449,6 +449,7 @@ function BisPreview.refresh()
             tab:SetText(spec.name)
             tab:Show()
             tab.sel:SetShown(i == state.si)
+            if ns.Skin then ns.Skin.Select(tab, i == state.si) end
         else
             tab:Hide()
         end
